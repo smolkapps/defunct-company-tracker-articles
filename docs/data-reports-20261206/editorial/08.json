@@ -1,0 +1,265 @@
+{
+  "title": "How much evidence backs a closure label?",
+  "slug": "how-much-evidence-backs-a-closure-label",
+  "description": "Eligible closure labels meet the tracker’s support floor, but URLs, canonical groups and independently originating evidence are different measures.",
+  "question": "How many independent eligible supports back defunct or bankrupt labels, and what do URL counts and withheld records leave unresolved?",
+  "how": "We count companies in records.csv, using eligible = 1 and gate_status in ('defunct','bankrupt') for the terminal cohort. There are {{terminal_n}} such companies among {{eligible_n}} eligible records. support_n counts canonical provenance groups from relevant accepted gate citations, not independently audited humans. status_url_n counts accepted normalized status citations; source_n counts the wider source inventory. All eligible terminal records have {{terminal_floor_count}} groups. Other-status comparisons exclude defunct and bankrupt; single support means support_n = 1 and multiple support means support_n >= 2. Withheld records are counted separately, not interpreted as evidence-free. Raw-terminal proposals use mapped_status in ('defunct','bankrupt'), which includes raw closed labels. CSVs were loaded independently into an in-memory SQLite database without rebuilding shared inputs. Live source reads illustrate provenance and do not change historical gate counts.",
+  "metrics": {
+    "tracker_n": {
+      "label": "All researched companies in records.csv",
+      "sql": "SELECT COUNT(*) FROM records",
+      "unit": "companies"
+    },
+    "eligible_n": {
+      "label": "Companies eligible for articles among all researched records",
+      "sql": "SELECT COUNT(*) FROM records WHERE eligible = 1",
+      "unit": "companies"
+    },
+    "withheld_n": {
+      "label": "Withheld companies among all researched records",
+      "sql": "SELECT COUNT(*) FROM records WHERE eligible = 0",
+      "unit": "companies"
+    },
+    "terminal_n": {
+      "label": "Eligible defunct or bankrupt companies among all eligible records",
+      "sql": "SELECT COUNT(*) FROM records WHERE eligible = 1 AND gate_status IN ('defunct','bankrupt')",
+      "unit": "companies"
+    },
+    "defunct_n": {
+      "label": "Eligible defunct companies among all researched records",
+      "sql": "SELECT COUNT(*) FROM records WHERE eligible = 1 AND gate_status = 'defunct'",
+      "unit": "companies"
+    },
+    "bankrupt_n": {
+      "label": "Eligible bankrupt companies among all researched records",
+      "sql": "SELECT COUNT(*) FROM records WHERE eligible = 1 AND gate_status = 'bankrupt'",
+      "unit": "companies"
+    },
+    "terminal_floor_count": {
+      "label": "Minimum support groups per company among eligible defunct or bankrupt records; maximum is checked separately in terminal_above_n",
+      "sql": "SELECT MIN(support_n) FROM records WHERE eligible = 1 AND gate_status IN ('defunct','bankrupt')",
+      "unit": "support groups"
+    },
+    "terminal_floor_urls": {
+      "label": "Accepted status URLs per company among eligible defunct or bankrupt records; minimum equals maximum in supplied data",
+      "sql": "SELECT MIN(status_url_n) FROM records WHERE eligible = 1 AND gate_status IN ('defunct','bankrupt')",
+      "unit": "status URLs"
+    },
+    "terminal_below_n": {
+      "label": "Eligible defunct or bankrupt companies with fewer than two support groups",
+      "sql": "SELECT COUNT(*) FROM records WHERE eligible = 1 AND gate_status IN ('defunct','bankrupt') AND support_n < 2",
+      "unit": "companies"
+    },
+    "terminal_above_n": {
+      "label": "Eligible defunct or bankrupt companies with more than two support groups",
+      "sql": "SELECT COUNT(*) FROM records WHERE eligible = 1 AND gate_status IN ('defunct','bankrupt') AND support_n > 2",
+      "unit": "companies"
+    },
+    "terminal_notable_n": {
+      "label": "Eligible defunct or bankrupt companies in the notable cohort",
+      "sql": "SELECT COUNT(*) FROM records WHERE eligible = 1 AND gate_status IN ('defunct','bankrupt') AND cohort = 'notable'",
+      "unit": "companies"
+    },
+    "terminal_pitch_n": {
+      "label": "Eligible defunct or bankrupt companies in the pitch family",
+      "sql": "SELECT COUNT(*) FROM records WHERE eligible = 1 AND gate_status IN ('defunct','bankrupt') AND family = 'pitch'",
+      "unit": "companies"
+    },
+    "other_n": {
+      "label": "Eligible companies with gate statuses other than defunct or bankrupt",
+      "sql": "SELECT COUNT(*) FROM records WHERE eligible = 1 AND gate_status NOT IN ('defunct','bankrupt')",
+      "unit": "companies"
+    },
+    "other_single_n": {
+      "label": "Eligible other-status companies with one canonical support group, denominator other_n",
+      "sql": "SELECT COUNT(*) FROM records WHERE eligible = 1 AND gate_status NOT IN ('defunct','bankrupt') AND support_n = 1",
+      "unit": "companies"
+    },
+    "other_multiple_n": {
+      "label": "Eligible other-status companies with at least two canonical support groups, denominator other_n",
+      "sql": "SELECT COUNT(*) FROM records WHERE eligible = 1 AND gate_status NOT IN ('defunct','bankrupt') AND support_n >= 2",
+      "unit": "companies"
+    },
+    "active_single_n": {
+      "label": "Eligible active companies with one support group among eligible other statuses",
+      "sql": "SELECT COUNT(*) FROM records WHERE eligible = 1 AND gate_status = 'active' AND support_n = 1",
+      "unit": "companies"
+    },
+    "acquired_single_n": {
+      "label": "Eligible acquired companies with one support group among eligible other statuses",
+      "sql": "SELECT COUNT(*) FROM records WHERE eligible = 1 AND gate_status = 'acquired' AND support_n = 1",
+      "unit": "companies"
+    },
+    "renamed_single_n": {
+      "label": "Eligible renamed companies with one support group among eligible other statuses",
+      "sql": "SELECT COUNT(*) FROM records WHERE eligible = 1 AND gate_status = 'renamed' AND support_n = 1",
+      "unit": "companies"
+    },
+    "collapsed_n": {
+      "label": "Eligible companies whose accepted URL count exceeds canonical support-group count",
+      "sql": "SELECT COUNT(*) FROM records WHERE eligible = 1 AND status_url_n > support_n",
+      "unit": "companies"
+    },
+    "terminal_missing_review_n": {
+      "label": "Eligible defunct or bankrupt companies with no as_of review date",
+      "sql": "SELECT COUNT(*) FROM records WHERE eligible = 1 AND gate_status IN ('defunct','bankrupt') AND (as_of IS NULL OR as_of = '')",
+      "unit": "companies"
+    },
+    "terminal_missing_access_n": {
+      "label": "Eligible defunct or bankrupt companies with no supplied access-dated source rows",
+      "sql": "SELECT COUNT(*) FROM records WHERE eligible = 1 AND gate_status IN ('defunct','bankrupt') AND dated_source_n = 0",
+      "unit": "companies"
+    },
+    "raw_terminal_n": {
+      "label": "Companies whose raw labels map to defunct or bankrupt, including raw closed, among all researched records",
+      "sql": "SELECT COUNT(*) FROM records WHERE mapped_status IN ('defunct','bankrupt')",
+      "unit": "companies"
+    },
+    "raw_terminal_withheld_n": {
+      "label": "Withheld companies within raw-terminal mapped proposals, denominator raw_terminal_n",
+      "sql": "SELECT COUNT(*) FROM records WHERE mapped_status IN ('defunct','bankrupt') AND eligible = 0",
+      "unit": "companies"
+    },
+    "action_urls": {
+      "label": "Accepted status URLs for ActionGlow",
+      "sql": "SELECT status_url_n FROM records WHERE id = 'actionglow'",
+      "unit": "status URLs"
+    },
+    "action_supports": {
+      "label": "Canonical support groups for ActionGlow",
+      "sql": "SELECT support_n FROM records WHERE id = 'actionglow'",
+      "unit": "support groups"
+    },
+    "quibi_urls": {
+      "label": "Accepted status URLs for Quibi",
+      "sql": "SELECT status_url_n FROM records WHERE id = 'quibi'",
+      "unit": "status URLs"
+    },
+    "quibi_supports": {
+      "label": "Canonical support groups for Quibi",
+      "sql": "SELECT support_n FROM records WHERE id = 'quibi'",
+      "unit": "support groups"
+    },
+    "revolights_sources": {
+      "label": "All source inventory rows for Revolights, not just accepted status citations",
+      "sql": "SELECT source_n FROM records WHERE id = 'revolights'",
+      "unit": "source rows"
+    },
+    "revolights_urls": {
+      "label": "Accepted gate status URLs for withheld Revolights, not its documentary inventory",
+      "sql": "SELECT status_url_n FROM records WHERE id = 'revolights'",
+      "unit": "status URLs"
+    },
+    "revolights_supports": {
+      "label": "Accepted gate support groups for withheld Revolights, not a count of all possible evidence origins",
+      "sql": "SELECT support_n FROM records WHERE id = 'revolights'",
+      "unit": "support groups"
+    }
+  },
+  "chart": {
+    "title": "How many evidence groups support each verdict?",
+    "subtitle": "Source groups for eligible records, with withheld records shown separately",
+    "xlabel": "Companies",
+    "rows": [
+      {
+        "label": "Defunct, paired support",
+        "key": "defunct_n"
+      },
+      {
+        "label": "Bankrupt, paired support",
+        "key": "bankrupt_n"
+      },
+      {
+        "label": "Other eligible, single group",
+        "key": "other_single_n"
+      },
+      {
+        "label": "Other eligible, multiple groups",
+        "key": "other_multiple_n"
+      },
+      {
+        "label": "Withheld",
+        "key": "withheld_n"
+      }
+    ],
+    "note": "Other eligible means active, acquired or renamed. Support groups are estimated by the verifier; they do not certify independent reporting. Withheld is an editorial outcome."
+  },
+  "checks": [
+    {
+      "company": "Quibi",
+      "url": "https://www.axios.com/2020/10/21/quibi-shutting-down-streaming",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Sara Fischer's report attributes the wind-down and intended asset sale to Quibi's announcement and links its open letter. Does not establish an independently originating second announcement or completed cessation.",
+      "result": "read"
+    },
+    {
+      "company": "Quibi",
+      "url": "https://www.latimes.com/entertainment-arts/business/story/2020-10-21/quibi-shutting-down-after-subscriber-struggles",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Reports the company wind-down statement and adds reporting attributed to people familiar with communications to investors and staff. Distinct publication, with a shared company-announcement foundation.",
+      "result": "read"
+    },
+    {
+      "company": "ActionGlow",
+      "url": "https://actionglow.com/pages/contact-us",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Visible company contact, support and commercial-navigation content; identifies the business behind ActionGlow. No transaction or registry standing tested.",
+      "result": "read"
+    },
+    {
+      "company": "ActionGlow",
+      "url": "https://actionglow.com/pages/become-an-actionglow-retailer",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Visible retailer application and wholesale contact invitation from the same company publisher. No application submitted or retailer inventory independently checked.",
+      "result": "read"
+    },
+    {
+      "company": "Revolights",
+      "url": "https://www.canb.uscourts.gov/es/case-info/calendar_341/little-sarah-l/oakland/2019-10-11-000000",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Official trustee calendar names Revolights, Inc. in a bankruptcy creditors meeting listing. Documents a historical proceeding, not present corporate disposition.",
+      "result": "read"
+    },
+    {
+      "company": "Revolights",
+      "url": "https://cnpa.com/cja2019/print/2019_California_Journalism_Awards___Print_Contest/General/01_General_Excellence_%28WB%29/Second_Place_San_Francisco_Business_Times_2/Attachment_02.pdf",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Public-record section names Revolights Inc. and the same bankruptcy case as the court calendar. Read the relevant PDF extraction; agrees with the local review's same-proceeding interpretation.",
+      "result": "read"
+    },
+    {
+      "company": "Revolights",
+      "url": "https://www.sharktankblog.com/business/revolights/",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Rob Merlino's update reproduces a company closure notice saying operations and product support could not continue. Read this reproduction only; the companion review traces shared origins of other reproductions.",
+      "result": "read"
+    }
+  ],
+  "literals": [
+    {
+      "label": "Terminal corroboration floor",
+      "value": "two",
+      "source": "../provenance/dct/verify.py, verify_report requires at least two independent relevant supports for defunct and bankrupt; policy definition, not an observed count",
+      "unit": "independent status supports"
+    },
+    {
+      "label": "Single-support category definition",
+      "value": "single or one",
+      "source": "../data/records.csv support_n = 1, as specified in the SQL for other_single_n and component metrics",
+      "unit": "canonical support group"
+    },
+    {
+      "label": "Paired-support chart definition",
+      "value": "paired",
+      "source": "../data/records.csv eligible terminal cohort has support_n = 2 in every row; terminal_below_n and terminal_above_n check the bounds",
+      "unit": "canonical support groups"
+    },
+    {
+      "label": "Multiple-support category definition",
+      "value": "multiple",
+      "source": "../data/records.csv support_n >= 2, as specified in other_multiple_n",
+      "unit": "canonical support groups"
+    }
+  ],
+  "suspicious": []
+}

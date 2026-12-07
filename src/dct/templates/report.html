@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}{{ report.title }} | {{ site_name }}{% endblock %}
+{% block description %}{{ report.description }}{% endblock %}
+{% block head_extra %}
+{% if jsonld %}
+<script type="application/ld+json">
+{{ jsonld | safe }}
+</script>
+{% endif %}
+{% if breadcrumb_jsonld %}
+<script type="application/ld+json">
+{{ breadcrumb_jsonld | safe }}
+</script>
+{% endif %}
+{% endblock %}
+{% block content %}
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="{{ rel_root }}index.html">All companies</a> &rsaquo;
+  <a href="index.html">Data reports</a> &rsaquo;
+  Report {{ report.id }}
+</nav>
+
+<article class="report-article">
+  <header class="report-header">
+    <p class="report-kicker">Data report {{ report.id }} &middot; December 6, 2026 snapshot</p>
+    <h1>{{ report.title }}</h1>
+    <p class="lede">{{ report.question }}</p>
+  </header>
+
+  {% if report.wave2_note %}
+  <aside class="snapshot-note" aria-label="Snapshot context">
+    <p>{{ report.wave2_note }}</p>
+  </aside>
+  {% else %}
+  <aside class="snapshot-note snapshot-note-compact" aria-label="Snapshot context">
+    <p>
+      <strong>Snapshot scope:</strong> Counts and charts reflect the December 6, 2026
+      pre-Wave-2 snapshot (161 researched, 125 eligible, 36 withheld). See the
+      <a href="{{ rel_root }}index.html">live directory</a> for updated December 7, 2026
+      Wave-2 statuses (131 verified, 30 withheld).
+    </p>
+  </aside>
+  {% endif %}
+
+  <div class="report-body">
+    {{ body_html | safe }}
+  </div>
+</article>
+
+<nav class="report-nav" aria-label="Report navigation">
+  <div class="report-nav-prev">
+    {% if prev_report %}
+    <a href="{{ prev_report.slug }}.html">&larr; {{ prev_report.id }}: {{ prev_report.title }}</a>
+    {% endif %}
+  </div>
+  <div class="report-nav-all">
+    <a href="index.html">All data reports</a>
+  </div>
+  <div class="report-nav-next">
+    {% if next_report %}
+    <a href="{{ next_report.slug }}.html">{{ next_report.id }}: {{ next_report.title }} &rarr;</a>
+    {% endif %}
+  </div>
+</nav>
+{% endblock %}

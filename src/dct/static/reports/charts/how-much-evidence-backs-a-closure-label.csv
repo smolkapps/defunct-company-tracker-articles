@@ -1,0 +1,6 @@
+category,value,unit,metric_key
+"Defunct, paired support",3,companies,defunct_n
+"Bankrupt, paired support",3,companies,bankrupt_n
+"Other eligible, single group",43,companies,other_single_n
+"Other eligible, multiple groups",76,companies,other_multiple_n
+Withheld,36,companies,withheld_n

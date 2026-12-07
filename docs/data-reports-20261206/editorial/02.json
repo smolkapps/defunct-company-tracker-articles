@@ -1,0 +1,449 @@
+{
+  "title": "The season with the most operating records",
+  "slug": "season-most-operating-records",
+  "description": "Season {{winning_season}} leads the tracker with {{peak_active}} active pitch identities, but its {{peak_researched}} researched records show why coverage matters.",
+  "question": "Which lowest numeric recorded season contains the most eligible active pitch identities in the researched tracker?",
+  "how": "Group appearances by identity and take the minimum numeric recorded season, then join to records and restrict to family pitch. Each identity is counted once. Active means eligible=1 and outcome active, not raw status or all commercially visible brands. Of {{pitch_total}} researched pitch identities, {{assigned_pitch}} receive season assignments and {{unassigned_pitch}} do not. Keep withheld identities in researched denominators but outside eligible outcomes. Exclude {{notable_total}} notable-company records. This is a researched, nonrandom collection, not a complete show cohort or a survival-rate estimate. The complete table starts with the first numbered season and ends at the maximum recorded season, then separately lists unassigned identities.",
+  "metrics": {
+    "pitch_total": {
+      "label": "All researched pitch identities, denominator for season assignment",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch') SELECT COUNT(*) FROM pitch WHERE 1=1",
+      "unit": "companies"
+    },
+    "assigned_pitch": {
+      "label": "Researched pitch identities with a lowest numeric recorded season",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch') SELECT COUNT(*) FROM pitch WHERE season IS NOT NULL",
+      "unit": "companies"
+    },
+    "unassigned_pitch": {
+      "label": "Researched pitch identities without any numeric recorded season",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch') SELECT COUNT(*) FROM pitch WHERE season IS NULL",
+      "unit": "companies"
+    },
+    "assigned_eligible": {
+      "label": "Eligible identities among all season-assigned researched pitch identities",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch') SELECT COUNT(*) FROM pitch WHERE season IS NOT NULL AND eligible=1",
+      "unit": "companies"
+    },
+    "assigned_withheld": {
+      "label": "Withheld identities among all season-assigned researched pitch identities",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch') SELECT COUNT(*) FROM pitch WHERE season IS NOT NULL AND eligible=0",
+      "unit": "companies"
+    },
+    "assigned_active": {
+      "label": "Eligible active identities among all season-assigned researched pitch identities",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch') SELECT COUNT(*) FROM pitch WHERE season IS NOT NULL AND eligible=1 AND outcome='active'",
+      "unit": "companies"
+    },
+    "unassigned_acquired": {
+      "label": "Eligible acquired identities among unassigned researched pitch identities",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch') SELECT COUNT(*) FROM pitch WHERE season IS NULL AND eligible=1 AND outcome='acquired'",
+      "unit": "companies"
+    },
+    "unassigned_withheld": {
+      "label": "Withheld identities among unassigned researched pitch identities",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch') SELECT COUNT(*) FROM pitch WHERE season IS NULL AND eligible=0",
+      "unit": "companies"
+    },
+    "assigned_closed": {
+      "label": "Eligible defunct or bankrupt identities among all season-assigned researched pitch identities",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch') SELECT COUNT(*) FROM pitch WHERE season IS NOT NULL AND eligible=1 AND outcome IN ('defunct','bankrupt')",
+      "unit": "companies"
+    },
+    "notable_total": {
+      "label": "Researched notable-company identities excluded from the pitch comparison",
+      "sql": "SELECT COUNT(*) FROM records WHERE family='notable'",
+      "unit": "companies"
+    },
+    "numeric_appearance_rows": {
+      "label": "All appearance rows with a numeric recorded season, including repeat appearances",
+      "sql": "SELECT COUNT(*) FROM appearances WHERE season IS NOT NULL",
+      "unit": "appearance rows"
+    },
+    "assignment_mismatches": {
+      "label": "Pitch identities whose stored first season disagrees with minimum recorded season, denominator all researched pitch identities",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch') SELECT COUNT(*) FROM pitch WHERE COALESCE(first_season,-1) <> COALESCE(season,-1)",
+      "unit": "companies"
+    },
+    "winning_season": {
+      "label": "Lowest numeric recorded season ranked by eligible active identity count",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch'), season_summary AS (SELECT season, COUNT(*) AS researched, SUM(eligible=1) AS eligible, SUM(eligible=1 AND outcome='active') AS active FROM pitch WHERE season IS NOT NULL GROUP BY season) SELECT season FROM season_summary ORDER BY active DESC, season ASC LIMIT 1 OFFSET 0",
+      "unit": "season"
+    },
+    "runner_season": {
+      "label": "Lowest numeric recorded season ranked by eligible active identity count",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch'), season_summary AS (SELECT season, COUNT(*) AS researched, SUM(eligible=1) AS eligible, SUM(eligible=1 AND outcome='active') AS active FROM pitch WHERE season IS NOT NULL GROUP BY season) SELECT season FROM season_summary ORDER BY active DESC, season ASC LIMIT 1 OFFSET 1",
+      "unit": "season"
+    },
+    "third_season": {
+      "label": "Lowest numeric recorded season ranked by eligible active identity count",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch'), season_summary AS (SELECT season, COUNT(*) AS researched, SUM(eligible=1) AS eligible, SUM(eligible=1 AND outcome='active') AS active FROM pitch WHERE season IS NOT NULL GROUP BY season) SELECT season FROM season_summary ORDER BY active DESC, season ASC LIMIT 1 OFFSET 2",
+      "unit": "season"
+    },
+    "peak_active": {
+      "label": "Active pitch identities in the season ranked 1 by eligible active count; researched denominator is all assigned identities in that season",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch'), season_summary AS (SELECT season, COUNT(*) AS researched, SUM(eligible=1) AS eligible, SUM(eligible=1 AND outcome='active') AS active FROM pitch WHERE season IS NOT NULL GROUP BY season) SELECT active FROM season_summary ORDER BY active DESC, season ASC LIMIT 1 OFFSET 0",
+      "unit": "companies"
+    },
+    "runner_active": {
+      "label": "Active pitch identities in the season ranked 2 by eligible active count; researched denominator is all assigned identities in that season",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch'), season_summary AS (SELECT season, COUNT(*) AS researched, SUM(eligible=1) AS eligible, SUM(eligible=1 AND outcome='active') AS active FROM pitch WHERE season IS NOT NULL GROUP BY season) SELECT active FROM season_summary ORDER BY active DESC, season ASC LIMIT 1 OFFSET 1",
+      "unit": "companies"
+    },
+    "third_active": {
+      "label": "Active pitch identities in the season ranked 3 by eligible active count; researched denominator is all assigned identities in that season",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch'), season_summary AS (SELECT season, COUNT(*) AS researched, SUM(eligible=1) AS eligible, SUM(eligible=1 AND outcome='active') AS active FROM pitch WHERE season IS NOT NULL GROUP BY season) SELECT active FROM season_summary ORDER BY active DESC, season ASC LIMIT 1 OFFSET 2",
+      "unit": "companies"
+    },
+    "peak_researched": {
+      "label": "Researched pitch identities in the season ranked 1 by eligible active count; researched denominator is all assigned identities in that season",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch'), season_summary AS (SELECT season, COUNT(*) AS researched, SUM(eligible=1) AS eligible, SUM(eligible=1 AND outcome='active') AS active FROM pitch WHERE season IS NOT NULL GROUP BY season) SELECT researched FROM season_summary ORDER BY active DESC, season ASC LIMIT 1 OFFSET 0",
+      "unit": "companies"
+    },
+    "runner_researched": {
+      "label": "Researched pitch identities in the season ranked 2 by eligible active count; researched denominator is all assigned identities in that season",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch'), season_summary AS (SELECT season, COUNT(*) AS researched, SUM(eligible=1) AS eligible, SUM(eligible=1 AND outcome='active') AS active FROM pitch WHERE season IS NOT NULL GROUP BY season) SELECT researched FROM season_summary ORDER BY active DESC, season ASC LIMIT 1 OFFSET 1",
+      "unit": "companies"
+    },
+    "third_researched": {
+      "label": "Researched pitch identities in the season ranked 3 by eligible active count; researched denominator is all assigned identities in that season",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch'), season_summary AS (SELECT season, COUNT(*) AS researched, SUM(eligible=1) AS eligible, SUM(eligible=1 AND outcome='active') AS active FROM pitch WHERE season IS NOT NULL GROUP BY season) SELECT researched FROM season_summary ORDER BY active DESC, season ASC LIMIT 1 OFFSET 2",
+      "unit": "companies"
+    },
+    "peak_eligible": {
+      "label": "Eligible pitch identities in the season ranked 1 by eligible active count; researched denominator is all assigned identities in that season",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch'), season_summary AS (SELECT season, COUNT(*) AS researched, SUM(eligible=1) AS eligible, SUM(eligible=1 AND outcome='active') AS active FROM pitch WHERE season IS NOT NULL GROUP BY season) SELECT eligible FROM season_summary ORDER BY active DESC, season ASC LIMIT 1 OFFSET 0",
+      "unit": "companies"
+    },
+    "peak_withheld": {
+      "label": "Withheld identities among researched identities in the active-count-leading season",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch'), season_summary AS (SELECT season, COUNT(*) AS researched, SUM(eligible=1) AS eligible, SUM(eligible=1 AND outcome='active') AS active FROM pitch WHERE season IS NOT NULL GROUP BY season) SELECT COUNT(*) FROM pitch WHERE season=(SELECT season FROM season_summary ORDER BY active DESC,season ASC LIMIT 1) AND eligible=0",
+      "unit": "companies"
+    },
+    "peak_acquired": {
+      "label": "Eligible acquired identities among researched identities in the active-count-leading season",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch'), season_summary AS (SELECT season, COUNT(*) AS researched, SUM(eligible=1) AS eligible, SUM(eligible=1 AND outcome='active') AS active FROM pitch WHERE season IS NOT NULL GROUP BY season) SELECT COUNT(*) FROM pitch WHERE season=(SELECT season FROM season_summary ORDER BY active DESC,season ASC LIMIT 1) AND eligible=1 AND outcome='acquired'",
+      "unit": "companies"
+    },
+    "lead_gap": {
+      "label": "Difference between leading and runner-up season eligible active counts",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch'), season_summary AS (SELECT season, COUNT(*) AS researched, SUM(eligible=1) AS eligible, SUM(eligible=1 AND outcome='active') AS active FROM pitch WHERE season IS NOT NULL GROUP BY season) SELECT (SELECT active FROM season_summary ORDER BY active DESC,season ASC LIMIT 1) - (SELECT active FROM season_summary ORDER BY active DESC,season ASC LIMIT 1 OFFSET 1)",
+      "unit": "companies"
+    },
+    "peak_active_all_pct": {
+      "label": "Eligible active share of all researched identities in leading season; denominator researched identities in that season",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch'), season_summary AS (SELECT season, COUNT(*) AS researched, SUM(eligible=1) AS eligible, SUM(eligible=1 AND outcome='active') AS active FROM pitch WHERE season IS NOT NULL GROUP BY season) SELECT ROUND(100.0*active/researched,1) FROM season_summary ORDER BY active DESC,season ASC LIMIT 1",
+      "unit": "percent"
+    },
+    "peak_active_eligible_pct": {
+      "label": "Eligible active share of eligible identities in leading season; denominator eligible identities in that season",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch'), season_summary AS (SELECT season, COUNT(*) AS researched, SUM(eligible=1) AS eligible, SUM(eligible=1 AND outcome='active') AS active FROM pitch WHERE season IS NOT NULL GROUP BY season) SELECT ROUND(100.0*active/eligible,1) FROM season_summary ORDER BY active DESC,season ASC LIMIT 1",
+      "unit": "percent"
+    },
+    "peak_coverage_share": {
+      "label": "Leading season share of all season-assigned researched pitch identities",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch'), season_summary AS (SELECT season, COUNT(*) AS researched, SUM(eligible=1) AS eligible, SUM(eligible=1 AND outcome='active') AS active FROM pitch WHERE season IS NOT NULL GROUP BY season) SELECT ROUND(100.0*researched/(SELECT COUNT(*) FROM pitch WHERE season IS NOT NULL),1) FROM season_summary ORDER BY active DESC,season ASC LIMIT 1",
+      "unit": "percent"
+    },
+    "peak_active_share": {
+      "label": "Leading season share of all eligible active season-assigned pitch identities",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch'), season_summary AS (SELECT season, COUNT(*) AS researched, SUM(eligible=1) AS eligible, SUM(eligible=1 AND outcome='active') AS active FROM pitch WHERE season IS NOT NULL GROUP BY season) SELECT ROUND(100.0*active/(SELECT COUNT(*) FROM pitch WHERE season IS NOT NULL AND eligible=1 AND outcome='active'),1) FROM season_summary ORDER BY active DESC,season ASC LIMIT 1",
+      "unit": "percent"
+    },
+    "bunch_season": {
+      "label": "Lowest numeric recorded season for bunch-bikes pitch identity",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch') SELECT season FROM pitch WHERE id='bunch-bikes'",
+      "unit": "season"
+    },
+    "bits_season": {
+      "label": "Lowest numeric recorded season for bitsbox pitch identity",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch') SELECT season FROM pitch WHERE id='bitsbox'",
+      "unit": "season"
+    },
+    "larq_season": {
+      "label": "Lowest numeric recorded season for larq pitch identity",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch') SELECT season FROM pitch WHERE id='larq'",
+      "unit": "season"
+    },
+    "sparse_season": {
+      "label": "Season with the fewest researched assigned pitch identities, lowest season breaks ties",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch'), season_summary AS (SELECT season, COUNT(*) AS researched, SUM(eligible=1) AS eligible, SUM(eligible=1 AND outcome='active') AS active FROM pitch WHERE season IS NOT NULL GROUP BY season) SELECT season FROM season_summary ORDER BY researched ASC,season ASC LIMIT 1",
+      "unit": "season"
+    },
+    "zero_season": {
+      "label": "Lowest recorded season with researched pitch identities but no eligible identities",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch'), season_summary AS (SELECT season, COUNT(*) AS researched, SUM(eligible=1) AS eligible, SUM(eligible=1 AND outcome='active') AS active FROM pitch WHERE season IS NOT NULL GROUP BY season) SELECT season FROM season_summary WHERE eligible=0 ORDER BY season ASC LIMIT 1",
+      "unit": "season"
+    },
+    "sparse_researched": {
+      "label": "Researched identities in sparse comparison season; denominator all researched identities assigned there",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch'), season_summary AS (SELECT season, COUNT(*) AS researched, SUM(eligible=1) AS eligible, SUM(eligible=1 AND outcome='active') AS active FROM pitch WHERE season IS NOT NULL GROUP BY season) SELECT researched FROM season_summary WHERE season=(SELECT season FROM season_summary ORDER BY researched ASC,season ASC LIMIT 1)",
+      "unit": "companies"
+    },
+    "sparse_active": {
+      "label": "Active identities in sparse comparison season; denominator all researched identities assigned there",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch'), season_summary AS (SELECT season, COUNT(*) AS researched, SUM(eligible=1) AS eligible, SUM(eligible=1 AND outcome='active') AS active FROM pitch WHERE season IS NOT NULL GROUP BY season) SELECT active FROM season_summary WHERE season=(SELECT season FROM season_summary ORDER BY researched ASC,season ASC LIMIT 1)",
+      "unit": "companies"
+    },
+    "bits_researched": {
+      "label": "Researched identities in bits comparison season; denominator all researched identities assigned there",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch'), season_summary AS (SELECT season, COUNT(*) AS researched, SUM(eligible=1) AS eligible, SUM(eligible=1 AND outcome='active') AS active FROM pitch WHERE season IS NOT NULL GROUP BY season) SELECT researched FROM season_summary WHERE season=(SELECT season FROM pitch WHERE id='bitsbox')",
+      "unit": "companies"
+    },
+    "bits_active": {
+      "label": "Active identities in bits comparison season; denominator all researched identities assigned there",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch'), season_summary AS (SELECT season, COUNT(*) AS researched, SUM(eligible=1) AS eligible, SUM(eligible=1 AND outcome='active') AS active FROM pitch WHERE season IS NOT NULL GROUP BY season) SELECT active FROM season_summary WHERE season=(SELECT season FROM pitch WHERE id='bitsbox')",
+      "unit": "companies"
+    },
+    "bits_eligible": {
+      "label": "Eligible identities in bits comparison season; denominator all researched identities assigned there",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch'), season_summary AS (SELECT season, COUNT(*) AS researched, SUM(eligible=1) AS eligible, SUM(eligible=1 AND outcome='active') AS active FROM pitch WHERE season IS NOT NULL GROUP BY season) SELECT eligible FROM season_summary WHERE season=(SELECT season FROM pitch WHERE id='bitsbox')",
+      "unit": "companies"
+    },
+    "zero_researched": {
+      "label": "Researched identities in zero comparison season; denominator all researched identities assigned there",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch'), season_summary AS (SELECT season, COUNT(*) AS researched, SUM(eligible=1) AS eligible, SUM(eligible=1 AND outcome='active') AS active FROM pitch WHERE season IS NOT NULL GROUP BY season) SELECT researched FROM season_summary WHERE season=(SELECT season FROM season_summary WHERE eligible=0 ORDER BY season ASC LIMIT 1)",
+      "unit": "companies"
+    },
+    "zero_active": {
+      "label": "Active identities in zero comparison season; denominator all researched identities assigned there",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch'), season_summary AS (SELECT season, COUNT(*) AS researched, SUM(eligible=1) AS eligible, SUM(eligible=1 AND outcome='active') AS active FROM pitch WHERE season IS NOT NULL GROUP BY season) SELECT active FROM season_summary WHERE season=(SELECT season FROM season_summary WHERE eligible=0 ORDER BY season ASC LIMIT 1)",
+      "unit": "companies"
+    },
+    "zero_eligible": {
+      "label": "Eligible identities in zero comparison season; denominator all researched identities assigned there",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch'), season_summary AS (SELECT season, COUNT(*) AS researched, SUM(eligible=1) AS eligible, SUM(eligible=1 AND outcome='active') AS active FROM pitch WHERE season IS NOT NULL GROUP BY season) SELECT eligible FROM season_summary WHERE season=(SELECT season FROM season_summary WHERE eligible=0 ORDER BY season ASC LIMIT 1)",
+      "unit": "companies"
+    },
+    "missing_season": {
+      "label": "First numbered season with no assigned researched pitch identities, scanning from the first numbered season to maximum recorded season",
+      "sql": "WITH RECURSIVE season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*,s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch'), season_range(season) AS (SELECT 1 UNION ALL SELECT season+1 FROM season_range WHERE season < (SELECT MAX(season) FROM pitch)) SELECT season FROM season_range WHERE NOT EXISTS (SELECT 1 FROM pitch WHERE pitch.season=season_range.season) ORDER BY season LIMIT 1",
+      "unit": "season"
+    },
+    "missing_season_researched": {
+      "label": "Researched identities assigned to first missing numbered season",
+      "sql": "WITH RECURSIVE season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*,s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch'), season_range(season) AS (SELECT 1 UNION ALL SELECT season+1 FROM season_range WHERE season < (SELECT MAX(season) FROM pitch)) SELECT COUNT(*) FROM pitch WHERE season=(SELECT season FROM season_range WHERE NOT EXISTS (SELECT 1 FROM pitch WHERE pitch.season=season_range.season) ORDER BY season LIMIT 1)",
+      "unit": "companies"
+    },
+    "season_2_active": {
+      "label": "Eligible active pitch identities assigned to lowest numeric recorded season 2; denominator all researched pitch identities assigned to that season",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch') SELECT COUNT(*) FROM pitch WHERE season=2 AND eligible=1 AND outcome='active'",
+      "unit": "companies"
+    },
+    "season_3_active": {
+      "label": "Eligible active pitch identities assigned to lowest numeric recorded season 3; denominator all researched pitch identities assigned to that season",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch') SELECT COUNT(*) FROM pitch WHERE season=3 AND eligible=1 AND outcome='active'",
+      "unit": "companies"
+    },
+    "season_4_active": {
+      "label": "Eligible active pitch identities assigned to lowest numeric recorded season 4; denominator all researched pitch identities assigned to that season",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch') SELECT COUNT(*) FROM pitch WHERE season=4 AND eligible=1 AND outcome='active'",
+      "unit": "companies"
+    },
+    "season_5_active": {
+      "label": "Eligible active pitch identities assigned to lowest numeric recorded season 5; denominator all researched pitch identities assigned to that season",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch') SELECT COUNT(*) FROM pitch WHERE season=5 AND eligible=1 AND outcome='active'",
+      "unit": "companies"
+    },
+    "season_6_active": {
+      "label": "Eligible active pitch identities assigned to lowest numeric recorded season 6; denominator all researched pitch identities assigned to that season",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch') SELECT COUNT(*) FROM pitch WHERE season=6 AND eligible=1 AND outcome='active'",
+      "unit": "companies"
+    },
+    "season_7_active": {
+      "label": "Eligible active pitch identities assigned to lowest numeric recorded season 7; denominator all researched pitch identities assigned to that season",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch') SELECT COUNT(*) FROM pitch WHERE season=7 AND eligible=1 AND outcome='active'",
+      "unit": "companies"
+    },
+    "season_8_active": {
+      "label": "Eligible active pitch identities assigned to lowest numeric recorded season 8; denominator all researched pitch identities assigned to that season",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch') SELECT COUNT(*) FROM pitch WHERE season=8 AND eligible=1 AND outcome='active'",
+      "unit": "companies"
+    },
+    "season_9_active": {
+      "label": "Eligible active pitch identities assigned to lowest numeric recorded season 9; denominator all researched pitch identities assigned to that season",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch') SELECT COUNT(*) FROM pitch WHERE season=9 AND eligible=1 AND outcome='active'",
+      "unit": "companies"
+    },
+    "season_10_active": {
+      "label": "Eligible active pitch identities assigned to lowest numeric recorded season 10; denominator all researched pitch identities assigned to that season",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch') SELECT COUNT(*) FROM pitch WHERE season=10 AND eligible=1 AND outcome='active'",
+      "unit": "companies"
+    },
+    "season_11_active": {
+      "label": "Eligible active pitch identities assigned to lowest numeric recorded season 11; denominator all researched pitch identities assigned to that season",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch') SELECT COUNT(*) FROM pitch WHERE season=11 AND eligible=1 AND outcome='active'",
+      "unit": "companies"
+    },
+    "season_12_active": {
+      "label": "Eligible active pitch identities assigned to lowest numeric recorded season 12; denominator all researched pitch identities assigned to that season",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch') SELECT COUNT(*) FROM pitch WHERE season=12 AND eligible=1 AND outcome='active'",
+      "unit": "companies"
+    },
+    "season_13_active": {
+      "label": "Eligible active pitch identities assigned to lowest numeric recorded season 13; denominator all researched pitch identities assigned to that season",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch') SELECT COUNT(*) FROM pitch WHERE season=13 AND eligible=1 AND outcome='active'",
+      "unit": "companies"
+    },
+    "season_14_active": {
+      "label": "Eligible active pitch identities assigned to lowest numeric recorded season 14; denominator all researched pitch identities assigned to that season",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch') SELECT COUNT(*) FROM pitch WHERE season=14 AND eligible=1 AND outcome='active'",
+      "unit": "companies"
+    },
+    "season_15_active": {
+      "label": "Eligible active pitch identities assigned to lowest numeric recorded season 15; denominator all researched pitch identities assigned to that season",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch') SELECT COUNT(*) FROM pitch WHERE season=15 AND eligible=1 AND outcome='active'",
+      "unit": "companies"
+    },
+    "season_16_active": {
+      "label": "Eligible active pitch identities assigned to lowest numeric recorded season 16; denominator all researched pitch identities assigned to that season",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch') SELECT COUNT(*) FROM pitch WHERE season=16 AND eligible=1 AND outcome='active'",
+      "unit": "companies"
+    },
+    "season_17_active": {
+      "label": "Eligible active pitch identities assigned to lowest numeric recorded season 17; denominator all researched pitch identities assigned to that season",
+      "sql": "WITH season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*, s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch') SELECT COUNT(*) FROM pitch WHERE season=17 AND eligible=1 AND outcome='active'",
+      "unit": "companies"
+    }
+  },
+  "chart": {
+    "title": "Eligible active pitch identities by recorded season",
+    "subtitle": "Count each identity in its lowest numeric recorded season, not every appearance",
+    "xlabel": "Eligible active pitch identities (companies)",
+    "rows": [
+      {
+        "label": "Season 2",
+        "key": "season_2_active"
+      },
+      {
+        "label": "Season 3",
+        "key": "season_3_active"
+      },
+      {
+        "label": "Season 4",
+        "key": "season_4_active"
+      },
+      {
+        "label": "Season 5",
+        "key": "season_5_active"
+      },
+      {
+        "label": "Season 6",
+        "key": "season_6_active"
+      },
+      {
+        "label": "Season 7",
+        "key": "season_7_active"
+      },
+      {
+        "label": "Season 8",
+        "key": "season_8_active"
+      },
+      {
+        "label": "Season 9",
+        "key": "season_9_active"
+      },
+      {
+        "label": "Season 10",
+        "key": "season_10_active"
+      },
+      {
+        "label": "Season 11",
+        "key": "season_11_active"
+      },
+      {
+        "label": "Season 12",
+        "key": "season_12_active"
+      },
+      {
+        "label": "Season 13",
+        "key": "season_13_active"
+      },
+      {
+        "label": "Season 14",
+        "key": "season_14_active"
+      },
+      {
+        "label": "Season 15",
+        "key": "season_15_active"
+      },
+      {
+        "label": "Season 16",
+        "key": "season_16_active"
+      },
+      {
+        "label": "Season 17",
+        "key": "season_17_active"
+      }
+    ],
+    "note": "Each company is assigned to its lowest recorded numeric season. The full table also shows the unrepresented first season and records with no numeric season."
+  },
+  "extra_tables": [
+    {
+      "title": "Complete season coverage and outcomes, including missing and unassigned seasons",
+      "sql": "WITH RECURSIVE season_assignment AS (SELECT id, MIN(CAST(season AS INTEGER)) AS season FROM appearances WHERE season IS NOT NULL GROUP BY id), pitch AS (SELECT r.*,s.season FROM records r LEFT JOIN season_assignment s USING(id) WHERE r.family='pitch'), season_range(season) AS (SELECT 1 UNION ALL SELECT season+1 FROM season_range WHERE season < (SELECT MAX(season) FROM pitch)) SELECT 'Season ' || season_range.season AS season_label, COUNT(pitch.id) AS researched, COALESCE(SUM(pitch.eligible=1),0) AS eligible, COALESCE(SUM(pitch.eligible=1 AND pitch.outcome='active'),0) AS active, COALESCE(SUM(pitch.eligible=1 AND pitch.outcome='acquired'),0) AS acquired, COALESCE(SUM(pitch.eligible=1 AND pitch.outcome='renamed'),0) AS renamed, COALESCE(SUM(pitch.eligible=1 AND pitch.outcome IN ('defunct','bankrupt')),0) AS defunct_or_bankrupt, COALESCE(SUM(pitch.eligible=0),0) AS withheld FROM season_range LEFT JOIN pitch ON pitch.season=season_range.season GROUP BY season_range.season UNION ALL SELECT 'No numeric season',COUNT(*),COALESCE(SUM(eligible=1),0),COALESCE(SUM(eligible=1 AND outcome='active'),0),COALESCE(SUM(eligible=1 AND outcome='acquired'),0),COALESCE(SUM(eligible=1 AND outcome='renamed'),0),COALESCE(SUM(eligible=1 AND outcome IN ('defunct','bankrupt')),0),COALESCE(SUM(eligible=0),0) FROM pitch WHERE season IS NULL",
+      "columns": [
+        "Lowest recorded season",
+        "Researched identities",
+        "Eligible identities",
+        "Active",
+        "Acquired",
+        "Renamed",
+        "Defunct or bankrupt",
+        "Withheld"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "company": "Bunch Bikes",
+      "url": "https://bunchbike.com/pages/bunch-bikes-on-shark-tank",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Company narrative identifies the recorded season and describes electric cargo bikes.",
+      "result": "read"
+    },
+    {
+      "company": "Bunch Bikes",
+      "url": "https://bunchbike.com/",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Current storefront visibly offers electric cargo bikes and accessories; no fulfillment test.",
+      "result": "read"
+    },
+    {
+      "company": "BitsBox",
+      "url": "https://bitsbox.com/",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Current service page describes app-building projects and offers subscriptions.",
+      "result": "read"
+    },
+    {
+      "company": "BitsBox",
+      "url": "https://bitsbox.com/terms.html",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Read user-agreement section identifying Bitsbox as Codepops, Inc.; no registry-standing claim.",
+      "result": "read"
+    },
+    {
+      "company": "BitsBox",
+      "url": "https://bitsbox.com/blog/life-after-shark-tank/",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Founder account states the offer was withdrawn after a counteroffer and founders left without a deal; attributed rather than audited.",
+      "result": "read"
+    },
+    {
+      "company": "LARQ",
+      "url": "https://www.prnewswire.com/news-releases/brita-se-germany-acquires-innovative-hydration-company-larq-inc-302056727.html",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Announcement states BRITA SE acquired LARQ and retained its independent legal entity and brand.",
+      "result": "read"
+    },
+    {
+      "company": "LARQ",
+      "url": "https://www.livelarq.com/",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Current site presents bottles, pitchers and filtration products; product visibility only.",
+      "result": "read"
+    }
+  ],
+  "suspicious": []
+}

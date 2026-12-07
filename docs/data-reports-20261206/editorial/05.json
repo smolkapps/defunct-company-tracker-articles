@@ -1,0 +1,274 @@
+{
+  "title": "A span since broadcast is not a retail lifespan",
+  "slug": "broadcast-to-review-gaps-not-retail-lifespans",
+  "description": "Active pitch records show elapsed days from recorded television appearances to status reviews, not uninterrupted retail survival. Missing dates stay visible.",
+  "question": "Within eligible active pitch rows, how far apart are the earliest complete recorded appearance and each record's as_of date, and what can retail evidence corroborate?",
+  "how": "Select family=pitch, eligible=1, gate_status=active and outcome=active. Among {{active_n}} companies, {{dated_n}} have complete appearance-date gaps and {{missing_n}} lack a starting date. Use the earliest complete recorded appearance across all appearance kinds, not the latest update. gap_days is exact elapsed calendar days to each row's own as_of, not inclusive days, age since first sale or continuous operation. Chart fixed-day ranges are disjoint and include missing dates. Validate dates, earliest-date choice, gap subtraction and a latest-as_of arithmetic sensitivity test without revising historical gate outcomes.",
+  "metrics": {
+    "active_n": {
+      "label": "Eligible active pitch companies, full cohort denominator",
+      "sql": "SELECT COUNT(*) FROM records WHERE family='pitch' AND eligible=1 AND gate_status='active' AND outcome='active'",
+      "unit": "companies"
+    },
+    "dated_n": {
+      "label": "Eligible active pitch companies with recorded date gaps",
+      "sql": "SELECT COUNT(*) FROM records WHERE family='pitch' AND eligible=1 AND gate_status='active' AND outcome='active' AND gap_days IS NOT NULL",
+      "unit": "companies"
+    },
+    "missing_n": {
+      "label": "Eligible active pitch companies lacking a complete appearance date",
+      "sql": "SELECT COUNT(*) FROM records WHERE family='pitch' AND eligible=1 AND gate_status='active' AND outcome='active' AND first_air_date IS NULL",
+      "unit": "companies"
+    },
+    "gap_short_n": {
+      "label": "Short: 0 to 364 elapsed days; count within eligible active pitch companies",
+      "sql": "SELECT COUNT(*) FROM records WHERE family='pitch' AND eligible=1 AND gate_status='active' AND outcome='active' AND gap_days BETWEEN 0 AND 364",
+      "unit": "companies"
+    },
+    "gap_recent_n": {
+      "label": "Recent: 365 to 1094 elapsed days; count within eligible active pitch companies",
+      "sql": "SELECT COUNT(*) FROM records WHERE family='pitch' AND eligible=1 AND gate_status='active' AND outcome='active' AND gap_days BETWEEN 365 AND 1094",
+      "unit": "companies"
+    },
+    "gap_middle_n": {
+      "label": "Middle: 1095 to 1824 elapsed days; count within eligible active pitch companies",
+      "sql": "SELECT COUNT(*) FROM records WHERE family='pitch' AND eligible=1 AND gate_status='active' AND outcome='active' AND gap_days BETWEEN 1095 AND 1824",
+      "unit": "companies"
+    },
+    "gap_long_n": {
+      "label": "Middle-long: 1825 to 3649 elapsed days; count within eligible active pitch companies",
+      "sql": "SELECT COUNT(*) FROM records WHERE family='pitch' AND eligible=1 AND gate_status='active' AND outcome='active' AND gap_days BETWEEN 1825 AND 3649",
+      "unit": "companies"
+    },
+    "gap_oldest_n": {
+      "label": "Longest: at least 3650 elapsed days; count within eligible active pitch companies",
+      "sql": "SELECT COUNT(*) FROM records WHERE family='pitch' AND eligible=1 AND gate_status='active' AND outcome='active' AND gap_days >= 3650",
+      "unit": "companies"
+    },
+    "gap_min": {
+      "label": "Minimum broadcast-to-own-review gap among dated eligible active pitch companies",
+      "sql": "SELECT MIN(gap_days) FROM records WHERE family='pitch' AND eligible=1 AND gate_status='active' AND outcome='active'",
+      "unit": "days"
+    },
+    "gap_max": {
+      "label": "Maximum broadcast-to-own-review gap among dated eligible active pitch companies",
+      "sql": "SELECT MAX(gap_days) FROM records WHERE family='pitch' AND eligible=1 AND gate_status='active' AND outcome='active'",
+      "unit": "days"
+    },
+    "gap_median": {
+      "label": "Median broadcast-to-own-review gap among dated eligible active pitch companies; mean of central values for even count",
+      "sql": "WITH ranked AS (SELECT gap_days, ROW_NUMBER() OVER (ORDER BY gap_days) AS rn, COUNT(*) OVER () AS n FROM records WHERE family='pitch' AND eligible=1 AND gate_status='active' AND outcome='active' AND gap_days IS NOT NULL) SELECT AVG(gap_days) FROM ranked WHERE rn IN ((n+1)/2,(n+2)/2)",
+      "unit": "days"
+    },
+    "asof_min": {
+      "label": "Earliest recorded review endpoint among eligible active pitch companies",
+      "sql": "SELECT MIN(as_of) FROM records WHERE family='pitch' AND eligible=1 AND gate_status='active' AND outcome='active'",
+      "unit": "date"
+    },
+    "asof_max": {
+      "label": "Latest recorded review endpoint among eligible active pitch companies",
+      "sql": "SELECT MAX(as_of) FROM records WHERE family='pitch' AND eligible=1 AND gate_status='active' AND outcome='active'",
+      "unit": "date"
+    },
+    "asof_distinct": {
+      "label": "Distinct recorded review endpoint dates among eligible active pitch companies",
+      "sql": "SELECT COUNT(DISTINCT as_of) FROM records WHERE family='pitch' AND eligible=1 AND gate_status='active' AND outcome='active'",
+      "unit": "dates"
+    },
+    "latest_review_n": {
+      "label": "Eligible active pitch companies at latest active-pitch review endpoint",
+      "sql": "SELECT COUNT(*) FROM records WHERE family='pitch' AND eligible=1 AND gate_status='active' AND outcome='active' AND as_of=(SELECT MAX(as_of) FROM records WHERE family='pitch' AND eligible=1 AND gate_status='active' AND outcome='active')",
+      "unit": "companies"
+    },
+    "earlier_review_n": {
+      "label": "Eligible active pitch companies before latest active-pitch review endpoint",
+      "sql": "SELECT COUNT(*) FROM records WHERE family='pitch' AND eligible=1 AND gate_status='active' AND outcome='active' AND as_of<(SELECT MAX(as_of) FROM records WHERE family='pitch' AND eligible=1 AND gate_status='active' AND outcome='active')",
+      "unit": "companies"
+    },
+    "asof_missing_n": {
+      "label": "Eligible active pitch companies with missing review endpoint",
+      "sql": "SELECT COUNT(*) FROM records WHERE family='pitch' AND eligible=1 AND gate_status='active' AND outcome='active' AND as_of IS NULL OR trim(as_of)=''",
+      "unit": "companies"
+    },
+    "negative_n": {
+      "label": "Dated eligible active pitch companies with negative stored gaps",
+      "sql": "SELECT COUNT(*) FROM records WHERE family='pitch' AND eligible=1 AND gate_status='active' AND outcome='active' AND gap_days<0",
+      "unit": "companies"
+    },
+    "gap_mismatch_n": {
+      "label": "Dated eligible active pitch companies with stored gap unequal to fresh Julian-day subtraction",
+      "sql": "SELECT COUNT(*) FROM records WHERE family='pitch' AND eligible=1 AND gate_status='active' AND outcome='active' AND gap_days IS NOT NULL AND gap_days != CAST(julianday(as_of)-julianday(first_air_date) AS INTEGER)",
+      "unit": "companies"
+    },
+    "first_mismatch_n": {
+      "label": "Eligible active pitch companies with null-safe mismatch between first_air_date and earliest complete recorded appearance date",
+      "sql": "SELECT COUNT(*) FROM records WHERE family='pitch' AND eligible=1 AND gate_status='active' AND outcome='active' AND first_air_date IS NOT (SELECT MIN(a.air_date) FROM appearances a WHERE a.id=records.id AND a.air_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]')",
+      "unit": "companies"
+    },
+    "invalid_date_n": {
+      "label": "Invalid nonblank appearance or review date values attached to eligible active pitch companies, exact ISO shape and calendar normalization check",
+      "sql": "WITH vals AS (SELECT as_of AS v FROM records WHERE family='pitch' AND eligible=1 AND gate_status='active' AND outcome='active' UNION ALL SELECT a.air_date FROM appearances a JOIN records r ON a.id=r.id WHERE r.family='pitch' AND r.eligible=1 AND r.gate_status='active' AND r.outcome='active') SELECT COUNT(*) FROM vals WHERE v IS NOT NULL AND trim(v)!='' AND (v NOT GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' OR date(v,'+0 days') IS NULL OR date(v,'+0 days')!=v)",
+      "unit": "date values"
+    },
+    "shifted_bin_n": {
+      "label": "Dated eligible active pitch companies changing fixed-day chart bins if all endpoints are replaced with latest active-pitch as_of; arithmetic only",
+      "sql": "SELECT COUNT(*) FROM records WHERE family='pitch' AND eligible=1 AND gate_status='active' AND outcome='active' AND gap_days IS NOT NULL AND (CASE WHEN gap_days<365 THEN 0 WHEN gap_days<1095 THEN 1 WHEN gap_days<1825 THEN 2 WHEN gap_days<3650 THEN 3 ELSE 4 END) != (CASE WHEN CAST(julianday((SELECT MAX(as_of) FROM records WHERE family='pitch' AND eligible=1 AND gate_status='active' AND outcome='active'))-julianday(first_air_date) AS INTEGER)<365 THEN 0 WHEN CAST(julianday((SELECT MAX(as_of) FROM records WHERE family='pitch' AND eligible=1 AND gate_status='active' AND outcome='active'))-julianday(first_air_date) AS INTEGER)<1095 THEN 1 WHEN CAST(julianday((SELECT MAX(as_of) FROM records WHERE family='pitch' AND eligible=1 AND gate_status='active' AND outcome='active'))-julianday(first_air_date) AS INTEGER)<1825 THEN 2 WHEN CAST(julianday((SELECT MAX(as_of) FROM records WHERE family='pitch' AND eligible=1 AND gate_status='active' AND outcome='active'))-julianday(first_air_date) AS INTEGER)<3650 THEN 3 ELSE 4 END)",
+      "unit": "companies"
+    },
+    "ulace_gap": {
+      "label": "Broadcast-to-own-review gap for u-lace",
+      "sql": "SELECT gap_days FROM records WHERE family='pitch' AND eligible=1 AND gate_status='active' AND outcome='active' AND id='u-lace'",
+      "unit": "days"
+    },
+    "ulace_airdate": {
+      "label": "Earliest complete recorded appearance date for u-lace",
+      "sql": "SELECT first_air_date FROM records WHERE family='pitch' AND eligible=1 AND gate_status='active' AND outcome='active' AND id='u-lace'",
+      "unit": "date"
+    },
+    "ulace_asof": {
+      "label": "Recorded review endpoint for u-lace",
+      "sql": "SELECT as_of FROM records WHERE family='pitch' AND eligible=1 AND gate_status='active' AND outcome='active' AND id='u-lace'",
+      "unit": "date"
+    },
+    "souper_gap": {
+      "label": "Broadcast-to-own-review gap for souper-cubes",
+      "sql": "SELECT gap_days FROM records WHERE family='pitch' AND eligible=1 AND gate_status='active' AND outcome='active' AND id='souper-cubes'",
+      "unit": "days"
+    },
+    "souper_airdate": {
+      "label": "Earliest complete recorded appearance date for souper-cubes",
+      "sql": "SELECT first_air_date FROM records WHERE family='pitch' AND eligible=1 AND gate_status='active' AND outcome='active' AND id='souper-cubes'",
+      "unit": "date"
+    },
+    "souper_asof": {
+      "label": "Recorded review endpoint for souper-cubes",
+      "sql": "SELECT as_of FROM records WHERE family='pitch' AND eligible=1 AND gate_status='active' AND outcome='active' AND id='souper-cubes'",
+      "unit": "date"
+    },
+    "swift_gap": {
+      "label": "Broadcast-to-own-review gap for swiftpaws",
+      "sql": "SELECT gap_days FROM records WHERE family='pitch' AND eligible=1 AND gate_status='active' AND outcome='active' AND id='swiftpaws'",
+      "unit": "days"
+    },
+    "swift_airdate": {
+      "label": "Earliest complete recorded appearance date for swiftpaws",
+      "sql": "SELECT first_air_date FROM records WHERE family='pitch' AND eligible=1 AND gate_status='active' AND outcome='active' AND id='swiftpaws'",
+      "unit": "date"
+    },
+    "swift_asof": {
+      "label": "Recorded review endpoint for swiftpaws",
+      "sql": "SELECT as_of FROM records WHERE family='pitch' AND eligible=1 AND gate_status='active' AND outcome='active' AND id='swiftpaws'",
+      "unit": "date"
+    },
+    "swift_appearances": {
+      "label": "Recorded appearance entries for SwiftPaws, not companies",
+      "sql": "SELECT appearances_n FROM records WHERE family='pitch' AND eligible=1 AND gate_status='active' AND outcome='active' AND id='swiftpaws'",
+      "unit": "appearances"
+    }
+  },
+  "chart": {
+    "title": "Recorded broadcast-to-review gaps among active pitch companies",
+    "subtitle": "{{active_n}} eligible active pitch companies, including {{missing_n}} without a complete appearance date",
+    "xlabel": "Active pitch companies",
+    "rows": [
+      {
+        "label": "0 to 364 days",
+        "key": "gap_short_n"
+      },
+      {
+        "label": "365 to 1,094 days",
+        "key": "gap_recent_n"
+      },
+      {
+        "label": "1,095 to 1,824 days",
+        "key": "gap_middle_n"
+      },
+      {
+        "label": "1,825 to 3,649 days",
+        "key": "gap_long_n"
+      },
+      {
+        "label": "3,650 days or more",
+        "key": "gap_oldest_n"
+      },
+      {
+        "label": "Missing appearance date",
+        "key": "missing_n"
+      }
+    ],
+    "note": "Elapsed calendar days, earliest complete appearance date to the company’s own review. Missing dates remain separate. A gap does not measure uninterrupted trading."
+  },
+  "checks": [
+    {
+      "company": "U-Lace",
+      "url": "https://www.u-lace.com/products/classic-black-no-tie-shoelaces",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Read official Classic Black product description, price and add-to-cart option; page also retains stale forward-looking launch text. No transaction or fulfillment test.",
+      "result": "read"
+    },
+    {
+      "company": "U-Lace",
+      "url": "https://www.tvmaze.com/episodes/31960/shark-tank-5x19-revolights-squeeky-knees-buffer-bit-u-lace",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Read episode identity, modular shoelace description, Tim Talley attribution and airdate matching recorded earliest appearance.",
+      "result": "read"
+    },
+    {
+      "company": "U-Lace",
+      "url": "https://www.prnewswire.com/news-releases/u-lace-no-tie-laces-launches-sneaker-tweets-campaign-to-help-lift-spirits-and-foster-calm-during-worldwide-pandemic-301037791.html",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Read historical company-issued campaign release. Publicity is not independent confirmation of continuous trading; numerical marketing claims not reused.",
+      "result": "read"
+    },
+    {
+      "company": "Souper Cubes",
+      "url": "https://www.soupercubes.com/products/freezer-essentials-16-piece-set",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Read official offer with product description, price, colors and add-to-cart control; no checkout or shipment tested.",
+      "result": "read"
+    },
+    {
+      "company": "Souper Cubes",
+      "url": "https://www.surlatable.com/product/souper-cubes-1-cup/4578084",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Read separate retailer listing with product description, price and manufacturer Souper Products, LLC. Accessible text does not establish immediate availability or successful checkout.",
+      "result": "read"
+    },
+    {
+      "company": "Souper Cubes",
+      "url": "https://abc.com/shows/shark-tank/news/featured-on-shark-tank/businesses-and-products-from-season-12-episode-14-of-shark-tank",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Read broadcaster roster identifying Souper Cubes and silicone freezer trays; page date matches recorded appearance.",
+      "result": "read"
+    },
+    {
+      "company": "SwiftPaws",
+      "url": "https://swiftpaws.com/",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Read priced lure-kit offers with add-to-cart options and shipping/support information; no fulfillment tested; ambiguous template stock text not used as stock proof.",
+      "result": "read"
+    },
+    {
+      "company": "SwiftPaws",
+      "url": "https://support.swiftpaws.com/kb/announcements/shipping-timeframe-update",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Read dated July operational notice describing self-assembly, high order volume and delivery delays. Historical estimate not treated as current December estimate.",
+      "result": "read"
+    },
+    {
+      "company": "SwiftPaws",
+      "url": "https://abc.com/news/5575b786-84cf-4108-b778-ece4f33ec937/category/2887649",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Read original network roster identifying SwiftPaws enrichment products; page date matches earliest recorded appearance.",
+      "result": "read"
+    },
+    {
+      "company": "SwiftPaws",
+      "url": "https://support.swiftpaws.com/kb/announcements/from-shark-tank-to-today-the-swiftpaws-journey",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Read company announcement describing subsequent Shark Tank update appearance; not a replacement for original broadcast endpoint.",
+      "result": "read"
+    }
+  ],
+  "suspicious": []
+}

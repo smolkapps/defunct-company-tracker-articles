@@ -1,0 +1,6 @@
+category,value,unit,metric_key
+"Eligible, entry present",58,companies,eligible_present
+"Eligible, array empty",54,companies,eligible_empty
+"Withheld, entry present",19,companies,withheld_present
+"Withheld, array empty",17,companies,withheld_empty
+"Legacy notable, N/A",13,companies,notable_na

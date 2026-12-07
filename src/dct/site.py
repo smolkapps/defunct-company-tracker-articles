@@ -70,7 +70,134 @@ _PKG_DIR = os.path.dirname(os.path.abspath(__file__))
 # from a source checkout and from an installed wheel.
 DEFAULT_TEMPLATE_DIR = os.path.join(_PKG_DIR, "templates")
 DEFAULT_STATIC_DIR = os.path.join(_PKG_DIR, "static")
+DEFAULT_REPORTS_MANIFEST = os.path.join(_PKG_DIR, "data", "reports_2026_12_06.json")
 DEFAULT_UMAMI_SCRIPT_URL = "https://umami.smolkin.org/script.js"
+
+_COMPANY_LINK_RE = re.compile(r'<a href="\.\./companies/([^"/]+)\.html">(.*?)</a>', re.S)
+
+
+def _load_reports_manifest(path: str = DEFAULT_REPORTS_MANIFEST) -> dict[str, Any]:
+    if not os.path.isfile(path):
+        return {"snapshot_date": "", "reports": []}
+    with open(path, "r", encoding="utf-8") as fh:
+        payload = json.load(fh)
+    if not isinstance(payload, dict) or not isinstance(payload.get("reports"), list):
+        return {"snapshot_date": "", "reports": []}
+    return payload
+
+
+def _resolve_report_company_links(body_html: str, emitted_slugs: set[str]) -> str:
+    """Keep links only to company pages emitted in the active build."""
+    def _replace(match: re.Match[str]) -> str:
+        slug, label = match.group(1), match.group(2)
+        if slug in emitted_slugs:
+            return match.group(0)
+        return f'<span class="archive-ref">{label}</span>'
+
+    return _COMPANY_LINK_RE.sub(_replace, body_html)
+
+
+def _data_report_jsonld(
+    report: dict[str, Any], site_url: str, site_name: str, snapshot_date: str
+) -> str:
+    node: dict[str, Any] = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": report["title"],
+        "description": report["description"],
+        "inLanguage": "en",
+        "isAccessibleForFree": True,
+        "articleSection": "Data reports",
+        "publisher": {"@type": "Organization", "name": site_name},
+        "citation": {
+            "@type": "Dataset",
+            "name": f"{site_name} December 2026 review snapshot",
+            "description": "Selected research records; article eligibility is a dated editorial decision.",
+            "identifier": report.get("dataset_id", "DCT-private-2026-12-06"),
+        },
+    }
+    if full_date(snapshot_date):
+        node["datePublished"] = snapshot_date
+        node["dateModified"] = snapshot_date
+    if site_url:
+        page_url = f"{site_url}/reports/{report['slug']}.html"
+        node["url"] = page_url
+        node["mainEntityOfPage"] = page_url
+        node["publisher"]["@id"] = f"{site_url}/#publisher"
+        node["citation"]["isBasedOn"] = f"{site_url}/"
+    return _json_for_script(node)
+
+
+def _reports_breadcrumb_jsonld(
+    site_url: str, report: dict[str, Any] | None = None
+) -> str:
+    base = site_url.rstrip("/") if site_url else ""
+    items: list[dict[str, Any]] = [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "All companies",
+            "item": f"{base}/" if base else "index.html",
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Data reports",
+            "item": f"{base}/reports/" if base else "reports/",
+        },
+    ]
+    if report is not None:
+        items.append(
+            {
+                "@type": "ListItem",
+                "position": 3,
+                "name": report["title"],
+                "item": (
+                    f"{base}/reports/{report['slug']}.html"
+                    if base
+                    else f"reports/{report['slug']}.html"
+                ),
+            }
+        )
+    return _json_for_script(
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": items,
+        }
+    )
+
+
+def _reports_index_jsonld(
+    reports: list[dict[str, Any]], site_url: str, site_name: str
+) -> str:
+    base = site_url.rstrip("/") if site_url else ""
+    items: list[dict[str, Any]] = []
+    for pos, rep in enumerate(reports, start=1):
+        item: dict[str, Any] = {
+            "@type": "ListItem",
+            "position": pos,
+            "name": rep["title"],
+        }
+        if base:
+            item["url"] = f"{base}/reports/{rep['slug']}.html"
+        items.append(item)
+    node: dict[str, Any] = {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": f"Data reports | {site_name}",
+        "description": "Ten SQL-audited data reports on the December 6, 2026 Defunct Company Tracker snapshot.",
+        "isPartOf": {"@type": "WebSite", "name": site_name},
+        "mainEntity": {
+            "@type": "ItemList",
+            "numberOfItems": len(items),
+            "itemListElement": items,
+        },
+    }
+    if base:
+        node["url"] = f"{base}/reports/"
+        node["isPartOf"]["url"] = f"{base}/"
+    return _json_for_script(node)
 
 
 def _jsonld_for(report: StatusReport, site_url: str) -> str:
@@ -373,7 +500,7 @@ class SiteGenerator:
         companies_dir = os.path.join(out_dir, "companies")
         os.makedirs(companies_dir, exist_ok=True)
         # Rebuilding must not leave old verified claims on generated routes.
-        for directory in (companies_dir, os.path.join(out_dir, "status"), os.path.join(out_dir, "collections")):
+        for directory in (companies_dir, os.path.join(out_dir, "status"), os.path.join(out_dir, "collections"), os.path.join(out_dir, "reports")):
             if os.path.isdir(directory):
                 for filename in os.listdir(directory):
                     if filename.endswith(".html"):
@@ -386,9 +513,9 @@ class SiteGenerator:
             for fn in os.listdir(self.static_dir):
                 if fn.startswith("._") or fn == ".DS_Store":
                     continue  # macOS metadata, never publish
-                shutil.copy2(
-                    os.path.join(self.static_dir, fn), os.path.join(assets_dir, fn)
-                )
+                src_path = os.path.join(self.static_dir, fn)
+                if os.path.isfile(src_path):
+                    shutil.copy2(src_path, os.path.join(assets_dir, fn))
 
         published = result.publishable
         unpublished = result.unpublishable
@@ -757,6 +884,73 @@ class SiteGenerator:
             _write(os.path.join(out_dir, route, "index.html"), page)
             auxiliary_pages.append((f"{route}/", ""))
 
+        # --- data reports (snapshot edition) ------------------------------- #
+        reports_manifest = _load_reports_manifest()
+        data_reports = list(reports_manifest.get("reports", []))
+        snapshot_date = str(reports_manifest.get("snapshot_date") or "")
+        static_reports_dir = os.path.join(self.static_dir, "reports")
+        has_report_templates = (
+            os.path.exists(os.path.join(self.template_dir, "reports_index.html"))
+            and os.path.exists(os.path.join(self.template_dir, "report.html"))
+        )
+        emitted_reports: list[dict[str, Any]] = []
+        if data_reports and has_report_templates and os.path.isdir(static_reports_dir):
+            reports_out = os.path.join(out_dir, "reports")
+            charts_out = os.path.join(reports_out, "charts")
+            os.makedirs(charts_out, exist_ok=True)
+            static_reg = os.path.join(static_reports_dir, "numbers-check.csv")
+            if os.path.isfile(static_reg):
+                shutil.copy2(static_reg, os.path.join(reports_out, "numbers-check.csv"))
+            static_charts = os.path.join(static_reports_dir, "charts")
+            if os.path.isdir(static_charts):
+                for fn in os.listdir(static_charts):
+                    if fn.startswith("._") or fn == ".DS_Store":
+                        continue
+                    src_ch = os.path.join(static_charts, fn)
+                    if os.path.isfile(src_ch):
+                        shutil.copy2(src_ch, os.path.join(charts_out, fn))
+
+            emitted_slugs = {r.company.slug for r in published} | {
+                r.company.slug
+                for r in unpublished
+                if normalize_identity(r.company.name) in research_by_name
+            }
+            reports_index_html = self.env.get_template("reports_index.html").render(
+                **self._ctx(
+                    rel_root="../",
+                    canonical_url=f"{self.site_url}/reports/" if self.site_url else "",
+                    n_companies=n_companies,
+                    reports=data_reports,
+                    has_cabinet_health="cabinet-health" in emitted_slugs,
+                    jsonld=_reports_index_jsonld(data_reports, self.site_url, self.site_name),
+                    breadcrumb_jsonld=_reports_breadcrumb_jsonld(self.site_url),
+                )
+            )
+            _write(os.path.join(reports_out, "index.html"), reports_index_html)
+            auxiliary_pages.append(("reports/", snapshot_date))
+
+            report_tpl = self.env.get_template("report.html")
+            for idx, rep in enumerate(data_reports):
+                prev_rep = data_reports[idx - 1] if idx > 0 else None
+                next_rep = data_reports[idx + 1] if idx + 1 < len(data_reports) else None
+                body_html = _resolve_report_company_links(rep["body_html"], emitted_slugs)
+                rep_html = report_tpl.render(
+                    **self._ctx(
+                        rel_root="../",
+                        canonical_url=f"{self.site_url}/reports/{rep['slug']}.html" if self.site_url else "",
+                        n_companies=n_companies,
+                        report=rep,
+                        body_html=body_html,
+                        prev_report=prev_rep,
+                        next_report=next_rep,
+                        jsonld=_data_report_jsonld(rep, self.site_url, self.site_name, snapshot_date),
+                        breadcrumb_jsonld=_reports_breadcrumb_jsonld(self.site_url, rep),
+                    )
+                )
+                _write(os.path.join(reports_out, f"{rep['slug']}.html"), rep_html)
+                auxiliary_pages.append((f"reports/{rep['slug']}.html", snapshot_date))
+                emitted_reports.append(rep)
+
         # --- sitemap, robots, llms ----------------------------------------- #
         latest = _latest_as_of(published)
         self._write_sitemap(
@@ -771,7 +965,7 @@ class SiteGenerator:
             ],
         )
         self._write_robots(out_dir)
-        self._write_llms(out_dir, published)
+        self._write_llms(out_dir, published, emitted_reports)
 
         return {
             "pages": len(written_pages) + len(research_only_pages) + len(hub_pages) + len(auxiliary_pages) + 4 + int(bool(collection_members["other-companies"])),
@@ -780,6 +974,7 @@ class SiteGenerator:
             "withheld": len(unpublished),
             "hubs": len(hub_pages),
             "auxiliary_pages": len(auxiliary_pages),
+            "reports": len(emitted_reports),
             "changes": len(changes),
             "rss": int(self._ctx()["rss_enabled"]),
         }
@@ -840,9 +1035,15 @@ class SiteGenerator:
             lines.extend(["", f"Sitemap: {self.site_url}/sitemap.xml", f"# LLMs: {self.site_url}/llms.txt"])
         _write(os.path.join(out_dir, "robots.txt"), "\n".join(lines) + "\n")
 
-    def _write_llms(self, out_dir: str, published: Iterable[StatusReport]) -> None:
+    def _write_llms(
+        self,
+        out_dir: str,
+        published: Iterable[StatusReport],
+        data_reports: Iterable[dict[str, Any]] = (),
+    ) -> None:
         base = (self.site_url or "https://defunctcompanies.com").rstrip("/")
         reports = list(published)
+        data_reports = list(data_reports)
         lines = [
             f"# {self.site_name} ({base}/)",
             "",
@@ -853,7 +1054,7 @@ class SiteGenerator:
             "## Core Reference Pages",
             f"- [Home & Company Status Directory]({base}/): Search and filter all {len(reports)} verified company status reports.",
             f"- [Research & Verification Methodology]({base}/methodology.html): Evidence standards, confidence thresholds, status definitions, and primary-source verification rules.",
-            f"- [Editorial Standards]({base}/editorial-standards/) · [Corrections]({base}/corrections/) · [Status Changes]({base}/changes/)",
+            f"- [Data Reports (December 6, 2026 Snapshot)]({base}/reports/) · [Editorial Standards]({base}/editorial-standards/) · [Corrections]({base}/corrections/) · [Status Changes]({base}/changes/)",
             f"- [Privacy Policy]({base}/privacy.html) · [XML Sitemap]({base}/sitemap.xml)",
             "",
             "## Browse by Operational Status",
@@ -871,6 +1072,10 @@ class SiteGenerator:
             as_of = f" (as of {r.as_of})" if r.as_of else ""
             summary = " ".join((r.summary or "").split())
             lines.append(f"- [{r.company.name}]({base}/companies/{slug}.html) — **{status_val.upper()}**{as_of}: {summary}")
+        if data_reports:
+            lines.extend(["", "## Data Reports (December 6, 2026 Snapshot)"])
+            for dr in data_reports:
+                lines.append(f"- [{dr['title']}]({base}/reports/{dr['slug']}.html): {dr['description']}")
         _write(os.path.join(out_dir, "llms.txt"), "\n".join(lines) + "\n")
 
 

@@ -1,0 +1,11 @@
+report_id,slug,feature_prose_words,registered_figures,rerun_scalar_queries,chart_categories,distinct_tracker_paths,status
+01,who-makes-the-index-denominator-audit,1406,34,34,11,3,pass
+02,season-most-operating-records,1371,204,204,16,3,pass
+03,what-changes-hands-in-an-acquisition,1438,21,21,6,3,pass
+04,why-an-unresolved-file-can-be-the-right-answer,1358,19,18,5,3,pass
+05,broadcast-to-review-gaps-not-retail-lifespans,1338,32,32,6,3,pass
+06,what-televised-deal-field-records,1375,13,10,4,3,pass
+07,aliases-are-not-verified-rebrands,1394,15,15,6,3,pass
+08,how-much-evidence-backs-a-closure-label,1418,34,30,5,3,pass
+09,when-was-evidence-reviewed,1398,29,29,4,3,pass
+10,what-registry-records-can-establish,1360,11,9,5,3,pass

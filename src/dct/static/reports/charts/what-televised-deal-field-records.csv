@@ -1,0 +1,5 @@
+category,value,unit,metric_key
+Yes: true flag,15,appearances,deal_yes
+No: false flag,58,appearances,deal_no
+Null: key present,67,appearances,deal_null
+Absent: key missing,4,appearances,deal_absent

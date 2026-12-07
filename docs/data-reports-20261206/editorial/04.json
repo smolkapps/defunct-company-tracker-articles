@@ -1,0 +1,180 @@
+{
+  "title": "Why an unresolved file can be the right answer",
+  "slug": "why-an-unresolved-file-can-be-the-right-answer",
+  "description": "The tracker separates explicit unresolved records from operating and closure proposals withheld at its evidence gate. Concrete files show why that matters.",
+  "question": "How much of the withheld cohort was explicitly unresolved in the raw research, and what happened to named status proposals at the gate?",
+  "how": "We counted company rows in records.csv, not appearances or source URLs. Among {{tracker_total}} researched firms, {{withheld_total}} have eligible = 0. We cross-tabulated those rows by raw_status and cohort, preserving operating separately from closed and unresolved. The chart partitions the withheld denominator into disjoint raw-status and origin cells. We traced selected records through input_file and input_locator, read their original claims and the pinned historical audit, and checked the underlying public pages. These checks do not change the historical gate counts. The tracker is not a random sample and supports no general show survival rate or causal inference.",
+  "metrics": {
+    "tracker_total": {
+      "label": "Researched company rows in the full tracker",
+      "sql": "SELECT COUNT(*) FROM records",
+      "unit": "companies"
+    },
+    "eligible_total": {
+      "label": "Article-eligible company rows in the full tracker",
+      "sql": "SELECT COUNT(*) FROM records WHERE eligible = 1",
+      "unit": "companies"
+    },
+    "withheld_total": {
+      "label": "Withheld company rows, denominator for the chart",
+      "sql": "SELECT COUNT(*) FROM records WHERE eligible = 0",
+      "unit": "companies"
+    },
+    "raw_unresolved_total": {
+      "label": "Withheld companies explicitly marked unresolved in raw research",
+      "sql": "SELECT COUNT(*) FROM records WHERE eligible = 0 AND raw_status = 'unresolved'",
+      "unit": "companies"
+    },
+    "named_withheld_total": {
+      "label": "Withheld companies with a non-unresolved raw status proposal",
+      "sql": "SELECT COUNT(*) FROM records WHERE eligible = 0 AND raw_status <> 'unresolved'",
+      "unit": "companies"
+    },
+    "earlier_unresolved": {
+      "label": "Earlier-batch companies withheld with raw unresolved status, within the withheld denominator",
+      "sql": "SELECT COUNT(*) FROM records WHERE eligible = 0 AND cohort = 'earlier_batch' AND raw_status = 'unresolved'",
+      "unit": "companies"
+    },
+    "companion_unresolved": {
+      "label": "Companion companies withheld with raw unresolved status, within the withheld denominator",
+      "sql": "SELECT COUNT(*) FROM records WHERE eligible = 0 AND cohort = 'companion' AND raw_status = 'unresolved'",
+      "unit": "companies"
+    },
+    "inherited_unresolved": {
+      "label": "Inherited-pitch companies withheld with raw unresolved status, within the withheld denominator",
+      "sql": "SELECT COUNT(*) FROM records WHERE eligible = 0 AND cohort = 'inherited_pitch' AND raw_status = 'unresolved'",
+      "unit": "companies"
+    },
+    "earlier_closed": {
+      "label": "Earlier-batch companies withheld despite a raw closed proposal, within the withheld denominator",
+      "sql": "SELECT COUNT(*) FROM records WHERE eligible = 0 AND cohort = 'earlier_batch' AND raw_status = 'closed'",
+      "unit": "companies"
+    },
+    "earlier_operating": {
+      "label": "Earlier-batch companies withheld despite a raw operating proposal, within the withheld denominator",
+      "sql": "SELECT COUNT(*) FROM records WHERE eligible = 0 AND cohort = 'earlier_batch' AND raw_status = 'operating'",
+      "unit": "companies"
+    },
+    "earlier_total": {
+      "label": "All companies originating in the earlier-batch cohort",
+      "sql": "SELECT COUNT(*) FROM records WHERE cohort = 'earlier_batch'",
+      "unit": "companies"
+    },
+    "companion_total": {
+      "label": "All companies originating in the companion cohort",
+      "sql": "SELECT COUNT(*) FROM records WHERE cohort = 'companion'",
+      "unit": "companies"
+    },
+    "inherited_total": {
+      "label": "All companies originating in the inherited-pitch cohort",
+      "sql": "SELECT COUNT(*) FROM records WHERE cohort = 'inherited_pitch'",
+      "unit": "companies"
+    },
+    "unresolved_eligible": {
+      "label": "Companies with raw unresolved status that qualify for an article",
+      "sql": "SELECT COUNT(*) FROM records WHERE raw_status = 'unresolved' AND eligible = 1",
+      "unit": "companies"
+    },
+    "withheld_source_rows": {
+      "label": "Source-table entries attached to withheld companies, not independent supports",
+      "sql": "SELECT COUNT(*) FROM sources s JOIN records r ON r.id = s.id WHERE r.eligible = 0",
+      "unit": "source entries"
+    },
+    "bootaybag_sources": {
+      "label": "Source entries in BootayBag's record, not independent closure supports",
+      "sql": "SELECT source_n FROM records WHERE id = 'bootaybag'",
+      "unit": "source entries"
+    },
+    "cabinet_sources": {
+      "label": "Source entries in Cabinet Health's record",
+      "sql": "SELECT source_n FROM records WHERE id = 'cabinet-health'",
+      "unit": "source entries"
+    },
+    "fish_dated_sources": {
+      "label": "Fish Fixe source entries carrying recorded access dates in the supplied dataset",
+      "sql": "SELECT dated_source_n FROM records WHERE id = 'fish-fixe'",
+      "unit": "source entries"
+    }
+  },
+  "chart": {
+    "title": "What the withheld files originally said",
+    "subtitle": "Disjoint origin and raw-status cells among {{withheld_total}} withheld researched companies",
+    "xlabel": "Withheld company records",
+    "rows": [
+      {
+        "label": "Earlier: unresolved",
+        "key": "earlier_unresolved"
+      },
+      {
+        "label": "Companion: unresolved",
+        "key": "companion_unresolved"
+      },
+      {
+        "label": "Inherited: unresolved",
+        "key": "inherited_unresolved"
+      },
+      {
+        "label": "Earlier: closed",
+        "key": "earlier_closed"
+      },
+      {
+        "label": "Earlier: operating",
+        "key": "earlier_operating"
+      }
+    ],
+    "note": "These are raw labels in withheld files. Earlier, companion and inherited identify input groups. Neither a proposed closure nor proposed operation is an accepted verdict."
+  },
+  "checks": [
+    {
+      "company": "Cabinet Health",
+      "url": "https://www.cpsc.gov/Recalls/2025/Cabinet-Health-Recalls-4-oz-Refillable-Medicine-Bottles-Due-to-Failure-to-Retain-Child-Resistance-Risk-of-Child-Poisoning",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Read the federal recall details. The notice identifies Cabinet Health Inc., specifies affected bottles and a replacement-lid remedy, and says the medication is unaffected. It is not a current company-wide operating review.",
+      "result": "read"
+    },
+    {
+      "company": "Fish Fixe",
+      "url": "https://shop.fishfixe.com/",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Read the official store. It displays Ordering is currently unavailable while retaining seafood-box delivery descriptions and navigation. This does not establish permanent closure or fulfillment.",
+      "result": "read"
+    },
+    {
+      "company": "BootayBag",
+      "url": "https://sincerelyellyette.substack.com/p/welcome-to-my-substack",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Read Ellyette Gheno's first-person account. It says she exited BootayBag and describes walking away. Founder exit is not independently a company closure finding.",
+      "result": "read"
+    },
+    {
+      "company": "BootayBag",
+      "url": "https://www.inc.com/annabel-burba/why-this-shark-tank-brand-disappeared-from-the-internet/91104332",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Read Annabel Burba's Inc. article. It reports stopped shipping, deactivated social accounts and a shut website, and discusses the founder's explanation. Customer complaints remain reported allegations, not adjudicated findings.",
+      "result": "read"
+    },
+    {
+      "company": "BootayBag",
+      "url": "https://search.sunbiz.org/Inquiry/CorporationSearch/SearchResultDetail?aggregateId=flal-l24000231706-944acd3e-450d-4c05-9f10-de4dd334bbfb&directionType=Initial&inquirytype=EntityName&listNameOrder=BOOSVENTURES+L140000486330&searchNameOrder=BOOTAYBAG+L240002317060&searchTerm=Boos+Ventures%2C+LLC",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Read Florida's entity detail for BOOTAYBAG, LLC, document L24000231706. It lists INACTIVE and administrative dissolution for annual report, with Ellyette Gheno as agent and authorized member. This detail does not supply the earlier corporate succession chain.",
+      "result": "read"
+    },
+    {
+      "company": "BootayBag",
+      "url": "https://thebootaybags.com/",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Read the page's membership copy, affiliate disclosure and floating-card disclaimer. It says the website no longer delivers products directly and links to similar Amazon products. No identity or fulfillment continuity was verified.",
+      "result": "read"
+    }
+  ],
+  "literals": [
+    {
+      "label": "Terminal corroboration floor",
+      "value": "two independent status supports",
+      "source": "../provenance/dct/verify.py, verify_report: the minimum for defunct and bankrupt status is raised to two independent relevant supports; ../provenance/dct/data/historical-status-audit.json applies this policy to BootayBag",
+      "unit": "independent status supports"
+    }
+  ],
+  "suspicious": []
+}

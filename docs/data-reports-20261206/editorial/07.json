@@ -1,0 +1,180 @@
+{
+  "title": "Aliases are not verified rebrands",
+  "slug": "aliases-are-not-verified-rebrands",
+  "description": "An audit of alias-bearing tracker records separates brand changes, acquisitions, trading names and unresolved identities without counting names as firms.",
+  "question": "Do recorded aliases identify verified renamed outcomes, or coexist with other outcomes and different kinds of identity?",
+  "how": "Count each records row once. The substantive slice is alias_n > 0, meaning a nonempty recorded alias array: {{alias_total}} of {{tracker_total}} researched firms. Partition that slice by stored outcome, including withheld, without joining appearances or sources. Eligible means eligible = 1 in the stored gate. Compare legal_n > 0, legal_n = 0 and legal_n IS NULL as populated, empty and missing fields, not verified corporate standing. Public source checks clarify selected examples and do not alter historical gate counts. The tracker is not a random sample; unresolved cases are withheld, and no general show survival rate or causal effect is estimated.",
+  "metrics": {
+    "tracker_total": {
+      "label": "All researched tracker firms",
+      "sql": "SELECT COUNT(*) FROM records",
+      "unit": "companies"
+    },
+    "alias_total": {
+      "label": "Firms with a nonempty alias array, among all tracker firms",
+      "sql": "SELECT COUNT(*) FROM records WHERE alias_n > 0",
+      "unit": "companies"
+    },
+    "without_alias": {
+      "label": "Firms with an empty alias array, among all tracker firms",
+      "sql": "SELECT COUNT(*) FROM records WHERE alias_n = 0",
+      "unit": "companies"
+    },
+    "alias_active": {
+      "label": "Firms with outcome active, among alias-bearing tracker firms",
+      "sql": "SELECT COUNT(*) FROM records WHERE alias_n > 0 AND outcome = 'active'",
+      "unit": "companies"
+    },
+    "alias_acquired": {
+      "label": "Firms with outcome acquired, among alias-bearing tracker firms",
+      "sql": "SELECT COUNT(*) FROM records WHERE alias_n > 0 AND outcome = 'acquired'",
+      "unit": "companies"
+    },
+    "alias_renamed": {
+      "label": "Firms with outcome renamed, among alias-bearing tracker firms",
+      "sql": "SELECT COUNT(*) FROM records WHERE alias_n > 0 AND outcome = 'renamed'",
+      "unit": "companies"
+    },
+    "alias_bankrupt": {
+      "label": "Firms with outcome bankrupt, among alias-bearing tracker firms",
+      "sql": "SELECT COUNT(*) FROM records WHERE alias_n > 0 AND outcome = 'bankrupt'",
+      "unit": "companies"
+    },
+    "alias_defunct": {
+      "label": "Firms with outcome defunct, among alias-bearing tracker firms",
+      "sql": "SELECT COUNT(*) FROM records WHERE alias_n > 0 AND outcome = 'defunct'",
+      "unit": "companies"
+    },
+    "alias_withheld": {
+      "label": "Firms with outcome withheld, among alias-bearing tracker firms",
+      "sql": "SELECT COUNT(*) FROM records WHERE alias_n > 0 AND outcome = 'withheld'",
+      "unit": "companies"
+    },
+    "alias_eligible": {
+      "label": "Article-eligible firms among alias-bearing tracker firms",
+      "sql": "SELECT COUNT(*) FROM records WHERE alias_n > 0 AND eligible = 1",
+      "unit": "companies"
+    },
+    "alias_not_renamed": {
+      "label": "Firms whose selected outcome is not renamed, among alias-bearing tracker firms, including withheld",
+      "sql": "SELECT COUNT(*) FROM records WHERE alias_n > 0 AND outcome <> 'renamed'",
+      "unit": "companies"
+    },
+    "eligible_alias_not_renamed": {
+      "label": "Firms with another outcome among article-eligible alias-bearing tracker firms",
+      "sql": "SELECT COUNT(*) FROM records WHERE alias_n > 0 AND eligible = 1 AND outcome <> 'renamed'",
+      "unit": "companies"
+    },
+    "alias_legal_present": {
+      "label": "Firms with populated legal-name arrays among alias-bearing tracker firms",
+      "sql": "SELECT COUNT(*) FROM records WHERE alias_n > 0 AND legal_n > 0",
+      "unit": "companies"
+    },
+    "alias_legal_empty": {
+      "label": "Firms with empty legal-name arrays among alias-bearing tracker firms",
+      "sql": "SELECT COUNT(*) FROM records WHERE alias_n > 0 AND legal_n = 0",
+      "unit": "companies"
+    },
+    "alias_legal_missing": {
+      "label": "Firms with missing legal-name count among alias-bearing tracker firms",
+      "sql": "SELECT COUNT(*) FROM records WHERE alias_n > 0 AND legal_n IS NULL",
+      "unit": "companies"
+    }
+  },
+  "chart": {
+    "title": "Aliases coexist with different outcomes",
+    "subtitle": "Selected outcomes of {{alias_total}} researched firms with recorded aliases",
+    "xlabel": "Companies",
+    "rows": [
+      {
+        "label": "Active",
+        "key": "alias_active"
+      },
+      {
+        "label": "Withheld",
+        "key": "alias_withheld"
+      },
+      {
+        "label": "Acquired",
+        "key": "alias_acquired"
+      },
+      {
+        "label": "Renamed",
+        "key": "alias_renamed"
+      },
+      {
+        "label": "Bankrupt",
+        "key": "alias_bankrupt"
+      },
+      {
+        "label": "Defunct",
+        "key": "alias_defunct"
+      }
+    ],
+    "note": "One row per firm with at least one recorded alias. A spelling variant is enough for inclusion; a verified change of name is not required."
+  },
+  "checks": [
+    {
+      "company": "AfreSheet",
+      "url": "https://peelaways.com/pages/our-story",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Company story explicitly says AFreSHeet is now PeelAways. Brand continuity only, not legal standing.",
+      "result": "read"
+    },
+    {
+      "company": "Doorbot / Ring",
+      "url": "https://press.aboutamazon.com/2018/4/amazon-and-ring-close-acquisition-now-working-together-to-empower-neighbors-with-affordable-ways-to-monitor-their-homes-and-reduce-crime-in-neighborhoods",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Amazon says acquisition is complete and Ring will continue under its brand. Historical transaction evidence, not current fulfillment.",
+      "result": "read"
+    },
+    {
+      "company": "Buzzy",
+      "url": "https://paincarelabs.com/about",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Company describes Pain Care Labs as a dba of MMJ Labs and discusses Buzzy. No independent registry certification.",
+      "result": "read"
+    },
+    {
+      "company": "Buzzy",
+      "url": "https://paincarelabs.com/buzzy",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Buzzy product page displays products and shopping links. No order placed or medical claims verified.",
+      "result": "read"
+    },
+    {
+      "company": "Doorbot / Ring",
+      "url": "https://www.ftc.gov/legal-library/browse/cases-proceedings/2023113-ring-llc",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Readable case summary retrieved; extraction did not independently establish entity name or standing. Not used to verify that claim.",
+      "result": "read"
+    },
+    {
+      "company": "Doorbot / Ring",
+      "url": "https://www.namepros.com/blog/inside-interview-behind-the-rebranding-of-doorbot-to-ring-com.869567/",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Read the founder interview, including direct question and response about rebranding DoorBot as Ring. No legal name amendment established.",
+      "result": "read"
+    }
+  ],
+  "case_links": [
+    {
+      "company": "AfreSheet",
+      "url": "https://defunctcompanies.com/companies/afresheet.html"
+    },
+    {
+      "company": "Doorbot / Ring",
+      "url": "https://defunctcompanies.com/companies/doorbot-ring.html"
+    },
+    {
+      "company": "Buzzy",
+      "url": "https://defunctcompanies.com/companies/buzzy.html"
+    }
+  ],
+  "suspicious": [
+    {
+      "url": "https://www.namepros.com/blog/inside-interview-behind-the-rebranding-of-doorbot-to-ring-com.869567/",
+      "description": "An unrelated reader comment jokingly instructs readers to sign in blood. Ignored as irrelevant unsafe source text; no action taken."
+    }
+  ]
+}

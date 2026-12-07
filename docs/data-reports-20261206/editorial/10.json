@@ -1,0 +1,183 @@
+{
+  "title": "What registry records can establish, and what they cannot",
+  "slug": "what-registry-records-can-establish",
+  "description": "Registry-array coverage across researched pitch dossiers shows why entity identity, legal standing, trademark status and brand trading need separate claims.",
+  "question": "What does recorded registry evidence establish, and how does its presence differ between eligible and withheld pitch dossiers?",
+  "how": "We count the {{pitch_total}} pitch-schema companies in records.csv, including {{inherited_pitch}} inherited pitch records whose registry arrays are explicitly empty. A nonempty array means registry_n > 0, not verified current legal standing. We cross this coverage indicator with the stored eligible flag, yielding {{eligible_present}} eligible with entries, {{eligible_empty}} eligible without entries, {{withheld_present}} withheld with entries and {{withheld_empty}} withheld without entries. The {{notable_na}} legacy notable records have SQL NULL for registry_n and are shown separately as not applicable. Companies are counted once regardless of array length. Historical gates remain unchanged by current source checks; the tracker contains only researched firms, is not a random sample, and withholds unresolved cases.",
+  "metrics": {
+    "pitch_total": {
+      "label": "All companies in the pitch-schema family, including inherited pitch records; denominator for registry coverage",
+      "sql": "SELECT COUNT(*) FROM records WHERE family = 'pitch'",
+      "unit": "companies"
+    },
+    "registry_present": {
+      "label": "Pitch-schema companies with a nonempty registry array; denominator is all pitch-schema companies",
+      "sql": "SELECT COUNT(*) FROM records WHERE family = 'pitch' AND registry_n > 0",
+      "unit": "companies"
+    },
+    "registry_empty": {
+      "label": "Pitch-schema companies with an explicitly empty registry array; denominator is all pitch-schema companies",
+      "sql": "SELECT COUNT(*) FROM records WHERE family = 'pitch' AND registry_n = 0",
+      "unit": "companies"
+    },
+    "inherited_pitch": {
+      "label": "Inherited pitch-schema records with explicitly empty registry arrays; denominator is all pitch-schema companies",
+      "sql": "SELECT COUNT(*) FROM records WHERE family = 'pitch' AND cohort = 'inherited_pitch' AND registry_n = 0",
+      "unit": "companies"
+    },
+    "notable_na": {
+      "label": "Legacy notable companies with registry coverage not applicable because registry_n is NULL; denominator is all tracker companies",
+      "sql": "SELECT COUNT(*) FROM records WHERE family = 'notable' AND registry_n IS NULL",
+      "unit": "companies"
+    },
+    "eligible_present": {
+      "label": "Eligible pitch-schema companies with a nonempty registry array; denominator is all pitch-schema companies",
+      "sql": "SELECT COUNT(*) FROM records WHERE family = 'pitch' AND eligible = 1 AND registry_n > 0",
+      "unit": "companies"
+    },
+    "eligible_empty": {
+      "label": "Eligible pitch-schema companies with an empty registry array; denominator is all pitch-schema companies",
+      "sql": "SELECT COUNT(*) FROM records WHERE family = 'pitch' AND eligible = 1 AND registry_n = 0",
+      "unit": "companies"
+    },
+    "withheld_present": {
+      "label": "Withheld pitch-schema companies with a nonempty registry array; denominator is all pitch-schema companies",
+      "sql": "SELECT COUNT(*) FROM records WHERE family = 'pitch' AND eligible = 0 AND registry_n > 0",
+      "unit": "companies"
+    },
+    "withheld_empty": {
+      "label": "Withheld pitch-schema companies with an empty registry array; denominator is all pitch-schema companies",
+      "sql": "SELECT COUNT(*) FROM records WHERE family = 'pitch' AND eligible = 0 AND registry_n = 0",
+      "unit": "companies"
+    }
+  },
+  "chart": {
+    "title": "Registry evidence coverage and article eligibility",
+    "subtitle": "Records with or without a structured registry entry",
+    "xlabel": "Companies",
+    "rows": [
+      {
+        "label": "Eligible, entry present",
+        "key": "eligible_present"
+      },
+      {
+        "label": "Eligible, array empty",
+        "key": "eligible_empty"
+      },
+      {
+        "label": "Withheld, entry present",
+        "key": "withheld_present"
+      },
+      {
+        "label": "Withheld, array empty",
+        "key": "withheld_empty"
+      },
+      {
+        "label": "Legacy notable, N/A",
+        "key": "notable_na"
+      }
+    ],
+    "note": "“Entry” means a stored registry-array item, not proof of standing. Notable company inputs do not have this field. An empty list and an inapplicable field are not the same."
+  },
+  "checks": [
+    {
+      "company": "SwiftPaws",
+      "url": "https://search.sunbiz.org/Inquiry/CorporationSearch/SearchResultDetail?inquirytype=EntityName&directionType=CurrentList&searchNameOrder=SWIFTPAWS%20F200000020640&aggregateId=forp-f20000002064-8196b997-5a20-42fa-8ec6-a46f0c3bd3df&searchTerm=SWIFT%20PAWS%2C%20LLC.&listNameOrder=SWIFTPAWS%20F200000020640",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Florida detail identifies SWIFT PAWS, INC. as a foreign profit corporation, state DE, status ACTIVE, with Meghan Wolfgram and annual report information. This is not a Delaware standing certificate.",
+      "result": "read"
+    },
+    {
+      "company": "SwiftPaws",
+      "url": "https://search.sunbiz.org/Inquiry/CorporationSearch/SearchResultDetail?inquirytype=EntityName&directionType=CurrentList&searchNameOrder=SWIFTPAWS%20L120000877040&aggregateId=flal-l12000087704-4dcd91dc-88a5-4892-9953-86063691ad29&searchTerm=SWIFT%20PAWS%2C%20LLC.&listNameOrder=SWIFTPAWS%20F200000020640",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Florida LLC detail displays INACTIVE, last event CONVERSION, Meghan Wolfgram and federal identification matching the corporation detail. Inactive alone is not a brand-closure finding.",
+      "result": "read"
+    },
+    {
+      "company": "SwiftPaws",
+      "url": "https://search.sunbiz.org/Inquiry/CorporationSearch/ConvertTiffToPDF?storagePath=COR%5C2020%5C0507%5C44084813.Tif&documentNumber=L12000087704",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Attempted original conversion document. Fetch exposed cover material naming SWIFT PAWS, LLC and conversion, not a complete readable instrument; a subsequent read-only GET returned HTML rather than a parseable PDF. No claim about independently inspected conversion-plan terms is made.",
+      "result": "unavailable"
+    },
+    {
+      "company": "SwiftPaws",
+      "url": "https://support.swiftpaws.com/kb/announcements/shipping-timeframe-update",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Company operational notice describes assembly and processing orders. Used only as company-reported activity, not verified fulfillment or solvency.",
+      "result": "read"
+    },
+    {
+      "company": "Sienna Sauce",
+      "url": "https://www.sec.gov/Archives/edgar/data/1802465/000167025422001214/xslC_X01/primary_doc.xml",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Original government-hosted issuer disclosure names Tyla-Simone's Wings LLC, Texas organization jurisdiction and Sienna Sauce website. Separately labels Sienna Sauce II, a series of Wefunder SPV, LLC as co-issuer, not successor. No current state standing is established.",
+      "result": "read"
+    },
+    {
+      "company": "Sienna Sauce",
+      "url": "https://www.trademarkia.com/sienna-sauce-90028170",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Secondary reproduction names Tyla-Simone's Wings LLC as mark owner and reports Live/Registered. Attributed to Trademarkia, not personally verified original USPTO case data.",
+      "result": "read"
+    },
+    {
+      "company": "Sienna Sauce",
+      "url": "https://siennasauceco.com/",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Official store presents sauce products, prices and an Add to Cart control. No order or fulfillment test; promotional store counts and testimonial claims are not reused.",
+      "result": "read"
+    },
+    {
+      "company": "Sienna Sauce",
+      "url": "https://mycpa.cpa.state.tx.us/coa/",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Public interface was read, but supplied only search fields and loading text, no entity-specific standing result. The desired company evidence is unavailable through this permitted read; no form submitted.",
+      "result": "unavailable"
+    },
+    {
+      "company": "Revolights",
+      "url": "https://www.canb.uscourts.gov/es/case-info/calendar_341/little-sarah-l/oakland/2019-10-11-000000",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Original bankruptcy court creditors calendar names Revolights, Inc. under a Chapter 7 trustee with a case number and attorney. Supports a historical calendar entry, not current corporate standing or case disposition.",
+      "result": "read"
+    },
+    {
+      "company": "Revolights",
+      "url": "http://tedxsacramento.com/blog/bicycle-safety-visionary-and-revolights-inc-co-founder-kent-frankovich-to-speak-at-tedxcity20",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Contemporaneous event-organizer biography names Kent Frankovich as co-founder of Revolights, Inc. and describes the bicycle lighting system. Supports the historical entity-brand connection.",
+      "result": "read"
+    },
+    {
+      "company": "General methodology",
+      "url": "https://www.uspto.gov/trademarks/basics/trademark-process",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Official guidance distinguishes trademarks, domain names and business-name registration, and says trademarks identify goods or services as from a particular source. No filing deadlines or legal advice reused.",
+      "result": "read"
+    },
+    {
+      "company": "General methodology",
+      "url": "https://dos.fl.gov/sunbiz/manage-business/certification/status-by-mail/",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Official page describes a separate certificate-of-status request process. Read only; no certificate requested or obtained.",
+      "result": "read"
+    }
+  ],
+  "literals": [
+    {
+      "label": "Bankruptcy chapter designation in the original Revolights court calendar",
+      "value": "Chapter 7",
+      "source": "https://www.canb.uscourts.gov/es/case-info/calendar_341/little-sarah-l/oakland/2019-10-11-000000, original United States Bankruptcy Court trustee creditors calendar",
+      "unit": "statutory chapter identifier"
+    },
+    {
+      "label": "Exact co-issuer legal name in the original Sienna Sauce Form C",
+      "value": "Sienna Sauce II, a series of Wefunder SPV, LLC",
+      "source": "https://www.sec.gov/Archives/edgar/data/1802465/000167025422001214/xslC_X01/primary_doc.xml, original issuer disclosure co-issuer field",
+      "unit": "legal entity name"
+    }
+  ],
+  "suspicious": []
+}

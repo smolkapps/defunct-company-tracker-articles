@@ -1,0 +1,7 @@
+category,value,unit,metric_key
+0 to 364 days,6,companies,gap_short_n
+"365 to 1,094 days",15,companies,gap_recent_n
+"1,095 to 1,824 days",17,companies,gap_middle_n
+"1,825 to 3,649 days",31,companies,gap_long_n
+"3,650 days or more",13,companies,gap_oldest_n
+Missing appearance date,11,companies,missing_n

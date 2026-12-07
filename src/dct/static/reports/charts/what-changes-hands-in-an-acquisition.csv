@@ -1,0 +1,7 @@
+category,value,unit,metric_key
+Pitch: acquired,17,companies,pitch_acquired
+Pitch: defunct,0,companies,pitch_defunct
+Pitch: bankrupt,0,companies,pitch_bankrupt
+Notable: acquired,5,companies,notable_acquired
+Notable: defunct,3,companies,notable_defunct
+Notable: bankrupt,3,companies,notable_bankrupt

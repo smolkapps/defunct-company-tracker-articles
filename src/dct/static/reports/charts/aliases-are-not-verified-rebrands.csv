@@ -1,0 +1,7 @@
+category,value,unit,metric_key
+Active,90,companies,alias_active
+Withheld,34,companies,alias_withheld
+Acquired,18,companies,alias_acquired
+Renamed,3,companies,alias_renamed
+Bankrupt,2,companies,alias_bankrupt
+Defunct,1,companies,alias_defunct

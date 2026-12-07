@@ -1,0 +1,162 @@
+id,name,family,cohort,as_of,outcome,eligible,first_season,first_air_date,status_url_n,company_path,input_file,input_locator
+1920-convertible-jackets,1920 Convertible Jackets,pitch,earlier_batch,2026-09-09,active,1,16,,1,/companies/1920-convertible-jackets.html,research_batch_2026-09-09.json,2
+actionglow,ActionGlow,pitch,earlier_batch,2026-09-09,active,1,14,,2,/companies/actionglow.html,research_batch_2026-09-09.json,0
+afresheet,AfreSheet,pitch,earlier_batch,2026-09-09,renamed,1,7,,2,/companies/afresheet.html,research_batch_2026-09-09.json,1
+all33,ALL33,pitch,earlier_batch,2026-09-09,withheld,0,12,,0,/companies/all33.html,research_batch_2026-09-09.json,3
+american-ghost-walks,American Ghost Walks,pitch,earlier_batch,2026-09-09,active,1,15,,2,/companies/american-ghost-walks.html,research_batch_2026-09-09_queue-2.json,0
+anytongs,AnyTongs,pitch,earlier_batch,2026-09-09,active,1,14,,3,/companies/anytongs.html,research_batch_2026-09-09_queue-2.json,1
+au-baby,AU Baby,pitch,earlier_batch,2026-09-09,active,1,15,,2,/companies/au-baby.html,research_batch_2026-09-09_queue-2.json,2
+baker-s-edge,Baker's Edge,pitch,companion,2026-12-06,active,1,5,2014-05-16,3,/companies/baker-s-edge.html,research_batch_2026-12-06_companions.json,9
+bam-buckwheat-milk,BAM Buckwheat Milk,pitch,earlier_batch,2026-09-09,active,1,16,,3,/companies/bam-buckwheat-milk.html,research_batch_2026-09-09_queue-2.json,3
+bambooee,Bambooee,pitch,companion,2026-12-06,active,1,5,2014-02-28,3,/companies/bambooee.html,research_batch_2026-12-06_companions.json,5
+bear-minimum,Bear Minimum,pitch,earlier_batch,2026-09-09,active,1,10,2018-10-07,2,/companies/bear-minimum.html,research_batch_2026-09-09_queue-3.json,0
+bee-d-vine-honey-wine,Bee D'Vine Honey Wine,pitch,earlier_batch,2026-09-09,active,1,12,2020-11-13,2,/companies/bee-d-vine-honey-wine.html,research_batch_2026-09-09_queue-3.json,1
+bee-thinking,Bee Thinking,pitch,companion,2026-12-06,acquired,1,6,2015-04-10,2,/companies/bee-thinking.html,research_batch_2026-12-06_companions.json,48
+big-bee-little-bee,"Big Bee, Little Bee",pitch,earlier_batch,2026-09-09,active,1,14,,2,/companies/big-bee-little-bee.html,research_batch_2026-09-09_queue-3.json,2
+bitsbox,BitsBox,pitch,earlier_batch,2026-09-09,active,1,8,2017-02-17,2,/companies/bitsbox.html,research_batch_2026-09-09_queue-3.json,3
+black-paper-party,Black Paper Party,pitch,earlier_batch,2026-09-09,active,1,15,2023-12-08,2,/companies/black-paper-party.html,research_batch_2026-09-09_queue-5.json,0
+blackdot,Blackdot,pitch,earlier_batch,2026-09-09,active,1,16,2025-03-21,2,/companies/blackdot.html,research_batch_2026-09-09_queue-5.json,1
+blinger,Blinger,pitch,earlier_batch,2026-09-09,active,1,15,2024-04-12,3,/companies/blinger.html,research_batch_2026-09-09_queue-5.json,2
+blockbuster,Blockbuster,notable,notable,,bankrupt,1,,,2,/companies/blockbuster.html,legacy-statuses.json,blockbuster
+boomboom,BoomBoom,pitch,companion,2026-12-06,active,1,10,2018-10-28,2,/companies/boomboom.html,research_batch_2026-12-06_companions.json,1
+boona,Boona,pitch,earlier_batch,2026-09-09,active,1,15,2024-03-08,3,/companies/boona.html,research_batch_2026-09-09_queue-5.json,3
+boost-oxygen,Boost Oxygen,pitch,earlier_batch,2026-09-09,active,1,11,2019-10-06,4,/companies/boost-oxygen.html,research_batch_2026-09-09_queue-6.json,0
+boot-illusion,Boot Illusion,pitch,earlier_batch,2026-09-09,withheld,0,3,2012-05-04,0,/companies/boot-illusion.html,research_batch_2026-09-09_queue-6.json,1
+bootaybag,BootayBag,pitch,earlier_batch,2026-09-09,withheld,0,12,2020-10-23,0,/companies/bootaybag.html,research_batch_2026-09-09_queue-6.json,2
+booty-queen,Booty Queen,pitch,earlier_batch,2026-09-09,withheld,0,8,2017-04-21,0,/companies/booty-queen.html,research_batch_2026-09-09_queue-6.json,3
+bot-it,Bot-It,pitch,earlier_batch,2026-09-09,active,1,15,2023-10-13,3,/companies/bot-it.html,research_batch_2026-09-09_queue-7.json,0
+bottle-breacher,Bottle Breacher,pitch,earlier_batch,2026-09-09,active,1,6,2014-11-07,4,/companies/bottle-breacher.html,research_batch_2026-09-09_queue-7.json,1
+bottle-bright,Bottle Bright,pitch,earlier_batch,2026-09-09,acquired,1,6,,2,/companies/bottle-bright.html,research_batch_2026-09-09_queue-4.json,9
+bottlekeeper,BottleKeeper,pitch,earlier_batch,2026-09-09,acquired,1,10,2018-11-25,5,/companies/bottlekeeper.html,research_batch_2026-09-09_queue-7.json,2
+bounce-boot-camp,Bounce Boot Camp,pitch,earlier_batch,2026-09-09,active,1,5,2014-01-10,2,/companies/bounce-boot-camp.html,research_batch_2026-09-09_queue-7.json,3
+bouquet-bar,Bouquet Bar,pitch,earlier_batch,2026-09-09,withheld,0,9,2018-01-21,0,/companies/bouquet-bar.html,research_batch_2026-09-09_queue-8.json,0
+boxblayde,BoxBlayde,pitch,earlier_batch,2026-09-09,active,1,17,2026-01-28,3,/companies/boxblayde.html,research_batch_2026-09-09_queue-8.json,1
+boxlock,BoxLock,pitch,earlier_batch,2026-09-09,active,1,10,2018-10-07,3,/companies/boxlock.html,research_batch_2026-09-09_queue-8.json,2
+br-machen,Brümachen,pitch,earlier_batch,2026-09-10,withheld,0,12,2021-01-22,0,/companies/br-machen.html,research_batch_2026-09-10_queue-13.json,1
+brake-free-technologies,Brake Free Technologies,pitch,earlier_batch,2026-09-09,active,1,12,2020-12-11,3,/companies/brake-free-technologies.html,research_batch_2026-09-09_queue-8.json,3
+brand-yourself,Brand Yourself,pitch,earlier_batch,2026-09-09,acquired,1,6,2015-03-20,2,/companies/brand-yourself.html,research_batch_2026-09-09_queue-9.json,0
+brass-roots,Brass Roots,pitch,earlier_batch,2026-09-09,active,1,14,2023-01-20,2,/companies/brass-roots.html,research_batch_2026-09-09_queue-9.json,1
+bravo,Bravo,pitch,earlier_batch,2026-09-09,withheld,0,9,2017-11-05,0,/companies/bravo.html,research_batch_2026-09-09_queue-9.json,2
+brazi-bites,Brazi Bites,pitch,earlier_batch,2026-09-09,acquired,1,7,2015-11-20,2,/companies/brazi-bites.html,research_batch_2026-09-09_queue-9.json,3
+brazyn,Brazyn,pitch,earlier_batch,2026-09-09,active,1,9,2017-10-29,1,/companies/brazyn.html,research_batch_2026-09-09_queue-10.json,0
+brc,BRCĒ,pitch,earlier_batch,2026-09-09,active,1,17,2026-03-04,1,/companies/brc.html,research_batch_2026-09-09_queue-10.json,1
+breathometer,Breathometer,pitch,earlier_batch,2026-09-09,withheld,0,,,0,/companies/breathometer.html,research_batch_2026-09-09_queue-4.json,2
+brellabox,brellaBox,pitch,earlier_batch,2026-09-09,withheld,0,7,2016-04-29,0,/companies/brellabox.html,research_batch_2026-09-09_queue-10.json,2
+brewers-cow,Brewers Cow,pitch,earlier_batch,2026-09-09,withheld,0,3,2012-03-23,0,/companies/brewers-cow.html,research_batch_2026-09-09_queue-10.json,3
+bridal-babes,Bridal Babes,pitch,earlier_batch,2026-09-10,active,1,14,2022-10-21,1,/companies/bridal-babes.html,research_batch_2026-09-10_queue-11.json,1
+bridal-buddy,Bridal Buddy,pitch,earlier_batch,2026-09-10,active,1,8,2017-05-12,1,/companies/bridal-buddy.html,research_batch_2026-09-10_queue-11.json,3
+brightwheel,Brightwheel,pitch,earlier_batch,2026-09-10,active,1,7,2016-04-29,2,/companies/brightwheel.html,research_batch_2026-09-10_queue-11.json,2
+brilliant-pad,Brilliant Pad,pitch,earlier_batch,2026-09-10,active,1,9,,2,/companies/brilliant-pad.html,research_batch_2026-09-10_queue-11.json,0
+bro-glo,Bro Glo,pitch,earlier_batch,2026-09-10,active,1,16,2025-01-17,1,/companies/bro-glo.html,research_batch_2026-09-10_queue-12.json,0
+broccoli-wad,Broccoli Wad,pitch,earlier_batch,2026-09-10,withheld,0,2,,0,/companies/broccoli-wad.html,research_batch_2026-09-10_queue-12.json,1
+browndages,Browndages,pitch,earlier_batch,2026-09-10,active,1,13,2022-04-15,1,/companies/browndages.html,research_batch_2026-09-10_queue-12.json,2
+brush-hero,Brush Hero,pitch,earlier_batch,2026-09-10,active,1,9,2018-01-21,2,/companies/brush-hero.html,research_batch_2026-09-10_queue-12.json,3
+bruw,BRUW,pitch,earlier_batch,2026-09-10,acquired,1,10,2019-01-06,2,/companies/bruw.html,research_batch_2026-09-10_queue-13.json,0
+bubbly-blaster,Bubbly Blaster,pitch,earlier_batch,2026-09-10,active,1,12,2021-01-15,1,/companies/bubbly-blaster.html,research_batch_2026-09-10_queue-13.json,2
+buck-mason,Buck Mason,pitch,earlier_batch,2026-09-10,active,1,6,2015-04-24,2,/companies/buck-mason.html,research_batch_2026-09-10_queue-13.json,3
+bucket-golf,Bucket Golf,pitch,earlier_batch,2026-09-09,active,1,16,2024-10-25,1,/companies/bucket-golf.html,research_batch_2026-09-09_queue-14.json,0
+buckle-me-baby-coats,Buckle Me Baby Coats,pitch,earlier_batch,2026-09-09,active,1,12,2020-12-04,1,/companies/buckle-me-baby-coats.html,research_batch_2026-09-09_queue-14.json,1
+budsies,Budsies,pitch,earlier_batch,2026-09-09,active,1,6,2015-04-10,2,/companies/budsies.html,research_batch_2026-09-09_queue-14.json,2
+buena-papa,Buena Papa,pitch,earlier_batch,2026-09-09,active,1,15,2023-10-20,1,/companies/buena-papa.html,research_batch_2026-09-09_queue-14.json,3
+buffer-bit,Buffer Bit,pitch,earlier_batch,2026-09-10,active,1,5,2014-03-07,1,/companies/buffer-bit.html,research_batch_2026-09-10_queue-15.json,0
+bug-bite-thing,Bug Bite Thing,pitch,earlier_batch,2026-09-10,active,1,11,2019-10-20,1,/companies/bug-bite-thing.html,research_batch_2026-09-10_queue-15.json,1
+buggy-beds,Buggy Beds,pitch,earlier_batch,2026-09-10,active,1,4,,1,/companies/buggy-beds.html,research_batch_2026-09-10_queue-15.json,2
+bumbling-bee,Bumbling Bee,pitch,earlier_batch,2026-09-10,withheld,0,12,2021-04-23,0,/companies/bumbling-bee.html,research_batch_2026-09-10_queue-15.json,3
+bumpeez,Bumpeez,pitch,earlier_batch,2026-09-10,active,1,16,2025-02-07,1,/companies/bumpeez.html,research_batch_2026-09-10_queue-16.json,0
+bunch-bikes,Bunch Bikes,pitch,earlier_batch,2026-09-10,active,1,12,2021-03-26,2,/companies/bunch-bikes.html,research_batch_2026-09-10_queue-16.json,1
+bundil,Bundil,pitch,earlier_batch,2026-09-10,withheld,0,10,2018-10-21,0,/companies/bundil.html,research_batch_2026-09-10_queue-16.json,2
+bunny-eyez,Bunny Eyez,pitch,earlier_batch,2026-09-10,active,1,15,2023-11-17,1,/companies/bunny-eyez.html,research_batch_2026-09-10_queue-16.json,3
+burlap-barrel,Burlap & Barrel,pitch,earlier_batch,2026-09-10,active,1,14,2023-04-07,1,/companies/burlap-barrel.html,research_batch_2026-09-10_queue-17.json,0
+business-ghost,Business Ghost,pitch,earlier_batch,2026-09-10,withheld,0,3,2012-01-20,0,/companies/business-ghost.html,research_batch_2026-09-10_queue-17.json,1
+busy-baby-mat,Busy Baby Mat,pitch,earlier_batch,2026-09-10,active,1,12,2021-03-05,1,/companies/busy-baby-mat.html,research_batch_2026-09-10_queue-17.json,2
+busybox,BusyBox,pitch,earlier_batch,2026-09-10,active,1,13,2022-04-08,1,/companies/busybox.html,research_batch_2026-09-10_queue-17.json,3
+buttercloth,Buttercloth,pitch,earlier_batch,2026-09-10,active,1,10,2018-10-28,1,/companies/buttercloth.html,research_batch_2026-09-10_queue-18.json,0
+buzzy,Buzzy,pitch,earlier_batch,2026-09-10,active,1,5,2014-02-28,2,/companies/buzzy.html,research_batch_2026-09-10_queue-18.json,1
+byoot,Byoot,pitch,earlier_batch,2026-09-10,withheld,0,12,2021-02-19,0,/companies/byoot.html,research_batch_2026-09-10_queue-18.json,2
+bzbox,BZBox,pitch,earlier_batch,2026-09-10,withheld,0,5,2014-05-16,0,/companies/bzbox.html,research_batch_2026-09-10_queue-18.json,3
+cab-20,Cab 20,pitch,earlier_batch,2026-09-10,withheld,0,3,2012-05-11,0,/companies/cab-20.html,research_batch_2026-09-10_queue-19.json,0
+cabana-boys,Cabana Boys,pitch,earlier_batch,2026-09-10,active,1,17,2026-01-14,1,/companies/cabana-boys.html,research_batch_2026-09-10_queue-19.json,1
+cabinet-health,Cabinet Health,pitch,earlier_batch,2026-09-10,withheld,0,14,2023-01-13,0,/companies/cabinet-health.html,research_batch_2026-09-10_queue-19.json,2
+caddy-girls,Caddy Girls,pitch,earlier_batch,2026-09-10,active,1,6,2014-10-17,1,/companies/caddy-girls.html,research_batch_2026-09-10_queue-19.json,3
+cave-shake,Cave Shake,pitch,companion,2026-12-06,withheld,0,10,2018-10-28,0,/companies/cave-shake.html,research_batch_2026-12-06_companions.json,2
+cheek-d,Cheek'd,pitch,companion,2026-12-06,withheld,0,5,2014-02-28,0,/companies/cheek-d.html,research_batch_2026-12-06_companions.json,3
+cincha-travel,Cincha Travel,pitch,companion,2026-12-06,active,1,14,2023-04-07,2,/companies/cincha-travel.html,research_batch_2026-12-06_companions.json,19
+clean-bottle,Clean Bottle,pitch,companion,2026-12-06,acquired,1,3,2012-01-20,2,/companies/clean-bottle.html,research_batch_2026-12-06_companions.json,21
+compaq,Compaq,notable,notable,,acquired,1,,,2,/companies/compaq.html,legacy-statuses.json,compaq
+copa-di-vino,Copa di Vino,pitch,earlier_batch,2026-09-09,withheld,0,,,0,/companies/copa-di-vino.html,research_batch_2026-09-09_queue-4.json,11
+cranel,Cranel,pitch,companion,2026-12-06,active,1,17,2026-03-04,5,/companies/cranel.html,research_batch_2026-12-06_companions.json,30
+cycloramic-car360,Cycloramic / Car360,pitch,earlier_batch,2026-09-09,acquired,1,5,,2,/companies/cycloramic-car360.html,research_batch_2026-09-09_queue-4.json,1
+deux,DEUX,pitch,inherited_pitch,2026-09-07,active,1,13,,1,/companies/deux.html,legacy-pitch-records.json,2
+dirty-cookie,Dirty Cookie,pitch,companion,2026-12-06,active,1,13,2022-04-08,2,/companies/dirty-cookie.html,research_batch_2026-12-06_companions.json,29
+doorbot-ring,Doorbot / Ring,pitch,earlier_batch,2026-09-09,acquired,1,,,2,/companies/doorbot-ring.html,research_batch_2026-09-09_queue-4.json,4
+drain-wig,Drain Wig,pitch,companion,2026-12-06,active,1,9,2017-10-29,2,/companies/drain-wig.html,research_batch_2026-12-06_companions.json,34
+ez-vip,EZ VIP,pitch,companion,2026-12-06,withheld,0,3,2012-01-20,0,/companies/ez-vip.html,research_batch_2026-12-06_companions.json,23
+facebook,Facebook,notable,notable,,renamed,1,,,2,/companies/facebook.html,legacy-statuses.json,facebook
+fairytail-pet-care,FairyTail Pet Care,pitch,companion,2026-12-06,active,1,15,2023-10-20,4,/companies/fairytail-pet-care.html,research_batch_2026-12-06_companions.json,46
+father-figure,Father Figure,pitch,companion,2026-12-06,withheld,0,9,2017-10-29,0,/companies/father-figure.html,research_batch_2026-12-06_companions.json,35
+fish-fixe,Fish Fixe,pitch,inherited_pitch,2026-09-07,withheld,0,13,,0,/companies/fish-fixe.html,legacy-pitch-records.json,0
+flamingo,FlaminGo,pitch,companion,2026-12-06,active,1,16,2025-02-07,2,/companies/flamingo.html,research_batch_2026-12-06_companions.json,12
+foot-fairy,Foot Fairy,pitch,companion,2026-12-06,withheld,0,5,2014-05-16,0,/companies/foot-fairy.html,research_batch_2026-12-06_companions.json,10
+forus-athletics,Forus Athletics,pitch,companion,2026-12-06,withheld,0,6,2015-04-10,0,/companies/forus-athletics.html,research_batch_2026-12-06_companions.json,50
+ftx,FTX,notable,notable,,bankrupt,1,,,2,/companies/ftx.html,legacy-statuses.json,ftx
+groovebook,GrooveBook,pitch,earlier_batch,2026-09-09,acquired,1,,,2,/companies/groovebook.html,research_batch_2026-09-09_queue-4.json,3
+hello-prenup,Hello Prenup,pitch,inherited_pitch,2026-09-07,active,1,13,,1,/companies/hello-prenup.html,legacy-pitch-records.json,1
+hidrent,Hidrent,pitch,inherited_pitch,,renamed,1,13,,1,/companies/hidrent.html,legacy-pitch-records.json,3
+holiball,Holiball,pitch,companion,2026-12-06,active,1,12,2020-12-04,2,/companies/holiball.html,research_batch_2026-12-06_companions.json,42
+instagram,Instagram,notable,notable,,acquired,1,,,2,/companies/instagram.html,legacy-statuses.json,instagram
+jiggy,Jiggy,pitch,companion,2026-12-06,acquired,1,12,2021-04-23,2,/companies/jiggy.html,research_batch_2026-12-06_companions.json,57
+joyebells,Joyebells,pitch,companion,2026-12-06,withheld,0,16,2025-02-07,0,/companies/joyebells.html,research_batch_2026-12-06_companions.json,13
+knife-aid,Knife Aid,pitch,companion,2026-12-06,active,1,11,2019-10-20,3,/companies/knife-aid.html,research_batch_2026-12-06_companions.json,54
+larq,LARQ,pitch,earlier_batch,2026-09-09,acquired,1,12,2021-04-16,2,/companies/larq.html,research_batch_2026-09-09_queue-4.json,0
+lectec,Lectec,pitch,companion,2026-12-06,active,1,16,2025-02-07,2,/companies/lectec.html,research_batch_2026-12-06_companions.json,14
+lehman-brothers,Lehman Brothers,notable,notable,,bankrupt,1,,,2,/companies/lehman-brothers.html,legacy-statuses.json,lehman brothers
+life-raft-treats,Life Raft Treats,pitch,companion,2026-12-06,active,1,16,2024-10-25,3,/companies/life-raft-treats.html,research_batch_2026-12-06_companions.json,40
+love-is-project,Love Is Project,pitch,companion,2026-12-06,active,1,12,2021-01-15,2,/companies/love-is-project.html,research_batch_2026-12-06_companions.json,37
+lucidart,LUCIDArt,pitch,companion,2026-12-06,active,1,13,2022-04-08,1,/companies/lucidart.html,research_batch_2026-12-06_companions.json,27
+luna-magic,Luna Magic,pitch,companion,2026-12-06,active,1,12,2021-01-15,2,/companies/luna-magic.html,research_batch_2026-12-06_companions.json,38
+manscaped,Manscaped,pitch,companion,2026-12-06,active,1,10,2018-10-28,2,/companies/manscaped.html,research_batch_2026-12-06_companions.json,0
+milkify,Milkify,pitch,companion,2026-12-06,active,1,14,2023-04-07,3,/companies/milkify.html,research_batch_2026-12-06_companions.json,20
+monosuit,MONOSUIT,pitch,companion,2026-12-06,active,1,15,2023-10-20,2,/companies/monosuit.html,research_batch_2026-12-06_companions.json,47
+mother-beverage-poppi,Mother Beverage / Poppi,pitch,earlier_batch,2026-09-09,acquired,1,,,3,/companies/mother-beverage-poppi.html,research_batch_2026-09-09_queue-4.json,5
+muff-waders,Muff Waders,pitch,companion,2026-12-06,acquired,1,12,2021-03-05,2,/companies/muff-waders.html,research_batch_2026-12-06_companions.json,26
+my-wonderful-life,My Wonderful Life,pitch,companion,2026-12-06,active,1,3,2012-01-20,3,/companies/my-wonderful-life.html,research_batch_2026-12-06_companions.json,22
+novel-effect,Novel Effect,pitch,companion,2026-12-06,active,1,9,2017-10-29,3,/companies/novel-effect.html,research_batch_2026-12-06_companions.json,33
+odr-skis,ODR Skis,pitch,companion,2026-12-06,active,1,12,2020-12-04,3,/companies/odr-skis.html,research_batch_2026-12-06_companions.json,44
+paco-pepper,Paco & Pepper,pitch,companion,2026-12-06,active,1,17,2026-03-04,2,/companies/paco-pepper.html,research_batch_2026-12-06_companions.json,32
+paddlesmash,PaddleSmash,pitch,companion,2026-12-06,active,1,15,2023-10-20,2,/companies/paddlesmash.html,research_batch_2026-12-06_companions.json,45
+parting-stone,Parting Stone,pitch,companion,2026-12-06,active,1,14,2023-04-07,3,/companies/parting-stone.html,research_batch_2026-12-06_companions.json,18
+pashion,Pashion,pitch,companion,2026-12-06,active,1,12,2021-02-19,2,/companies/pashion.html,research_batch_2026-12-06_companions.json,6
+pets-com,Pets.com,notable,notable,,defunct,1,,,2,/companies/pets-com.html,legacy-statuses.json,pets.com
+pinch-me-therapy-dough,Pinch Me Therapy Dough,pitch,companion,2026-12-06,active,1,12,2021-03-05,2,/companies/pinch-me-therapy-dough.html,research_batch_2026-12-06_companions.json,25
+plated,Plated,pitch,earlier_batch,2026-09-09,acquired,1,,,2,/companies/plated.html,research_batch_2026-09-09_queue-4.json,6
+plop-star,Plop Star,pitch,companion,2026-12-06,acquired,1,11,2019-10-20,3,/companies/plop-star.html,research_batch_2026-12-06_companions.json,55
+pullypalz,PullyPalz,pitch,companion,2026-12-06,withheld,0,6,2015-04-10,0,/companies/pullypalz.html,research_batch_2026-12-06_companions.json,49
+quibi,Quibi,notable,notable,,defunct,1,,,2,/companies/quibi.html,legacy-statuses.json,quibi
+rekkie,Rekkie,pitch,companion,2026-12-06,active,1,15,2023-11-17,3,/companies/rekkie.html,research_batch_2026-12-06_companions.json,16
+revolights,Revolights,pitch,companion,2026-12-06,withheld,0,5,2014-03-07,0,/companies/revolights.html,research_batch_2026-12-06_companions.json,51
+rig-strips,Rig Strips,pitch,companion,2026-12-06,active,1,16,2024-10-25,2,/companies/rig-strips.html,research_batch_2026-12-06_companions.json,41
+sienna-sauce,Sienna Sauce,pitch,companion,2026-12-06,active,1,12,2021-02-19,3,/companies/sienna-sauce.html,research_batch_2026-12-06_companions.json,8
+silicon-valley-bank,Silicon Valley Bank,notable,notable,,acquired,1,,,2,/companies/silicon-valley-bank.html,legacy-statuses.json,silicon valley bank
+simply-good-jars,Simply Good Jars,pitch,companion,2026-12-06,withheld,0,12,2021-03-05,0,/companies/simply-good-jars.html,research_batch_2026-12-06_companions.json,24
+slice-of-sauce,Slice of Sauce,pitch,companion,2026-12-06,withheld,0,12,2021-01-15,0,/companies/slice-of-sauce.html,research_batch_2026-12-06_companions.json,36
+snacklins,Snacklins,pitch,companion,2026-12-06,active,1,11,2019-10-20,2,/companies/snacklins.html,research_batch_2026-12-06_companions.json,56
+souper-cubes,Souper Cubes,pitch,companion,2026-12-06,active,1,12,2021-02-19,4,/companies/souper-cubes.html,research_batch_2026-12-06_companions.json,7
+squatty-potty,Squatty Potty,pitch,earlier_batch,2026-09-09,acquired,1,,,2,/companies/squatty-potty.html,research_batch_2026-09-09_queue-4.json,10
+squeeky-knees,Squeeky Knees,pitch,companion,2026-12-06,withheld,0,5,2014-03-07,0,/companies/squeeky-knees.html,research_batch_2026-12-06_companions.json,52
+sun-microsystems,Sun Microsystems,notable,notable,,acquired,1,,,2,/companies/sun-microsystems.html,legacy-statuses.json,sun microsystems
+swiftpaws,SwiftPaws,pitch,companion,2026-12-06,active,1,13,2022-04-08,4,/companies/swiftpaws.html,research_batch_2026-12-06_companions.json,28
+the-chair-blanket,The Chair Blanket,pitch,companion,2026-12-06,active,1,17,2026-03-04,2,/companies/the-chair-blanket.html,research_batch_2026-12-06_companions.json,31
+the-fidget-game,The Fidget Game,pitch,companion,2026-12-06,active,1,15,2023-11-17,2,/companies/the-fidget-game.html,research_batch_2026-12-06_companions.json,17
+the-scrubbie,The Scrubbie,pitch,companion,2026-12-06,active,1,12,2021-04-23,3,/companies/the-scrubbie.html,research_batch_2026-12-06_companions.json,58
+theranos,Theranos,notable,notable,,defunct,1,,,2,/companies/theranos.html,legacy-statuses.json,theranos
+tie-not,Tie-Not,pitch,companion,2026-12-06,withheld,0,5,2014-05-16,0,/companies/tie-not.html,research_batch_2026-12-06_companions.json,11
+toilet-timer,Toilet Timer,pitch,companion,2026-12-06,active,1,12,2020-12-04,2,/companies/toilet-timer.html,research_batch_2026-12-06_companions.json,43
+topsail-steamer,Topsail Steamer,pitch,companion,2026-12-06,active,1,16,2024-10-25,4,/companies/topsail-steamer.html,research_batch_2026-12-06_companions.json,39
+toygaroo,Toygaroo,pitch,earlier_batch,2026-09-09,withheld,0,2,,0,/companies/toygaroo.html,research_batch_2026-09-09_queue-4.json,8
+u-lace,U-Lace,pitch,companion,2026-12-06,active,1,5,2014-03-07,2,/companies/u-lace.html,research_batch_2026-12-06_companions.json,53
+wework,WeWork,notable,notable,,active,1,,,2,/companies/wework.html,legacy-statuses.json,wework
+whatsapp,WhatsApp,notable,notable,,acquired,1,,,2,/companies/whatsapp.html,legacy-statuses.json,whatsapp
+wild-earth,Wild Earth,pitch,earlier_batch,2026-09-09,withheld,0,,,0,/companies/wild-earth.html,research_batch_2026-09-09_queue-4.json,7
+xtorch,XTorch,pitch,companion,2026-12-06,withheld,0,12,2021-04-23,0,/companies/xtorch.html,research_batch_2026-12-06_companions.json,59
+yum-crumbs,Yum Crumbs,pitch,companion,2026-12-06,active,1,15,2023-11-17,3,/companies/yum-crumbs.html,research_batch_2026-12-06_companions.json,15
+zipit-bedding,Zipit Bedding,pitch,companion,2026-12-06,active,1,5,2014-02-28,3,/companies/zipit-bedding.html,research_batch_2026-12-06_companions.json,4

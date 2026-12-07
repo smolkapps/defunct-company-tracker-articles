@@ -1,0 +1,269 @@
+{
+  "title": "Who makes the index? A denominator audit",
+  "slug": "who-makes-the-index-denominator-audit",
+  "description": "Pitch dossiers and curated notable inputs have different outcome mixes. An audit shows how article eligibility changes active shares without turning uncertainty into closure.",
+  "question": "Who passes the article gate, and how do family composition and the choice of all or eligible denominators change the tracker's active share?",
+  "how": "We count unique company rows in records, keeping pitch dossiers and curated notable inputs separate. The whole tracker contains {{all_n}} researched firms and {{eligible_n}} eligible firms. Active numerators use outcome = 'active'; all denominators include withheld records, while eligible denominators use eligible = 1 within the identical family scope. Withheld is an evidence-gate result, not a nonoperating outcome. The chart partitions the researched collection by family and recorded outcome, combining defunct and bankrupt only for the empty pitch terminal group. Raw input labels are described separately and do not override the gate. This researched collection is not a random sample and supports no general show survival rate or causal claim. Public checks support bounded case facts and do not retroactively change historical eligibility.",
+  "metrics": {
+    "all_n": {
+      "label": "All researched firms in the whole tracker",
+      "sql": "SELECT COUNT(*) FROM records",
+      "unit": "companies"
+    },
+    "eligible_n": {
+      "label": "Article-eligible firms in the whole tracker",
+      "sql": "SELECT COUNT(*) FROM records WHERE eligible = 1",
+      "unit": "companies"
+    },
+    "withheld_n": {
+      "label": "Withheld firms in the whole researched tracker",
+      "sql": "SELECT COUNT(*) FROM records WHERE eligible = 0",
+      "unit": "companies"
+    },
+    "eligible_pct": {
+      "label": "Article-eligible firms as a percentage of all researched firms",
+      "sql": "SELECT ROUND(100.0 * SUM(eligible = 1) / COUNT(*), 1) FROM records",
+      "unit": "percent"
+    },
+    "active_all_n": {
+      "label": "Eligible active outcomes in the whole researched tracker",
+      "sql": "SELECT COUNT(*) FROM records WHERE eligible = 1 AND outcome = 'active'",
+      "unit": "companies"
+    },
+    "active_all_pct": {
+      "label": "Eligible active outcomes divided by all researched firms in the whole tracker",
+      "sql": "SELECT ROUND(100.0 * SUM(eligible = 1 AND outcome = 'active') / COUNT(*), 1) FROM records",
+      "unit": "percent"
+    },
+    "active_eligible_pct": {
+      "label": "Eligible active outcomes divided by article-eligible firms in the whole tracker",
+      "sql": "SELECT ROUND(100.0 * SUM(eligible = 1 AND outcome = 'active') / SUM(eligible = 1), 1) FROM records",
+      "unit": "percent"
+    },
+    "whole_active_gap_pp": {
+      "label": "Whole-tracker active/eligible share minus active/all share, using the same active numerator",
+      "sql": "SELECT ROUND(100.0 * SUM(eligible = 1 AND outcome = 'active') / SUM(eligible = 1) - 100.0 * SUM(eligible = 1 AND outcome = 'active') / COUNT(*), 1) FROM records",
+      "unit": "percentage points"
+    },
+    "pitch_all_n": {
+      "label": "All researched pitch-family firms",
+      "sql": "SELECT COUNT(*) FROM records WHERE family = 'pitch'",
+      "unit": "companies"
+    },
+    "pitch_eligible_n": {
+      "label": "Article-eligible firms among researched pitch dossiers",
+      "sql": "SELECT COUNT(*) FROM records WHERE family = 'pitch' AND eligible = 1",
+      "unit": "companies"
+    },
+    "pitch_withheld_n": {
+      "label": "Withheld firms among all researched pitch dossiers",
+      "sql": "SELECT COUNT(*) FROM records WHERE family = 'pitch' AND eligible = 0",
+      "unit": "companies"
+    },
+    "pitch_active_n": {
+      "label": "Eligible active outcomes among researched pitch dossiers",
+      "sql": "SELECT COUNT(*) FROM records WHERE family = 'pitch' AND eligible = 1 AND outcome = 'active'",
+      "unit": "companies"
+    },
+    "pitch_active_all_pct": {
+      "label": "Eligible active pitch outcomes divided by all researched pitch firms",
+      "sql": "SELECT ROUND(100.0 * SUM(eligible = 1 AND outcome = 'active') / COUNT(*), 1) FROM records WHERE family = 'pitch'",
+      "unit": "percent"
+    },
+    "pitch_active_eligible_pct": {
+      "label": "Eligible active pitch outcomes divided by article-eligible pitch firms",
+      "sql": "SELECT ROUND(100.0 * SUM(eligible = 1 AND outcome = 'active') / SUM(eligible = 1), 1) FROM records WHERE family = 'pitch'",
+      "unit": "percent"
+    },
+    "pitch_active_gap_pp": {
+      "label": "Pitch-family active/eligible share minus active/all share, using the same active numerator",
+      "sql": "SELECT ROUND(100.0 * SUM(eligible = 1 AND outcome = 'active') / SUM(eligible = 1) - 100.0 * SUM(eligible = 1 AND outcome = 'active') / COUNT(*), 1) FROM records WHERE family = 'pitch'",
+      "unit": "percentage points"
+    },
+    "pitch_acquired_n": {
+      "label": "Eligible acquired outcomes among researched pitch dossiers",
+      "sql": "SELECT COUNT(*) FROM records WHERE family = 'pitch' AND eligible = 1 AND outcome = 'acquired'",
+      "unit": "companies"
+    },
+    "pitch_renamed_n": {
+      "label": "Eligible renamed outcomes among researched pitch dossiers",
+      "sql": "SELECT COUNT(*) FROM records WHERE family = 'pitch' AND eligible = 1 AND outcome = 'renamed'",
+      "unit": "companies"
+    },
+    "pitch_terminal_n": {
+      "label": "Eligible defunct or bankrupt outcomes among researched pitch dossiers",
+      "sql": "SELECT COUNT(*) FROM records WHERE family = 'pitch' AND eligible = 1 AND outcome IN ('defunct', 'bankrupt')",
+      "unit": "companies"
+    },
+    "notable_all_n": {
+      "label": "All researched curated notable inputs",
+      "sql": "SELECT COUNT(*) FROM records WHERE family = 'notable'",
+      "unit": "companies"
+    },
+    "notable_active_n": {
+      "label": "Eligible active outcomes among curated notable inputs",
+      "sql": "SELECT COUNT(*) FROM records WHERE family = 'notable' AND eligible = 1 AND outcome = 'active'",
+      "unit": "companies"
+    },
+    "notable_active_all_pct": {
+      "label": "Eligible active notable outcomes divided by all curated notable inputs",
+      "sql": "SELECT ROUND(100.0 * SUM(eligible = 1 AND outcome = 'active') / COUNT(*), 1) FROM records WHERE family = 'notable'",
+      "unit": "percent"
+    },
+    "notable_active_eligible_pct": {
+      "label": "Eligible active notable outcomes divided by article-eligible notable inputs",
+      "sql": "SELECT ROUND(100.0 * SUM(eligible = 1 AND outcome = 'active') / SUM(eligible = 1), 1) FROM records WHERE family = 'notable'",
+      "unit": "percent"
+    },
+    "notable_share_all_pct": {
+      "label": "Curated notable inputs divided by all researched firms in the whole tracker",
+      "sql": "SELECT ROUND(100.0 * SUM(family = 'notable') / COUNT(*), 1) FROM records",
+      "unit": "percent"
+    },
+    "notable_share_eligible_pct": {
+      "label": "Article-eligible notable inputs divided by all article-eligible firms in the whole tracker",
+      "sql": "SELECT ROUND(100.0 * SUM(family = 'notable' AND eligible = 1) / SUM(eligible = 1), 1) FROM records",
+      "unit": "percent"
+    },
+    "notable_acquired_n": {
+      "label": "Eligible acquired outcomes among curated notable inputs",
+      "sql": "SELECT COUNT(*) FROM records WHERE family = 'notable' AND eligible = 1 AND outcome = 'acquired'",
+      "unit": "companies"
+    },
+    "notable_renamed_n": {
+      "label": "Eligible renamed outcomes among curated notable inputs",
+      "sql": "SELECT COUNT(*) FROM records WHERE family = 'notable' AND eligible = 1 AND outcome = 'renamed'",
+      "unit": "companies"
+    },
+    "notable_defunct_n": {
+      "label": "Eligible defunct outcomes among curated notable inputs",
+      "sql": "SELECT COUNT(*) FROM records WHERE family = 'notable' AND eligible = 1 AND outcome = 'defunct'",
+      "unit": "companies"
+    },
+    "notable_bankrupt_n": {
+      "label": "Eligible bankrupt outcomes among curated notable inputs",
+      "sql": "SELECT COUNT(*) FROM records WHERE family = 'notable' AND eligible = 1 AND outcome = 'bankrupt'",
+      "unit": "companies"
+    },
+    "notable_withheld_n": {
+      "label": "Withheld firms among all curated notable inputs",
+      "sql": "SELECT COUNT(*) FROM records WHERE family = 'notable' AND eligible = 0",
+      "unit": "companies"
+    },
+    "notable_missing_asof_n": {
+      "label": "Curated notable records with missing normalized review date",
+      "sql": "SELECT COUNT(*) FROM records WHERE family = 'notable' AND (as_of IS NULL OR TRIM(as_of) = '')",
+      "unit": "companies"
+    },
+    "withheld_raw_unresolved_n": {
+      "label": "Withheld pitch dossiers whose raw input status is unresolved",
+      "sql": "SELECT COUNT(*) FROM records WHERE family = 'pitch' AND eligible = 0 AND raw_status = 'unresolved'",
+      "unit": "companies"
+    },
+    "withheld_raw_closed_n": {
+      "label": "Withheld pitch dossiers whose raw input status is closed",
+      "sql": "SELECT COUNT(*) FROM records WHERE family = 'pitch' AND eligible = 0 AND raw_status = 'closed'",
+      "unit": "companies"
+    },
+    "withheld_raw_operating_n": {
+      "label": "Withheld pitch dossiers whose raw input status is operating",
+      "sql": "SELECT COUNT(*) FROM records WHERE family = 'pitch' AND eligible = 0 AND raw_status = 'operating'",
+      "unit": "companies"
+    },
+    "all_acquired_n": {
+      "label": "Eligible acquired outcomes in the whole researched tracker",
+      "sql": "SELECT COUNT(*) FROM records WHERE eligible = 1 AND outcome = 'acquired'",
+      "unit": "companies"
+    }
+  },
+  "chart": {
+    "title": "Different families, different outcome mixes",
+    "subtitle": "Research collection partitioned by family and outcome, not a population survival estimate",
+    "xlabel": "Researched firms",
+    "rows": [
+      {
+        "label": "Pitch: active",
+        "key": "pitch_active_n"
+      },
+      {
+        "label": "Pitch: acquired",
+        "key": "pitch_acquired_n"
+      },
+      {
+        "label": "Pitch: renamed",
+        "key": "pitch_renamed_n"
+      },
+      {
+        "label": "Pitch: defunct/bankrupt",
+        "key": "pitch_terminal_n"
+      },
+      {
+        "label": "Pitch: withheld",
+        "key": "pitch_withheld_n"
+      },
+      {
+        "label": "Notable: active",
+        "key": "notable_active_n"
+      },
+      {
+        "label": "Notable: acquired",
+        "key": "notable_acquired_n"
+      },
+      {
+        "label": "Notable: renamed",
+        "key": "notable_renamed_n"
+      },
+      {
+        "label": "Notable: defunct",
+        "key": "notable_defunct_n"
+      },
+      {
+        "label": "Notable: bankrupt",
+        "key": "notable_bankrupt_n"
+      },
+      {
+        "label": "Notable: withheld",
+        "key": "notable_withheld_n"
+      }
+    ],
+    "note": "Each bar counts a distinct group of researched companies. Withheld means no eligible status, not a closure. The two families were selected differently."
+  },
+  "checks": [
+    {
+      "company": "Cabinet Health",
+      "url": "https://www.cpsc.gov/Recalls/2025/Cabinet-Health-Recalls-4-oz-Refillable-Medicine-Bottles-Due-to-Failure-to-Retain-Child-Resistance-Risk-of-Child-Poisoning",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Read CPSC notice identifying specified refillable bottles, degrading child-resistant lids, replacement-lid remedy and medication unaffected by recall. It is not a company-wide closure or current-standing finding.",
+      "result": "read"
+    },
+    {
+      "company": "WeWork",
+      "url": "https://www.sec.gov/Archives/edgar/data/1813756/000119312524159419/d803133dex993.htm",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Read SEC-filed company announcement stating emergence from bankruptcy protection and completion of global operational and financial restructuring. Does not refresh the undated historical fixture or establish uninterrupted operations.",
+      "result": "read"
+    },
+    {
+      "company": "WeWork",
+      "url": "https://www.wework.com/",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Read visible service offerings for private offices, coworking memberships and workspace bookings. No transaction was attempted and no company-wide financial verification is implied.",
+      "result": "read"
+    },
+    {
+      "company": "Mother Beverage / Poppi",
+      "url": "https://www.pepsico.com/en/newsroom/press-releases/2025/pepsico-completes-acquisition-of-poppi-accelerating-strategic-portfolio-transformation",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Read PepsiCo release explicitly announcing closed acquisition of Poppi and describing the brand's addition to the beverage portfolio. No purchase price or promised growth statistic is reused.",
+      "result": "read"
+    },
+    {
+      "company": "Mother Beverage / Poppi",
+      "url": "https://www.drinkpoppi.com/",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Read named soda products, shopping links and product finder. Visible availability does not change the recorded acquired category or verify every dossier claim.",
+      "result": "read"
+    }
+  ],
+  "suspicious": []
+}

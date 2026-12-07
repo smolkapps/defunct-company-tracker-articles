@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="734.4pt" height="309.6pt" viewBox="0 0 734.4 309.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>What the stored close flags say</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>What the stored close flags say</dc:title>
+    <dc:description>What the stored close flags say. Yes: true flag: 15; No: false flag: 58; Null: key present: 67; Absent: key missing: 4. Each stored appearance counts once. An explicit null is distinct from an absent field. Neither should be counted as a failed investment.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 309.6 
+L 734.4 309.6 
+L 734.4 0 
+L 0 0 
+z
+" style="fill: #fcfaf4"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 249.696 218.16 
+L 675.648 218.16 
+L 675.648 88.56 
+L 249.696 88.56 
+z
+" style="fill: #fcfaf4"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 249.696 218.16 
+L 249.696 88.56 
+" clip-path="url(#p4e32ec6fa8)" style="fill: none; stroke: #dbdfd8; stroke-width: 0.75; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2"/>
+     <g id="text_1">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #465b59" x="249.696" y="231.997891" transform="rotate(-0 249.696 231.997891)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 331.202315 218.16 
+L 331.202315 88.56 
+" clip-path="url(#p4e32ec6fa8)" style="fill: none; stroke: #dbdfd8; stroke-width: 0.75; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4"/>
+     <g id="text_2">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #465b59" x="331.202315" y="231.997891" transform="rotate(-0 331.202315 231.997891)">15</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 412.708629 218.16 
+L 412.708629 88.56 
+" clip-path="url(#p4e32ec6fa8)" style="fill: none; stroke: #dbdfd8; stroke-width: 0.75; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_3">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #465b59" x="412.708629" y="231.997891" transform="rotate(-0 412.708629 231.997891)">30</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 494.214944 218.16 
+L 494.214944 88.56 
+" clip-path="url(#p4e32ec6fa8)" style="fill: none; stroke: #dbdfd8; stroke-width: 0.75; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_4">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #465b59" x="494.214944" y="231.997891" transform="rotate(-0 494.214944 231.997891)">45</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 575.721258 218.16 
+L 575.721258 88.56 
+" clip-path="url(#p4e32ec6fa8)" style="fill: none; stroke: #dbdfd8; stroke-width: 0.75; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_5">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #465b59" x="575.721258" y="231.997891" transform="rotate(-0 575.721258 231.997891)">60</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 657.227573 218.16 
+L 657.227573 88.56 
+" clip-path="url(#p4e32ec6fa8)" style="fill: none; stroke: #dbdfd8; stroke-width: 0.75; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12"/>
+     <g id="text_6">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #465b59" x="657.227573" y="231.997891" transform="rotate(-0 657.227573 231.997891)">75</text>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #344b4b" x="249.696" y="247.758437" transform="rotate(-0 249.696 247.758437)">Stored appearance rows</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_13"/>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #162d32" x="242.696" y="107.794059" transform="rotate(-0 242.696 107.794059)">Yes: true flag</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_14"/>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #162d32" x="242.696" y="140.704165" transform="rotate(-0 242.696 140.704165)">No: false flag</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_15"/>
+     <g id="text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #162d32" x="242.696" y="173.614272" transform="rotate(-0 242.696 173.614272)">Null: key present</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_16"/>
+     <g id="text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #162d32" x="242.696" y="206.524379" transform="rotate(-0 242.696 206.524379)">Absent: key missing</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 249.696 94.450909 
+L 331.202315 94.450909 
+L 331.202315 113.538771 
+L 249.696 113.538771 
+z
+" clip-path="url(#p4e32ec6fa8)" style="fill: #448080"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 249.696 127.361016 
+L 564.85375 127.361016 
+L 564.85375 146.448878 
+L 249.696 146.448878 
+z
+" clip-path="url(#p4e32ec6fa8)" style="fill: #448080"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 249.696 160.271122 
+L 613.757538 160.271122 
+L 613.757538 179.358984 
+L 249.696 179.358984 
+z
+" clip-path="url(#p4e32ec6fa8)" style="fill: #145b56"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 249.696 193.181229 
+L 271.431017 193.181229 
+L 271.431017 212.269091 
+L 249.696 212.269091 
+z
+" clip-path="url(#p4e32ec6fa8)" style="fill: #448080"/>
+   </g>
+   <g id="line2d_17">
+    <path d="M 249.696 218.16 
+L 249.696 88.56 
+" clip-path="url(#p4e32ec6fa8)" style="fill: none; stroke: #687e78; stroke-width: 1.1; stroke-linecap: square"/>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173c38" x="337.755422" y="106.592496" transform="rotate(-0 337.755422 106.592496)">15</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173c38" x="571.406857" y="139.502603" transform="rotate(-0 571.406857 139.502603)">58</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173c38" x="620.310646" y="172.41271" transform="rotate(-0 620.310646 172.41271)">67</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173c38" x="277.984125" y="205.322816" transform="rotate(-0 277.984125 205.322816)">4</text>
+   </g>
+  </g>
+  <g id="text_16">
+   <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #386f68" x="33.048" y="19.077891" transform="rotate(-0 33.048 19.077891)">DEFUNCT COMPANY TRACKER   /   DATA REPORTS     06</text>
+  </g>
+  <g id="text_17">
+   <text style="font-weight: 700; font-size: 18px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #162f2d" x="33.048" y="44.316563" transform="rotate(-0 33.048 44.316563)">What the stored close flags say</text>
+  </g>
+  <g id="text_18">
+   <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #455b56" x="33.048" y="65.094844" transform="rotate(-0 33.048 65.094844)">All 144 stored appearances, not unique companies or accepted investment offers</text>
+  </g>
+  <g id="text_19">
+   <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; fill: #465d57" transform="translate(33.048 285.858914)">Each stored appearance counts once. An explicit null is distinct from an absent field. Neither should be</text>
+   <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; fill: #465d57" transform="translate(33.048 295.941211)">counted as a failed investment.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p4e32ec6fa8">
+   <rect x="249.696" y="88.56" width="425.952" height="129.6"/>
+  </clipPath>
+ </defs>
+</svg>

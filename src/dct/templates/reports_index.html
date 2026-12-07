@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Data reports (December 6, 2026 snapshot) | {{ site_name }}{% endblock %}
+{% block description %}Ten SQL-audited data reports examining methodology, denominators, acquisitions, withheld dossiers, review dates, and registry evidence in the December 6, 2026 Defunct Company Tracker snapshot.{% endblock %}
+{% block head_extra %}
+{% if jsonld %}
+<script type="application/ld+json">
+{{ jsonld | safe }}
+</script>
+{% endif %}
+{% if breadcrumb_jsonld %}
+<script type="application/ld+json">
+{{ breadcrumb_jsonld | safe }}
+</script>
+{% endif %}
+{% endblock %}
+{% block content %}
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="{{ rel_root }}index.html">All companies</a> &rsaquo; Data reports
+</nav>
+<h1>Data reports</h1>
+<p class="lede">Ten data reports on what the tracker's evidence establishes, and where it stops.</p>
+
+<aside class="snapshot-note" aria-label="Snapshot context">
+  <p>
+    <strong>Snapshot scope (December 6, 2026):</strong> These ten reports audit the
+    December 6, 2026 pre-Wave-2 snapshot (161 researched companies: 125 eligible articles,
+    36 withheld decisions). On December 7, 2026, a Wave-2 review verified six additional
+    records—including {% if has_cabinet_health %}<a href="{{ rel_root }}companies/cabinet-health.html">Cabinet Health</a>{% else %}Cabinet Health{% endif %}
+    (now active)—bringing the <a href="{{ rel_root }}index.html">live directory</a> to 131
+    verified articles and 30 withheld records. Figures, charts, and SQL queries here remain
+    pinned to the December 6, 2026 snapshot so every calculation reproduces identically.
+  </p>
+</aside>
+
+<ol class="report-list">
+  {% for r in reports %}
+  <li class="report-card">
+    <span class="report-num">{{ r.id }}</span>
+    <div class="report-card-body">
+      <h2><a href="{{ r.slug }}.html">{{ r.title }}</a></h2>
+      <p>{{ r.description }}</p>
+    </div>
+  </li>
+  {% endfor %}
+</ol>
+
+<p class="report-register-link">
+  <a href="numbers-check.csv">Download reproducible SQL query register (numbers-check.csv)</a>
+  &middot; <a href="{{ rel_root }}methodology.html">Methodology</a>
+  &middot; <a href="{{ rel_root }}editorial-standards/">Editorial standards</a>
+</p>
+{% endblock %}

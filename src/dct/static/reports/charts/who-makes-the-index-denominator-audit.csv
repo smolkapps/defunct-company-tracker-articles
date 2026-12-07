@@ -1,0 +1,12 @@
+category,value,unit,metric_key
+Pitch: active,93,companies,pitch_active_n
+Pitch: acquired,17,companies,pitch_acquired_n
+Pitch: renamed,2,companies,pitch_renamed_n
+Pitch: defunct/bankrupt,0,companies,pitch_terminal_n
+Pitch: withheld,36,companies,pitch_withheld_n
+Notable: active,1,companies,notable_active_n
+Notable: acquired,5,companies,notable_acquired_n
+Notable: renamed,1,companies,notable_renamed_n
+Notable: defunct,3,companies,notable_defunct_n
+Notable: bankrupt,3,companies,notable_bankrupt_n
+Notable: withheld,0,companies,notable_withheld_n

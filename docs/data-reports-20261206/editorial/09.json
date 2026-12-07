@@ -1,0 +1,202 @@
+{
+  "title": "When was the evidence actually reviewed?",
+  "slug": "when-was-evidence-reviewed",
+  "description": "Dossier dates, source visits and publication dates answer different questions. The tracker's missing access dates cluster in imported evidence.",
+  "question": "When does the tracker document an evidence review, and where do dossier dates fail to establish source access timing?",
+  "how": "We counted {{companies_total}} researched firms in records and {{sources_total}} source entries in sources, joining on id. SQL NULL or empty date text counts as missing. Cohorts come from records, not from inferred event timing. We separately counted absent dossier as_of dates, absent source_access dates and absent source_published values. The chart partitions firms by stored cohort and dossier date completeness; source entries are not deduplicated URLs. Live checks of selected primary pages are dated separately and do not change historical gate counts. This researched, nonrandom tracker withholds unresolved cases and cannot establish general Shark Tank survival rates, causal effects or status changes between adjacent batches.",
+  "metrics": {
+    "companies_total": {
+      "label": "All researched firms in records, company denominator",
+      "sql": "SELECT COUNT(*) FROM records",
+      "unit": "companies"
+    },
+    "sources_total": {
+      "label": "All source entries, not distinct URLs, source denominator",
+      "sql": "SELECT COUNT(*) FROM sources",
+      "unit": "source entries"
+    },
+    "withheld_total": {
+      "label": "Withheld firms among all researched firms",
+      "sql": "SELECT COUNT(*) FROM records WHERE eligible = 0",
+      "unit": "companies"
+    },
+    "missing_asof": {
+      "label": "Firms lacking dossier as_of among all researched firms",
+      "sql": "SELECT COUNT(*) FROM records WHERE NULLIF(TRIM(as_of), '') IS NULL",
+      "unit": "companies"
+    },
+    "earlier_companies": {
+      "label": "Firms in earlier_batch cohort among all researched firms",
+      "sql": "SELECT COUNT(*) FROM records WHERE cohort = 'earlier_batch'",
+      "unit": "companies"
+    },
+    "companion_companies": {
+      "label": "Firms in companion cohort among all researched firms",
+      "sql": "SELECT COUNT(*) FROM records WHERE cohort = 'companion'",
+      "unit": "companies"
+    },
+    "dated_batch_companies": {
+      "label": "Firms in earlier_batch or companion cohorts among all researched firms",
+      "sql": "SELECT COUNT(*) FROM records WHERE cohort IN ('earlier_batch', 'companion')",
+      "unit": "companies"
+    },
+    "notable_companies": {
+      "label": "Firms in notable imported cohort among all researched firms",
+      "sql": "SELECT COUNT(*) FROM records WHERE cohort = 'notable'",
+      "unit": "companies"
+    },
+    "inherited_companies": {
+      "label": "Firms in inherited_pitch cohort among all researched firms",
+      "sql": "SELECT COUNT(*) FROM records WHERE cohort = 'inherited_pitch'",
+      "unit": "companies"
+    },
+    "inherited_asof_only": {
+      "label": "Inherited pitch firms with as_of but no source access date, among all researched firms",
+      "sql": "SELECT COUNT(*) FROM records r WHERE cohort = 'inherited_pitch' AND NULLIF(TRIM(as_of), '') IS NOT NULL AND NOT EXISTS (SELECT 1 FROM sources s WHERE s.id = r.id AND NULLIF(TRIM(s.source_access), '') IS NOT NULL)",
+      "unit": "companies"
+    },
+    "inherited_missing_asof": {
+      "label": "Inherited pitch firms lacking as_of, among inherited pitch firms",
+      "sql": "SELECT COUNT(*) FROM records WHERE cohort = 'inherited_pitch' AND NULLIF(TRIM(as_of), '') IS NULL",
+      "unit": "companies"
+    },
+    "companies_missing_access": {
+      "label": "Firms with any undated source access entry among all researched firms",
+      "sql": "SELECT COUNT(*) FROM records r WHERE EXISTS (SELECT 1 FROM sources s WHERE s.id = r.id AND NULLIF(TRIM(s.source_access), '') IS NULL)",
+      "unit": "companies"
+    },
+    "sources_missing_access": {
+      "label": "Source entries lacking access dates among all source entries",
+      "sql": "SELECT COUNT(*) FROM sources WHERE NULLIF(TRIM(source_access), '') IS NULL",
+      "unit": "source entries"
+    },
+    "mixed_access_companies": {
+      "label": "Firms with both dated and undated source access entries among all researched firms",
+      "sql": "SELECT COUNT(*) FROM records r WHERE EXISTS (SELECT 1 FROM sources s WHERE s.id = r.id AND NULLIF(TRIM(s.source_access), '') IS NULL) AND EXISTS (SELECT 1 FROM sources s WHERE s.id = r.id AND NULLIF(TRIM(s.source_access), '') IS NOT NULL)",
+      "unit": "companies"
+    },
+    "batch_missing_publication": {
+      "label": "Source entries without publication values within earlier and companion batches",
+      "sql": "SELECT COUNT(*) FROM sources s JOIN records r ON r.id = s.id WHERE r.cohort IN ('earlier_batch', 'companion') AND NULLIF(TRIM(s.source_published), '') IS NULL",
+      "unit": "source entries"
+    },
+    "import_missing_publication": {
+      "label": "Source entries without publication values within imported cohorts",
+      "sql": "SELECT COUNT(*) FROM sources s JOIN records r ON r.id = s.id WHERE r.cohort IN ('inherited_pitch', 'notable') AND NULLIF(TRIM(s.source_published), '') IS NULL",
+      "unit": "source entries"
+    },
+    "publication_year_only": {
+      "label": "Source entries with a year-only publication string among all source entries",
+      "sql": "SELECT COUNT(*) FROM sources WHERE source_published GLOB '[0-9][0-9][0-9][0-9]'",
+      "unit": "source entries"
+    },
+    "missing_asof_eligible": {
+      "label": "Article-eligible firms lacking as_of among all firms lacking as_of",
+      "sql": "SELECT COUNT(*) FROM records WHERE NULLIF(TRIM(as_of), '') IS NULL AND eligible = 1",
+      "unit": "companies"
+    },
+    "missing_access_eligible": {
+      "label": "Article-eligible firms with undated source access entries among all affected firms",
+      "sql": "SELECT COUNT(*) FROM records r WHERE eligible = 1 AND EXISTS (SELECT 1 FROM sources s WHERE s.id = r.id AND NULLIF(TRIM(s.source_access), '') IS NULL)",
+      "unit": "companies"
+    },
+    "missing_access_withheld": {
+      "label": "Withheld firms with undated source access entries among all affected firms",
+      "sql": "SELECT COUNT(*) FROM records r WHERE eligible = 0 AND EXISTS (SELECT 1 FROM sources s WHERE s.id = r.id AND NULLIF(TRIM(s.source_access), '') IS NULL)",
+      "unit": "companies"
+    },
+    "access_asof_mismatches": {
+      "label": "Source entries with access unequal to dossier as_of among entries where both dates are present",
+      "sql": "SELECT COUNT(*) FROM sources s JOIN records r ON r.id = s.id WHERE NULLIF(TRIM(s.source_access), '') IS NOT NULL AND NULLIF(TRIM(r.as_of), '') IS NOT NULL AND s.source_access <> r.as_of",
+      "unit": "source entries"
+    },
+    "earlier_date_a": {
+      "label": "Earliest recorded as_of in earlier batch cohort",
+      "sql": "SELECT MIN(as_of) FROM records WHERE cohort = 'earlier_batch'",
+      "unit": "date"
+    },
+    "earlier_date_b": {
+      "label": "Latest recorded as_of in earlier batch cohort",
+      "sql": "SELECT MAX(as_of) FROM records WHERE cohort = 'earlier_batch'",
+      "unit": "date"
+    },
+    "companion_date": {
+      "label": "Recorded companion batch as_of",
+      "sql": "SELECT MIN(as_of) FROM records WHERE cohort = 'companion'",
+      "unit": "date"
+    },
+    "au_asof": {
+      "label": "AU Baby dossier as_of",
+      "sql": "SELECT as_of FROM records WHERE id = 'au-baby'",
+      "unit": "date"
+    },
+    "au_publication": {
+      "label": "Publication date stored for AU Baby founder update source",
+      "sql": "SELECT source_published FROM sources WHERE id = 'au-baby' AND source_id = 'S-AUB-2026-UPDATE'",
+      "unit": "date"
+    },
+    "deux_asof": {
+      "label": "DEUX inherited dossier as_of",
+      "sql": "SELECT as_of FROM records WHERE id = 'deux'",
+      "unit": "date"
+    },
+    "deux_sources": {
+      "label": "Source entries in DEUX inherited dossier",
+      "sql": "SELECT COUNT(*) FROM sources WHERE id = 'deux'",
+      "unit": "source entries"
+    },
+    "ftx_publication": {
+      "label": "Publication date stored for FTX PR Newswire court-filings notice",
+      "sql": "SELECT source_published FROM sources WHERE id = 'ftx' AND url = 'https://www.prnewswire.com/news-releases/ftx-group-notice-regarding-federal-court-filings-and-communications-301681892.html'",
+      "unit": "date"
+    }
+  },
+  "chart": {
+    "title": "Recorded review timing follows the import boundary",
+    "subtitle": "Disjoint groups covering {{companies_total}} researched firms",
+    "xlabel": "Companies",
+    "rows": [
+      {
+        "label": "Earlier batches, dated",
+        "key": "earlier_companies"
+      },
+      {
+        "label": "Companion batch, dated",
+        "key": "companion_companies"
+      },
+      {
+        "label": "Inherited review only",
+        "key": "inherited_asof_only"
+      },
+      {
+        "label": "No dossier review date",
+        "key": "missing_asof"
+      }
+    ],
+    "note": "Earlier and companion records carry review and source-access dates. Inherited review only means a review date without source-access dates. Bars count companies."
+  },
+  "checks": [
+    {
+      "company": "AU Baby",
+      "url": "https://www.aubabyshop.com/blogs/new-journal/au-baby-shark-tank-update",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Read the dated founder update. It displays May 5, 2026 and says the company is still in business while describing product expansion. The claim remains company-reported; this check does not verify the entire dossier.",
+      "result": "read"
+    },
+    {
+      "company": "DEUX",
+      "url": "https://www.eatdeux.com/",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Read the official storefront. It presents cookie doughs, dessert spreads and donut holes with shopping links. No orders or fulfillment were tested, and the visit does not supply missing historical access dates.",
+      "result": "read"
+    },
+    {
+      "company": "FTX",
+      "url": "https://www.prnewswire.com/news-releases/ftx-group-notice-regarding-federal-court-filings-and-communications-301681892.html",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Read FTX's release distributed by PR Newswire. It displays November 17, 2022 and discusses bankruptcy proceedings and court oversight. Publication does not establish when the tracker reviewed the source.",
+      "result": "read"
+    }
+  ],
+  "suspicious": []
+}

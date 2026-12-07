@@ -1,0 +1,5 @@
+category,value,unit,metric_key
+"Earlier batches, dated",84,companies,earlier_companies
+"Companion batch, dated",60,companies,companion_companies
+Inherited review only,3,companies,inherited_asof_only
+No dossier review date,14,companies,missing_asof

@@ -1,0 +1,162 @@
+{
+  "title": "What a televised deal field does and does not record",
+  "slug": "what-televised-deal-field-records",
+  "description": "An appearance-level audit shows why a false close flag cannot distinguish no televised offer from an accepted offer that never became an investment.",
+  "question": "What does the tracker’s appearance-level close flag record, and which investment questions cannot be answered from it?",
+  "how": "We counted all {{appearance_total}} stored appearance rows across {{appearance_company_total}} companies, without filtering publication eligibility. We retained the literal text null separately from absent, following the extraction code: true becomes yes, false becomes no, a present non-Boolean value becomes null, and a missing deal_closed key becomes absent. The resulting {{deal_yes}} yes, {{deal_no}} no, {{deal_null}} null and {{deal_absent}} absent rows describe archive fields, not accepted-deal conversion. Separately, {{pitch_without_appearance}} pitch-family records have no stored appearance row. Offer presence measures nonempty narrative content, not an investment offer. The tracker includes only researched firms, is not a random sample, and withholds unresolved cases from verified articles. Neither show-wide survival nor causation is estimated.",
+  "metrics": {
+    "appearance_total": {
+      "label": "All stored appearance rows, including repeated company appearances and all publication gate states",
+      "sql": "SELECT COUNT(*) FROM appearances",
+      "unit": "appearances"
+    },
+    "appearance_company_total": {
+      "label": "Distinct companies represented among all stored appearance rows",
+      "sql": "SELECT COUNT(DISTINCT id) FROM appearances",
+      "unit": "companies"
+    },
+    "record_total": {
+      "label": "All tracker company records across pitch and notable families",
+      "sql": "SELECT COUNT(*) FROM records",
+      "unit": "companies"
+    },
+    "pitch_without_appearance": {
+      "label": "Pitch-family companies with no appearance row, not evidence of no televised appearance",
+      "sql": "SELECT COUNT(*) FROM records r WHERE r.family = 'pitch' AND NOT EXISTS (SELECT 1 FROM appearances a WHERE a.id = r.id)",
+      "unit": "companies"
+    },
+    "deal_yes": {
+      "label": "Appearance rows whose original deal_closed value was Boolean true, denominator all stored appearance rows",
+      "sql": "SELECT COUNT(*) FROM appearances WHERE deal_state = 'yes'",
+      "unit": "appearances"
+    },
+    "deal_no": {
+      "label": "Appearance rows whose original deal_closed value was Boolean false, denominator all stored appearance rows",
+      "sql": "SELECT COUNT(*) FROM appearances WHERE deal_state = 'no'",
+      "unit": "appearances"
+    },
+    "deal_null": {
+      "label": "Appearance rows with a present deal_closed key and a non-Boolean value, preserved as literal text null, denominator all stored appearance rows",
+      "sql": "SELECT COUNT(*) FROM appearances WHERE deal_state = 'null'",
+      "unit": "appearances"
+    },
+    "deal_absent": {
+      "label": "Appearance rows whose original object omitted deal_closed, denominator all stored appearance rows",
+      "sql": "SELECT COUNT(*) FROM appearances WHERE deal_state = 'absent'",
+      "unit": "appearances"
+    },
+    "no_with_offer_text": {
+      "label": "False-close-flag appearance rows with nonempty original offer content, denominator all false-close-flag appearances; not accepted offers",
+      "sql": "SELECT COUNT(*) FROM appearances WHERE deal_state = 'no' AND offer_present = 1",
+      "unit": "appearances"
+    },
+    "no_without_offer_text": {
+      "label": "False-close-flag appearance rows without nonempty original offer content, denominator all false-close-flag appearances; not no-offer pitches",
+      "sql": "SELECT COUNT(*) FROM appearances WHERE deal_state = 'no' AND offer_present = 0",
+      "unit": "appearances"
+    }
+  },
+  "chart": {
+    "title": "What the stored close flags say",
+    "subtitle": "All {{appearance_total}} stored appearances, not unique companies or accepted investment offers",
+    "xlabel": "Stored appearance rows",
+    "rows": [
+      {
+        "label": "Yes: true flag",
+        "key": "deal_yes"
+      },
+      {
+        "label": "No: false flag",
+        "key": "deal_no"
+      },
+      {
+        "label": "Null: key present",
+        "key": "deal_null"
+      },
+      {
+        "label": "Absent: key missing",
+        "key": "deal_absent"
+      }
+    ],
+    "note": "Each stored appearance counts once. An explicit null is distinct from an absent field. Neither should be counted as a failed investment."
+  },
+  "checks": [
+    {
+      "company": "AfreSheet / PeelAways",
+      "url": "https://peelaways.com/pages/our-story",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Company story explicitly identifies AFreSHeet as the former name and says it did not take a deal on the show. The page does not independently establish whether any offer was made.",
+      "result": "read"
+    },
+    {
+      "company": "AfreSheet / PeelAways",
+      "url": "https://www.nj.com/hudson/2019/06/from-shark-tank-failure-to-international-success-jersey-city-company-looks-to-change-bedding-industry-one-sheet-at-a-time.html",
+      "accessed": "December 6, 2026, ET",
+      "finding": "The Jersey Journal founder profile identifies the former AfreSHeet name and reports that Cohen was turned down on the show. No historical operating or revenue figures reused.",
+      "result": "read"
+    },
+    {
+      "company": "AfreSheet",
+      "url": "https://www.sharktankblog.com/business/afresheet/",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Detailed recap describes each Shark going out without investment offers and labels the result no deal. Used with company narrative and Jersey Journal reporting, not as audited current status evidence.",
+      "result": "read"
+    },
+    {
+      "company": "Brazi Bites",
+      "url": "https://www.sharktankblog.com/business/brazi-bites/",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Recap describes accepted Lori Greiner offer and separately states the deal never closed. Later revenue, growth and ownership figures not reused.",
+      "result": "read"
+    },
+    {
+      "company": "Brazi Bites",
+      "url": "https://www.thedailymeal.com/1324636/brazi-bites-shark-tank-today/",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Article describes acceptance and attributes to Junea Rocha's Startup to Storefront interview a mutual decision not to proceed. Used as accessible secondary reporting of her account, not as personally reviewed podcast audio.",
+      "result": "read"
+    },
+    {
+      "company": "Brazi Bites",
+      "url": "https://www.inc.com/leigh-buchanan/brazi-bites-shark-tank.html",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Text extraction failed. Browser visit displayed Article Not Found. Archived citation was not treated as fresh corroboration; accessible Daily Meal and Shark Tank Blog accounts were used instead.",
+      "result": "unavailable"
+    },
+    {
+      "company": "Brazi Bites",
+      "url": "https://www.fooddive.com/news/brazi-bites-shark-tank-frozen-foods-growth/558820/",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Text extraction failed. Browser visit displayed Page not found. Archived citation was not treated as fresh corroboration; accessible alternatives were used.",
+      "result": "unavailable"
+    },
+    {
+      "company": "Brightwheel",
+      "url": "https://www.globenewswire.com/news-release/2016/05/02/1253520/0/en/Billionaire-Investors-Mark-Cuban-and-Chris-Sacca-Invest-600-000-in-Early-Education-Platform-Brightwheel.html",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Brightwheel-issued release says it raised financing from Cuban and Sacca and includes statements attributed to the founder and investors. Supports attributed financing confirmation, not independently inspected executed documents, final equity terms or an exact closing date.",
+      "result": "read"
+    }
+  ],
+  "literals": [
+    {
+      "label": "AfreSheet source locator",
+      "value": "1",
+      "source": "../data/records.csv, input_locator for afresheet, zero-based array index in research_batch_2026-09-09.json",
+      "unit": "source locator identifier"
+    },
+    {
+      "label": "Brazi Bites source locator",
+      "value": "3",
+      "source": "../data/records.csv, input_locator for brazi-bites, zero-based array index in research_batch_2026-09-09_queue-9.json",
+      "unit": "source locator identifier"
+    },
+    {
+      "label": "Brightwheel source locator",
+      "value": "2",
+      "source": "../data/records.csv, input_locator for brightwheel, zero-based array index in research_batch_2026-09-10_queue-11.json",
+      "unit": "source locator identifier"
+    }
+  ],
+  "suspicious": []
+}

@@ -37,7 +37,7 @@
     {% if rss_enabled %}<link rel="alternate" type="application/rss+xml" title="{{ site_name }}: status changes" href="{{ site_url }}/rss.xml" />{% endif %}
     <script type="application/ld+json">{{ publisher_jsonld | safe }}</script>
     {% block head_extra %}{% endblock %}
-    <link rel="stylesheet" href="{{ rel_root }}assets/style.css?v=20261207" />
+    <link rel="stylesheet" href="{{ rel_root }}assets/style.css?v=20261207-2" />
     <script defer src="{{ rel_root }}assets/site.js"></script>
     {% if umami_website_id %}
     <script defer src="{{ umami_script_url }}" data-website-id="{{ umami_website_id }}"></script>
@@ -54,6 +54,7 @@
         {% if has_shark_hub %}<a href="{{ rel_root }}collections/shark-tank.html">Shark Tank</a>{% endif %}
         {% if has_other_hub %}<a href="{{ rel_root }}collections/famous-failures.html">Corporate histories</a>{% endif %}
         <a href="{{ rel_root }}changes/">Changes</a>
+        <a href="{{ rel_root }}reports/">Reports</a>
         <a href="{{ rel_root }}methodology.html">Methodology</a>
       </nav>
     </header>
@@ -66,6 +67,7 @@
         <a href="{{ rel_root }}methodology.html">methodology</a>.
       </p>
       <p>
+        <a href="{{ rel_root }}reports/">Data reports</a> &middot;
         <a href="{{ rel_root }}editorial-standards/">Editorial standards</a> &middot;
         <a href="{{ rel_root }}corrections/">Corrections</a> &middot;
         <a href="{{ rel_root }}privacy.html">Privacy and affiliate disclosures</a>{% if rss_enabled %} &middot; <a href="{{ rel_root }}rss.xml">RSS</a>{% endif %}

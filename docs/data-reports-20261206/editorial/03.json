@@ -1,0 +1,212 @@
+{
+  "title": "What changes hands in an acquisition?",
+  "slug": "what-changes-hands-in-an-acquisition",
+  "description": "Completed transactions show why an acquired brand, a corporate merger and a failed bank's successor are different outcomes, despite sharing a tracker label.",
+  "question": "What does the tracker's acquired outcome establish, and how does it differ from a named successor or a closure-side label?",
+  "how": "Count unique records, not appearances, using the supplied records table and its historical publication gate. The tracker contains {{total_records}} researched firms, including {{eligible_records}} eligible records and {{withheld_records}} unresolved records withheld from articles. Acquisition means eligible = 1 and outcome = acquired. Compare it within each family with eligible defunct and bankrupt outcomes, keeping those labels separate in the chart. The combined closure-side bucket is a counting convention, not proof that every bankrupt firm stopped trading. Successor coverage means nonblank trimmed successor text, not a verified legal succession test. Completed primary transaction sources illustrate structures but do not generate a distribution of transaction types or revise historical counts.",
+  "metrics": {
+    "total_records": {
+      "label": "All unique researched tracker records, denominator for tracker-wide counts",
+      "sql": "SELECT COUNT(*) FROM records",
+      "unit": "companies"
+    },
+    "eligible_records": {
+      "label": "Records eligible for articles among all researched tracker records",
+      "sql": "SELECT COUNT(*) FROM records WHERE eligible = 1",
+      "unit": "companies"
+    },
+    "withheld_records": {
+      "label": "Unresolved withheld outcomes among all researched tracker records",
+      "sql": "SELECT COUNT(*) FROM records WHERE outcome = 'withheld' AND eligible = 0",
+      "unit": "companies"
+    },
+    "pitch_records": {
+      "label": "All researched records in the pitch family, including withheld records",
+      "sql": "SELECT COUNT(*) FROM records WHERE family = 'pitch'",
+      "unit": "companies"
+    },
+    "notable_records": {
+      "label": "All researched records in the notable family",
+      "sql": "SELECT COUNT(*) FROM records WHERE family = 'notable'",
+      "unit": "companies"
+    },
+    "pitch_eligible": {
+      "label": "Article-eligible records in the researched pitch family",
+      "sql": "SELECT COUNT(*) FROM records WHERE family = 'pitch' AND eligible = 1",
+      "unit": "companies"
+    },
+    "notable_eligible": {
+      "label": "Article-eligible records in the researched notable family",
+      "sql": "SELECT COUNT(*) FROM records WHERE family = 'notable' AND eligible = 1",
+      "unit": "companies"
+    },
+    "acquired_total": {
+      "label": "Eligible acquired outcomes among all researched tracker records",
+      "sql": "SELECT COUNT(*) FROM records WHERE eligible = 1 AND outcome = 'acquired'",
+      "unit": "companies"
+    },
+    "pitch_acquired": {
+      "label": "Eligible acquired outcomes among researched pitch-family records",
+      "sql": "SELECT COUNT(*) FROM records WHERE family = 'pitch' AND eligible = 1 AND outcome = 'acquired'",
+      "unit": "companies"
+    },
+    "pitch_defunct": {
+      "label": "Eligible defunct outcomes among researched pitch-family records",
+      "sql": "SELECT COUNT(*) FROM records WHERE family = 'pitch' AND eligible = 1 AND outcome = 'defunct'",
+      "unit": "companies"
+    },
+    "pitch_bankrupt": {
+      "label": "Eligible bankrupt outcomes among researched pitch-family records",
+      "sql": "SELECT COUNT(*) FROM records WHERE family = 'pitch' AND eligible = 1 AND outcome = 'bankrupt'",
+      "unit": "companies"
+    },
+    "notable_acquired": {
+      "label": "Eligible acquired outcomes among researched notable-family records",
+      "sql": "SELECT COUNT(*) FROM records WHERE family = 'notable' AND eligible = 1 AND outcome = 'acquired'",
+      "unit": "companies"
+    },
+    "notable_defunct": {
+      "label": "Eligible defunct outcomes among researched notable-family records",
+      "sql": "SELECT COUNT(*) FROM records WHERE family = 'notable' AND eligible = 1 AND outcome = 'defunct'",
+      "unit": "companies"
+    },
+    "notable_bankrupt": {
+      "label": "Eligible bankrupt outcomes among researched notable-family records",
+      "sql": "SELECT COUNT(*) FROM records WHERE family = 'notable' AND eligible = 1 AND outcome = 'bankrupt'",
+      "unit": "companies"
+    },
+    "pitch_closure_side": {
+      "label": "Eligible defunct or bankrupt outcomes among researched pitch-family records, a label bucket not an operational shutdown test",
+      "sql": "SELECT COUNT(*) FROM records WHERE family = 'pitch' AND eligible = 1 AND outcome IN ('defunct','bankrupt')",
+      "unit": "companies"
+    },
+    "notable_closure_side": {
+      "label": "Eligible defunct or bankrupt outcomes among researched notable-family records, a label bucket not an operational shutdown test",
+      "sql": "SELECT COUNT(*) FROM records WHERE family = 'notable' AND eligible = 1 AND outcome IN ('defunct','bankrupt')",
+      "unit": "companies"
+    },
+    "successor_total": {
+      "label": "Nonblank successor fields among all researched tracker records",
+      "sql": "SELECT COUNT(*) FROM records WHERE successor IS NOT NULL AND TRIM(successor) <> ''",
+      "unit": "companies"
+    },
+    "acquired_successor": {
+      "label": "Nonblank successor fields among eligible acquired records",
+      "sql": "SELECT COUNT(*) FROM records WHERE eligible = 1 AND outcome = 'acquired' AND successor IS NOT NULL AND TRIM(successor) <> ''",
+      "unit": "companies"
+    },
+    "other_successor": {
+      "label": "Nonblank successor fields among researched records whose outcome is not acquired",
+      "sql": "SELECT COUNT(*) FROM records WHERE outcome <> 'acquired' AND successor IS NOT NULL AND TRIM(successor) <> ''",
+      "unit": "companies"
+    },
+    "closure_successor": {
+      "label": "Nonblank successor fields among eligible defunct or bankrupt records",
+      "sql": "SELECT COUNT(*) FROM records WHERE eligible = 1 AND outcome IN ('defunct','bankrupt') AND successor IS NOT NULL AND TRIM(successor) <> ''",
+      "unit": "companies"
+    },
+    "acquired_undated": {
+      "label": "Eligible acquired records with no record-level as_of date, not a count of unverified historical transactions",
+      "sql": "SELECT COUNT(*) FROM records WHERE eligible = 1 AND outcome = 'acquired' AND (as_of IS NULL OR TRIM(as_of) = '')",
+      "unit": "companies"
+    }
+  },
+  "chart": {
+    "title": "Acquired, defunct and bankrupt records by family",
+    "subtitle": "Counts within researched families, not rates for all companies or television participants",
+    "xlabel": "Eligible company records",
+    "rows": [
+      {
+        "label": "Pitch: acquired",
+        "key": "pitch_acquired"
+      },
+      {
+        "label": "Pitch: defunct",
+        "key": "pitch_defunct"
+      },
+      {
+        "label": "Pitch: bankrupt",
+        "key": "pitch_bankrupt"
+      },
+      {
+        "label": "Notable: acquired",
+        "key": "notable_acquired"
+      },
+      {
+        "label": "Notable: defunct",
+        "key": "notable_defunct"
+      },
+      {
+        "label": "Notable: bankrupt",
+        "key": "notable_bankrupt"
+      }
+    ],
+    "note": "Bars count eligible records by family. Defunct and bankrupt are different labels; neither is inferred merely because a buyer or successor is named."
+  },
+  "checks": [
+    {
+      "company": "Squatty Potty / Aterian",
+      "url": "https://www.sec.gov/Archives/edgar/data/1757715/000119312521153272/d324173dex991.htm",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Aterian says it has acquired the business through an asset purchase. Cash for assets, acquired inventory, conditional earnout and transition services are separately described.",
+      "result": "read"
+    },
+    {
+      "company": "Squatty Potty / Aterian / Truweo",
+      "url": "https://ir.aterian.io/static-files/7b7d4fed-71a3-48b5-bd6f-4dfe10ee0cb1",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Issuer-hosted current report says the asset purchase entered into and closed, identifies Truweo as acquisition subsidiary, and distinguishes certain assets and assumed liabilities from excluded liabilities. Read transaction summary, not every exhibit or schedule.",
+      "result": "read"
+    },
+    {
+      "company": "Squatty Potty / Aterian",
+      "url": "https://ir.aterian.io/news-releases/news-release-details/squatty-potty-re-launches-walmart-stores-nationwide",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Later owner announcement identifies Squatty Potty as an owned brand and reports a retail relaunch. This historical release does not establish current fulfillment or seller entity standing.",
+      "result": "read"
+    },
+    {
+      "company": "Plated / Albertsons",
+      "url": "https://www.sec.gov/Archives/edgar/data/1704956/000170495617000031/aclq217stmt.htm",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Financial statements say Albertsons acquired DineInFresh, Inc., called Plated, with initial cash, deferred cash and performance-dependent earnout consideration.",
+      "result": "read"
+    },
+    {
+      "company": "Plated / Albertsons",
+      "url": "https://www.sec.gov/Archives/edgar/data/1646972/000164697224000009/aci-20231202.htm",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Plated litigation disclosure identifies the acquisition as pursuant to an Agreement and Plan of Merger. Allegations are not adopted as findings; read relevant Plated disclosure only.",
+      "result": "read"
+    },
+    {
+      "company": "Plated / Albertsons",
+      "url": "https://www.prnewswire.com/news-releases/albertsons-companies-acquires-plated-to-transform-the-food-experience-for-consumers-300523142.html",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Original announcement anticipates a wholly owned subsidiary and distinct consumer brand but says closing is expected later that month; financial statements supply completed-transaction support.",
+      "result": "read"
+    },
+    {
+      "company": "Plated / Albertsons",
+      "url": "https://progressivegrocer.com/albertsons-re-launches-plated-meal-kits",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Trade reporting describes a shift away from subscription service and a later retail meal-kit relaunch. Used for channel history, not the transaction price or current operations.",
+      "result": "read"
+    },
+    {
+      "company": "Silicon Valley Bank / First-Citizens",
+      "url": "https://www.fdic.gov/news/press-releases/2023/pr23023.html",
+      "accessed": "December 6, 2026, ET",
+      "finding": "FDIC describes an entered purchase and assumption agreement, depositor transfer, assets retained in receivership and commercial-loan loss sharing after bank closure.",
+      "result": "read"
+    },
+    {
+      "company": "Silicon Valley Bank / First-Citizens / SVB Financial Group",
+      "url": "https://www.fdic.gov/resources/resolutions/bank-failures/failed-bank-list/silicon-valley.html",
+      "accessed": "December 6, 2026, ET",
+      "finding": "Failed-bank record confirms original closure, bridge bank, purchase and assumption excluding Cede & Co. deposits, and resulting bridge receivership. Holding company was not included in the bank closure or receivership.",
+      "result": "read"
+    }
+  ],
+  "suspicious": []
+}

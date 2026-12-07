@@ -1,0 +1,19 @@
+diagnostic,value,unit,source_query,interpretation
+Resolved identities,161,companies,SELECT COUNT(*) FROM records,"One row per normalized tracker identity, including withheld dossiers."
+Identity across multiple detailed snapshots,0,companies,SELECT COUNT(*) FROM records WHERE versions > 1,Latest version wins after alias resolution. No histories should be inferred from successive batches of different firms.
+Duplicate final slugs,0,excess rows,SELECT COUNT(*)-COUNT(DISTINCT id) FROM records,Final slug is unique in this snapshot; aliases are not separate rows.
+Mapped proposal differs from gate label,2,companies,SELECT COUNT(*) FROM records WHERE mapped_status <> gate_status,These raw labels are not verified results; use outcome rather than raw_status.
+Explicit unresolved label,34,companies,SELECT COUNT(*) FROM records WHERE raw_status='unresolved',"A subset, not the entire withheld cohort."
+Withheld after grading,36,companies,SELECT COUNT(*) FROM records WHERE eligible=0,"Missing supported verdict, not evidence of closure."
+Missing review date,14,companies,SELECT COUNT(*) FROM records WHERE as_of IS NULL,"No imputation from transaction date, citation date, file date or current date."
+Pitch dossiers without a numeric season,8,pitch companies,SELECT COUNT(*) FROM records WHERE family='pitch' AND first_season IS NULL,"Shown as missing, not silently excluded from pitch totals."
+Pitch dossiers without a dated appearance,27,pitch companies,SELECT COUNT(*) FROM records WHERE family='pitch' AND first_air_date IS NULL,First complete date rule; an appearance is not required for dossier inclusion.
+No recorded appearances,7,pitch companies,SELECT COUNT(*) FROM records WHERE family='pitch' AND appearances_n=0,An empty list does not refute an appearance.
+Multiple appearance entries,3,pitch companies,SELECT COUNT(*) FROM records WHERE appearances_n>1,Do not join appearances to companies without deciding the counting unit.
+Negative computed time gap,0,companies,SELECT COUNT(*) FROM records WHERE gap_days<0,"No negative spans retained; value is diagnostic, not a survival estimate."
+Missing source-access date,34,source entries,SELECT COUNT(*) FROM sources WHERE source_access IS NULL OR trim(source_access)='',Includes imported notable citations and inherited pitch citations; cannot substitute as_of.
+Missing publication field,625,source entries,SELECT COUNT(*) FROM sources WHERE source_published IS NULL OR trim(source_published)='',"Remaining values may be years, event notes, ranges or other text rather than a complete date."
+Repeated exact URL within same dossier,1,excess entries,"SELECT SUM(n-1) FROM (SELECT COUNT(*) n FROM sources GROUP BY id,url)",Preserve source objects and IDs. One URL can support different claims; the verifier separately canonicalizes verdict citations.
+Repeated exact URL across source inventory,109,excess entries,SELECT COUNT(*)-COUNT(DISTINCT url) FROM sources,"Not all entries are independent authors, studies or corroboration; includes URLs shared across different dossiers."
+No official registry collection in schema,13,notable companies,SELECT COUNT(*) FROM records WHERE registry_n IS NULL,Not applicable is distinct from a pitch dossier that has an empty array.
+Wave ledger differences,0,companion records,SELECT COUNT(*) FROM wave_check WHERE index_status<>json_status OR index_source_n<>record_source_n OR index_as_of<>record_as_of OR (index_intent='verified article')<>(route_type='article'),"Matched by normalized display name, not Wave 1 slug. Agreement is consistency, not independent confirmation of truth."

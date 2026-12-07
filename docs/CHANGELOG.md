@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-07: Data reports edition (December 6, 2026 snapshot audit)
+
+Integrated the ten-report analytical edition (`19-defunct-reports`) into the site generator and live website under `/reports/`:
+
+- **Published routes (`/reports/` and `/reports/<slug>.html`):** Rendered through the real Jinja2 layout (`base.html`, `reports_index.html`, `report.html`), dark/light CSS (`style.css`), `sitemap.xml`, `llms.txt`, and existing Umami analytics (`DCT_UMAMI_WEBSITE_ID`), with `CollectionPage`, `Article`, and `BreadcrumbList` JSON-LD plus responsive `.table-scroll` tables and `prev`/`next` navigation.
+- **Snapshot vs. Wave-2 honesty:** Every report and `/reports/` index explicitly discloses that its figures, charts (PNG/SVG/CSV under `/reports/charts/`), and SQL query register (`/reports/numbers-check.csv`) remain pinned to the December 6, 2026 pre-Wave-2 snapshot (`161` researched companies: `125` eligible articles, `36` withheld), while linking to the live December 7, 2026 Wave-2 directory (`131` verified, `30` withheld, including `Cabinet Health` promoted to `active`).
+- **Archive & open-items preservation:** Archived full package materials (`README.md`, `metadata.csv`, `numbers-check.csv`, `data/`, `editorial/`, `press-kit/`, `scripts/`, `provenance/` ledgers) under `docs/data-reports-20261206/` (not deployed to `dist/`). Kept `press-kit/pitch-drafts.md` unsent and `press-kit/open-facts.csv` / bulk CSV tables off the public webroot pending Michael's choice of open-data license/terms (`press-kit/licensing.md`).
+
 ## 2026-12-07: Wave 2 withheld-company review
 
 Integrated the 36-record wave-2 withheld review batch (`src/dct/data/research_batch_2026-12-07_withheld-review.json`, `as_of: 2026-12-07`), covering the 14 named December 6 unresolved companies, all 3 historical holds (`Cabinet Health`, `BootayBag`, `Fish Fixe`), and 19 older withheld records:
