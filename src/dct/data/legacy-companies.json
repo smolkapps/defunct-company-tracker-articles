@@ -1,0 +1,124 @@
+{
+  "companies": [
+    {
+      "name": "Pets.com",
+      "founded": 1998,
+      "notes": "dot-com era online pet supply retailer",
+      "tags": [
+        "legacy-notable"
+      ]
+    },
+    {
+      "name": "Blockbuster",
+      "aliases": [
+        "Blockbuster Video",
+        "Blockbuster LLC"
+      ],
+      "tags": [
+        "legacy-notable"
+      ]
+    },
+    {
+      "name": "Instagram",
+      "domain": "instagram.com",
+      "tags": [
+        "legacy-notable"
+      ]
+    },
+    {
+      "name": "Sun Microsystems",
+      "aliases": [
+        "Sun"
+      ],
+      "founded": 1982,
+      "tags": [
+        "legacy-notable"
+      ]
+    },
+    {
+      "name": "Lehman Brothers",
+      "tags": [
+        "legacy-notable"
+      ]
+    },
+    {
+      "name": "WhatsApp",
+      "domain": "whatsapp.com",
+      "tags": [
+        "legacy-notable"
+      ]
+    },
+    {
+      "name": "Theranos",
+      "founded": 2003,
+      "tags": [
+        "legacy-notable"
+      ]
+    },
+    {
+      "name": "Facebook",
+      "aliases": [
+        "Meta",
+        "Meta Platforms"
+      ],
+      "domain": "meta.com",
+      "tags": [
+        "legacy-notable"
+      ]
+    },
+    {
+      "name": "FTX",
+      "aliases": [
+        "FTX Trading Ltd.",
+        "FTX.com"
+      ],
+      "founded": 2019,
+      "tags": [
+        "legacy-notable"
+      ]
+    },
+    {
+      "name": "Quibi",
+      "aliases": [
+        "Quibi, Inc."
+      ],
+      "founded": 2018,
+      "tags": [
+        "legacy-notable"
+      ]
+    },
+    {
+      "name": "Silicon Valley Bank",
+      "aliases": [
+        "SVB",
+        "Silicon Valley Bank, N.A."
+      ],
+      "domain": "svb.com",
+      "founded": 1983,
+      "tags": [
+        "legacy-notable"
+      ]
+    },
+    {
+      "name": "Compaq",
+      "aliases": [
+        "Compaq Computer Corporation"
+      ],
+      "founded": 1982,
+      "tags": [
+        "legacy-notable"
+      ]
+    },
+    {
+      "name": "WeWork",
+      "aliases": [
+        "The We Company"
+      ],
+      "domain": "wework.com",
+      "founded": 2010,
+      "tags": [
+        "legacy-notable"
+      ]
+    }
+  ]
+}

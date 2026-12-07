@@ -1,0 +1,223 @@
+[
+  {
+    "company": {
+      "name": "Fish Fixe",
+      "aliases": [],
+      "legal_entities": [],
+      "successor_or_acquirer": null
+    },
+    "status": "unresolved",
+    "as_of": "2026-09-07",
+    "confidence": "high",
+    "episode_appearances": [
+      {
+        "season": 13,
+        "episode": 6,
+        "video_url": "https://www.youtube.com/watch?v=AoZdeYKGuR4",
+        "kind": "clip"
+      }
+    ],
+    "timeline": [],
+    "registry_records": [],
+    "claims": [
+      {
+        "id": "LEGACY-PITCH-STATUS",
+        "text": "The historical store review recorded an ordering-unavailable notice. A live site and episode roster do not establish current order-taking operations. Current commercial status requires another review.",
+        "evidence_level": "unresolved",
+        "source_ids": [
+          "LP-1"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "LP-1",
+        "title": "Fish Fixe, official store",
+        "url": "https://shop.fishfixe.com/",
+        "source_type": "official company site",
+        "published": "2026",
+        "notes": "The official store describes Fish Fixe's seafood-box service and currently displays an ordering-unavailable notice."
+      },
+      {
+        "id": "LP-2",
+        "title": "The Businesses and Products from Season 13, Episode 6",
+        "url": "https://abc.com/news/6e645711-5e62-4b5a-8e5e-dcc6c5c7ac48/category/2887649",
+        "source_type": "official episode roster",
+        "published": "2021",
+        "notes": "ABC lists Fish Fixe as one of the businesses featured in Shark Tank Season 13, Episode 6."
+      }
+    ],
+    "uncertainties": [
+      "Imported historical review, not a fresh build-time review. Fulfillment, current entity standing and ownership instruments were not tested.",
+      "Provenance: imported from bundled sample_fixture.json and sample_companies.json. The fixture recorded an as_of value but did not record source access dates. Access dates are unknown and were not inferred from as_of."
+    ]
+  },
+  {
+    "company": {
+      "name": "Hello Prenup",
+      "aliases": [
+        "HelloPrenup"
+      ],
+      "legal_entities": [],
+      "successor_or_acquirer": null
+    },
+    "status": "operating",
+    "as_of": "2026-09-07",
+    "confidence": "high",
+    "episode_appearances": [
+      {
+        "season": 13,
+        "episode": 6,
+        "video_url": "https://abc.com/news/6e645711-5e62-4b5a-8e5e-dcc6c5c7ac48/category/2887649",
+        "kind": "episode"
+      }
+    ],
+    "timeline": [],
+    "registry_records": [],
+    "claims": [
+      {
+        "id": "LEGACY-PITCH-STATUS",
+        "text": "Hello Prenup is an operating online prenuptial-agreement platform that offers state-specific prenup preparation, notarization, and optional attorney support through its current website.",
+        "evidence_level": "verified_fact",
+        "source_ids": [
+          "LP-1"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "LP-1",
+        "title": "Hello Prenup, official website",
+        "url": "https://helloprenup.com/",
+        "source_type": "official company site",
+        "published": "2026",
+        "notes": "Hello Prenup's current site offers an online prenup platform, state-specific documents, notarization, and attorney services."
+      },
+      {
+        "id": "LP-2",
+        "title": "The Businesses and Products from Season 13, Episode 6",
+        "url": "https://abc.com/news/6e645711-5e62-4b5a-8e5e-dcc6c5c7ac48/category/2887649",
+        "source_type": "official episode roster",
+        "published": "2021",
+        "notes": "ABC lists Hello Prenup as one of the businesses featured in Shark Tank Season 13, Episode 6."
+      }
+    ],
+    "uncertainties": [
+      "Imported historical review, not a fresh build-time review. Fulfillment, current entity standing and ownership instruments were not tested.",
+      "Provenance: imported from bundled sample_fixture.json and sample_companies.json. The fixture recorded an as_of value but did not record source access dates. Access dates are unknown and were not inferred from as_of."
+    ]
+  },
+  {
+    "company": {
+      "name": "DEUX",
+      "aliases": [
+        "Deux",
+        "DEUX Foods"
+      ],
+      "legal_entities": [],
+      "successor_or_acquirer": null
+    },
+    "status": "operating",
+    "as_of": "2026-09-07",
+    "confidence": "high",
+    "episode_appearances": [
+      {
+        "season": 13,
+        "episode": 6,
+        "video_url": "https://abc.com/news/6e645711-5e62-4b5a-8e5e-dcc6c5c7ac48/category/2887649",
+        "kind": "episode"
+      }
+    ],
+    "timeline": [],
+    "registry_records": [],
+    "claims": [
+      {
+        "id": "LEGACY-PITCH-STATUS",
+        "text": "DEUX is an operating snack brand selling vegan, gluten-free cookie dough, dessert spreads, and doughnuts through its current online store and retail channels.",
+        "evidence_level": "verified_fact",
+        "source_ids": [
+          "LP-1"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "LP-1",
+        "title": "DEUX, official website",
+        "url": "https://www.eatdeux.com/",
+        "source_type": "official company site",
+        "published": "2026",
+        "notes": "DEUX's current site presents its cookie doughs, dessert spreads, doughnuts, and online shop."
+      },
+      {
+        "id": "LP-2",
+        "title": "The Businesses and Products from Season 13, Episode 6",
+        "url": "https://abc.com/news/6e645711-5e62-4b5a-8e5e-dcc6c5c7ac48/category/2887649",
+        "source_type": "official episode roster",
+        "published": "2021",
+        "notes": "ABC lists Deux as one of the businesses featured in Shark Tank Season 13, Episode 6."
+      }
+    ],
+    "uncertainties": [
+      "Imported historical review, not a fresh build-time review. Fulfillment, current entity standing and ownership instruments were not tested.",
+      "Provenance: imported from bundled sample_fixture.json and sample_companies.json. The fixture recorded an as_of value but did not record source access dates. Access dates are unknown and were not inferred from as_of."
+    ]
+  },
+  {
+    "company": {
+      "name": "Hidrent",
+      "aliases": [
+        "Helpful Heroes"
+      ],
+      "legal_entities": [],
+      "successor_or_acquirer": "Helpful Heroes"
+    },
+    "status": "renamed",
+    "as_of": "",
+    "confidence": "high",
+    "episode_appearances": [
+      {
+        "season": 13,
+        "episode": 6,
+        "video_url": "https://abc.com/news/6e645711-5e62-4b5a-8e5e-dcc6c5c7ac48/category/2887649",
+        "kind": "episode"
+      }
+    ],
+    "timeline": [],
+    "registry_records": [],
+    "claims": [
+      {
+        "id": "LEGACY-PITCH-STATUS",
+        "text": "Hidrent continues under the name Helpful Heroes, an operating service that connects customers with firefighters and EMTs for home projects. The current Helpful Heroes site explicitly says that Hidrent is now Helpful Heroes.",
+        "evidence_level": "verified_fact",
+        "source_ids": [
+          "LP-1"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "LP-1",
+        "title": "Helpful Heroes, official website",
+        "url": "https://helpfulheroes.com/",
+        "source_type": "official company site",
+        "published": "2026",
+        "notes": "The current site says, \"Hidrent is now Helpful Heroes,\" and describes its active firefighter and EMT home-project service."
+      },
+      {
+        "id": "LP-2",
+        "title": "The Businesses and Products from Season 13, Episode 6",
+        "url": "https://abc.com/news/6e645711-5e62-4b5a-8e5e-dcc6c5c7ac48/category/2887649",
+        "source_type": "official episode roster",
+        "published": "2021",
+        "notes": "ABC lists Hidrent as one of the businesses featured in Shark Tank Season 13, Episode 6."
+      }
+    ],
+    "uncertainties": [
+      "Imported historical review, not a fresh build-time review. Fulfillment, current entity standing and ownership instruments were not tested.",
+      "Original entry supplied only a year, not an actual review date. Review date is unknown.",
+      "Provenance: imported from bundled sample_fixture.json and sample_companies.json. The fixture recorded an as_of value but did not record source access dates. Access dates are unknown and were not inferred from as_of."
+    ],
+    "legacy_review_date_unknown": true
+  }
+]

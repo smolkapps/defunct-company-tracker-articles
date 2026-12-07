@@ -34,8 +34,10 @@
     <link rel="canonical" href="{{ canonical_url }}" />
     <meta property="og:url" content="{{ canonical_url }}" />
     {% endif %}
+    {% if rss_enabled %}<link rel="alternate" type="application/rss+xml" title="{{ site_name }}: status changes" href="{{ site_url }}/rss.xml" />{% endif %}
+    <script type="application/ld+json">{{ publisher_jsonld | safe }}</script>
     {% block head_extra %}{% endblock %}
-    <link rel="stylesheet" href="{{ rel_root }}assets/style.css?v=20261021" />
+    <link rel="stylesheet" href="{{ rel_root }}assets/style.css?v=20261207" />
     <script defer src="{{ rel_root }}assets/site.js"></script>
     {% if umami_website_id %}
     <script defer src="{{ umami_script_url }}" data-website-id="{{ umami_website_id }}"></script>
@@ -50,17 +52,23 @@
       <nav>
         <a href="{{ rel_root }}index.html">Companies</a>
         {% if has_shark_hub %}<a href="{{ rel_root }}collections/shark-tank.html">Shark Tank</a>{% endif %}
+        {% if has_other_hub %}<a href="{{ rel_root }}collections/famous-failures.html">Corporate histories</a>{% endif %}
+        <a href="{{ rel_root }}changes/">Changes</a>
         <a href="{{ rel_root }}methodology.html">Methodology</a>
       </nav>
     </header>
     <main class="container">{% block content %}{% endblock %}</main>
     <footer class="site-footer">
       <p>
-        Generated {{ generated_at }} &middot; {{ n_companies }} companies tracked.
+        Build generated {{ generated_at }} &middot; {{ n_companies }} companies tracked across separate collections, not a Shark Tank pitch count.
         Statuses are machine-researched and only published when supported by
         cited sources. Browse <a href="{{ rel_root }}index.html">all companies</a>{% if has_shark_hub %}, <a href="{{ rel_root }}collections/shark-tank.html">Shark Tank companies</a>,{% endif %} or see the
         <a href="{{ rel_root }}methodology.html">methodology</a>.
-        <a href="{{ rel_root }}privacy.html">Privacy and affiliate disclosures</a>.
+      </p>
+      <p>
+        <a href="{{ rel_root }}editorial-standards/">Editorial standards</a> &middot;
+        <a href="{{ rel_root }}corrections/">Corrections</a> &middot;
+        <a href="{{ rel_root }}privacy.html">Privacy and affiliate disclosures</a>{% if rss_enabled %} &middot; <a href="{{ rel_root }}rss.xml">RSS</a>{% endif %}
       </p>
     </footer>
   </body>

@@ -21,6 +21,8 @@
     {% if not research_only and status_hub %} · <a href="{{ rel_root }}{{ status_hub.path }}">{{ status_hub.title }}</a>{% endif %}
   </p>
   <h1>{{ report.company.name }}</h1>
+  {% if not is_shark_tank %}<p>This dossier belongs to <a href="{{ rel_root }}collections/famous-failures.html">Famous failures &amp; other corporate histories</a>, not the Shark Tank collection. Inclusion is not evidence of failure.</p>{% endif %}
+  {% if 'legacy-notable' in report.company.tags %}<p class="research-warning"><strong>Historical reference.</strong> This classification comes from the inherited corporate-history collection. Its original review and source-access dates were not recorded. It was not researched again with the December Shark Tank queue.</p>{% endif %}
   {% if research_only %}
   <aside class="research-warning">
     <strong>Research incomplete.</strong> This page documents the evidence and
@@ -28,8 +30,8 @@
   </aside>
   {% endif %}
   <p class="status-line">
-    {% if research_only %}Research status:{% else %}Status:{% endif %}
-    <span class="badge badge-{{ detail.status if research_only else report.status.value }}">{{ detail.status if research_only else report.status.value }}</span>
+    {% if research_only %}Research status:{% elif 'legacy-notable' in report.company.tags %}Historical classification:{% else %}Status:{% endif %}
+    <span class="badge badge-{{ 'unresolved' if research_only else report.status.value }}">{{ 'unresolved' if research_only else report.status.value }}</span>
     {% if report.as_of %}<span class="as-of">as of {{ report.as_of }}</span>{% endif %}
     {% if report.successor %}<span class="successor">&rarr; {{ report.successor }}</span>{% endif %}
   </p>
@@ -68,6 +70,7 @@
 
   {% if detail %}
   <section class="research-detail">
+    {% if is_shark_tank %}
     <h2>Shark Tank appearance</h2>
     {% if detail.episode_appearances %}
       {% for appearance in detail.episode_appearances %}
@@ -79,7 +82,7 @@
         <dl class="facts">
           {% if appearance.episode_date %}<dt>Air date</dt><dd>{{ appearance.episode_date }}</dd>{% endif %}
           <dt>Appearance source</dt><dd><a href="{{ appearance.video_url }}" target="_blank" rel="noopener noreferrer">{{ appearance.video_title or appearance.video_url }}</a> <span class="evidence-label">{{ appearance.kind }}</span></dd>
-          {% if appearance.episode_guide_url %}<dt>Episode guide</dt><dd><a href="{{ appearance.episode_guide_url }}">Authoritative episode guide</a></dd>{% endif %}
+          {% if appearance.episode_guide_url %}<dt>Episode guide</dt><dd><a href="{{ appearance.episode_guide_url }}">Episode guide</a></dd>{% endif %}
           {% if appearance.pitch %}<dt>Pitch</dt><dd>{{ appearance.pitch }}</dd>{% endif %}
           {% if appearance.ask %}<dt>Ask</dt><dd>{{ appearance.ask }}</dd>{% endif %}
           {% if appearance.offer %}<dt>Offer</dt><dd>{{ appearance.offer }}</dd>{% endif %}
@@ -90,8 +93,9 @@
     {% else %}
       <p class="empty">The exact episode/video mapping remains unresolved in this research record.</p>
     {% endif %}
+    {% endif %}
 
-    {% if detail.timeline %}
+    {% if detail.timeline and (not research_only or detail.status == 'unresolved') %}
     <h2>Dated timeline</h2>
     <div class="table-scroll">
       <table class="timeline-table">
@@ -104,7 +108,7 @@
             <td class="source-refs">
               {% for source_id in event.source_ids %}
                 {% set source = detail_sources.get(source_id) %}
-                {% if source %}<a href="{{ source.url }}" title="{{ source.title }}">{{ source_id }}</a>{% else %}{{ source_id }}{% endif %}{% if not loop.last %}, {% endif %}
+                {% if source %}<a class="source-chip" href="#source-{{ source.id }}" title="{{ source.title }}">{{ source_id }}</a>{% else %}{{ source_id }} (reference unavailable){% endif %}{% if not loop.last %}, {% endif %}
               {% endfor %}
             </td>
           </tr>
@@ -128,14 +132,14 @@
         {% if registry.events %}<ul>{% for event in registry.events %}<li>{{ event }}</li>{% endfor %}</ul>{% endif %}
         {% if registry.limitation %}<p class="limitation">Limitation: {{ registry.limitation }}</p>{% endif %}
         {% set registry_source = detail_sources.get(registry.source_id) %}
-        {% if registry_source %}<p><a href="{{ registry_source.url }}">{{ registry_source.title }}</a> · accessed {{ registry.accessed }}</p>{% endif %}
+        {% if registry_source %}<p><a href="{{ registry_source.url }}">{{ registry_source.title }}</a> · accessed {{ registry.accessed or registry_source.accessed or "not recorded" }}</p>{% endif %}
       </article>
       {% endfor %}
     {% else %}
       <p class="empty">No conclusive registry record was retrieved.</p>
     {% endif %}
 
-    {% if detail.claims %}
+    {% if detail.claims and (not research_only or detail.status == 'unresolved') %}
     <h2>Notable findings and disputes</h2>
     <ol class="claims">
       {% for claim in detail.claims %}
@@ -146,7 +150,7 @@
         <span class="source-refs">[
           {% for source_id in claim.source_ids %}
             {% set source = detail_sources.get(source_id) %}
-            {% if source %}<a href="{{ source.url }}" title="{{ source.title }}">{{ source_id }}</a>{% else %}{{ source_id }}{% endif %}{% if not loop.last %}, {% endif %}
+            {% if source %}<a class="source-chip" href="#source-{{ source.id }}" title="{{ source.title }}">{{ source_id }}</a>{% else %}{{ source_id }} (reference unavailable){% endif %}{% if not loop.last %}, {% endif %}
           {% endfor %}
         ]</span>
         {% endif %}
@@ -166,11 +170,12 @@
     <ol class="full-sources">
       {% for source in detail.sources %}
       <li id="source-{{ source.id }}">
-        <strong>{{ source.id }}</strong> — <a href="{{ source.url }}" target="_blank" rel="nofollow noopener">{{ source.title }}</a>
+        <strong>{{ source.id }}</strong>: <a href="{{ source.url }}" target="_blank" rel="nofollow noopener">{{ source.title }}</a>
         <span class="src-domain">{{ source.source_type }}</span>
         {% if source.published %}<span class="src-date">published {{ source.published }}</span>{% endif %}
-        <span class="src-date">accessed {{ source.accessed }}</span>
-        {% if source.notes %}<p class="source-notes">{{ source.notes }}</p>{% endif %}
+        <span class="src-date">accessed {{ source.accessed or "not recorded" }}</span>
+        {% if source.quote_snippet or source.snippet %}<blockquote>{{ source.quote_snippet or source.snippet }}</blockquote>{% endif %}
+        {% if source.notes %}{% if detail._verbatim_notes %}<blockquote>{{ source.notes }}</blockquote>{% else %}<p class="source-notes">{{ source.notes }}</p>{% endif %}{% endif %}
       </li>
       {% endfor %}
     </ol>
@@ -179,28 +184,31 @@
 
   <section class="sources">
     <h2>Status-Verification Sources</h2>
-    {% if report.citations %}
+    {% if status_sources %}
     <ol>
-      {% for c in report.citations %}
+      {% for c in status_sources %}
       <li>
         <a href="{{ c.url }}" rel="nofollow noopener" target="_blank">{{ c.title or c.url }}</a>
-        <span class="src-domain">({{ c.domain }})</span>
-        {% if c.published %}<span class="src-date">{{ c.published }}</span>{% endif %}
+        {% if c.id %}<a class="source-chip" href="#source-{{ c.id }}">{{ c.id }}</a>{% endif %}
+        <span class="src-date">Accessed {{ c.accessed or "not recorded" }}</span>
         {% if c.snippet %}<blockquote>{{ c.snippet }}</blockquote>{% endif %}
+        {% if c.notes %}<p class="source-notes">Source notes: {{ c.notes }}</p>{% endif %}
       </li>
       {% endfor %}
     </ol>
     {% else %}
-    <p class="no-sources">No sources were available for this entry.</p>
+    <p class="no-sources">No source set qualified this verdict for publication. See the dossier above for the evidence reviewed.</p>
     {% endif %}
   </section>
 
   <aside class="meta">
     <dl>
-      <dt>Confidence</dt><dd>{{ "%.0f"|format(report.confidence * 100) }}%</dd>
-      <dt>Verification score</dt><dd>{{ "%.2f"|format(report.verification_score) }}</dd>
-      {% if report.as_of %}<dt>{% if report.as_of | length == 10 %}Researched{% else %}Status as of{% endif %}</dt><dd><time datetime="{{ report.as_of }}">{{ report.as_of }}</time></dd>{% endif %}
+      {% if detail and detail.confidence %}<dt>Research confidence</dt><dd>{{ detail.confidence | title }}</dd>{% endif %}
+      <dt>Verdict gate</dt><dd>{{ "Withheld" if research_only else "Accepted" }}</dd>
+      {% if not research_only %}<dt>Verification score</dt><dd>{{ "%.2f"|format(report.verification_score) }}</dd>{% endif %}
+      {% if research_date %}<dt>Researched</dt><dd><time datetime="{{ research_date }}">{{ research_date }}</time></dd>{% elif report.as_of %}<dt>Status as of</dt><dd>{{ report.as_of }}</dd>{% else %}<dt>Research date</dt><dd>Not recorded</dd>{% endif %}
     </dl>
+    <p>Research confidence describes the documented finding, including an unresolved finding. The verification score is an internal check, not a probability or an external fact-check rating.</p>
   </aside>
 
   {% if episode_companions or related_companies or collection_hub or status_hub %}

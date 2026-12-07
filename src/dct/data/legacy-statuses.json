@@ -1,0 +1,340 @@
+{
+  "pets.com": {
+    "status": "defunct",
+    "summary": "Pets.com was a dot-com era online pet-supply retailer that launched in 1998, went public in February 2000, and liquidated just nine months later in November 2000 after failing to reach profitability.",
+    "as_of": "",
+    "successor": null,
+    "confidence": 0.95,
+    "citations": [
+      {
+        "title": "Pets.com, Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Pets.com",
+        "snippet": "Pets.com ceased operations in November 2000.",
+        "published": "2024"
+      },
+      {
+        "title": "Pets.com to shut down operations",
+        "url": "https://money.cnn.com/2000/11/07/companies/pets/",
+        "snippet": "Pets.com said Tuesday it will shut down, becoming one of the most spectacular dot-com flops.",
+        "published": "2000-11-07"
+      }
+    ],
+    "flags": [
+      "Review date unknown. Imported legacy evidence has not received a new dated review. Historical event dates are not review dates.",
+      "Provenance: imported from bundled sample_fixture.json. Original as_of is retained as imported_as_of, not treated as a new dated review. Source access dates were not supplied."
+    ],
+    "imported_as_of": "2000"
+  },
+  "blockbuster": {
+    "status": "bankrupt",
+    "summary": "Blockbuster, the video-rental chain, filed for Chapter 11 bankruptcy in September 2010; the corporate chain was wound down and only a single independently operated franchise store (in Bend, Oregon) remains.",
+    "as_of": "",
+    "successor": null,
+    "confidence": 0.9,
+    "citations": [
+      {
+        "title": "Blockbuster, Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Blockbuster_(retailer)",
+        "snippet": "Blockbuster LLC filed for Chapter 11 bankruptcy protection in September 2010.",
+        "published": "2024"
+      },
+      {
+        "title": "Blockbuster files for bankruptcy",
+        "url": "https://www.reuters.com/article/us-blockbuster-bankruptcy-idUSTRE68M0X120100923",
+        "snippet": "Movie-rental company Blockbuster Inc filed for bankruptcy protection.",
+        "published": "2010-09-23"
+      }
+    ],
+    "flags": [
+      "Review date unknown. Imported legacy evidence has not received a new dated review. Historical event dates are not review dates.",
+      "Provenance: imported from bundled sample_fixture.json. Original as_of is retained as imported_as_of, not treated as a new dated review. Source access dates were not supplied."
+    ],
+    "imported_as_of": "2010"
+  },
+  "instagram": {
+    "status": "acquired",
+    "summary": "Instagram is a photo and video sharing service that was acquired by Facebook (now Meta Platforms) in 2012 for approximately US$1 billion. It continues to operate as a Meta product.",
+    "as_of": "",
+    "successor": "Meta Platforms (formerly Facebook)",
+    "confidence": 0.97,
+    "citations": [
+      {
+        "title": "Instagram, Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Instagram",
+        "snippet": "Facebook acquired Instagram in April 2012 for about US$1 billion.",
+        "published": "2024"
+      },
+      {
+        "title": "Facebook to acquire Instagram",
+        "url": "https://www.nytimes.com/2012/04/10/technology/facebook-buys-instagram-for-1-billion.html",
+        "snippet": "Facebook said it would acquire the photo-sharing service Instagram.",
+        "published": "2012-04-09"
+      }
+    ],
+    "flags": [
+      "Review date unknown. Imported legacy evidence has not received a new dated review. Historical event dates are not review dates.",
+      "Provenance: imported from bundled sample_fixture.json. Original as_of is retained as imported_as_of, not treated as a new dated review. Source access dates were not supplied."
+    ],
+    "imported_as_of": "2012"
+  },
+  "sun microsystems": {
+    "status": "acquired",
+    "summary": "Sun Microsystems, the maker of Java, Solaris, and SPARC hardware, was acquired by Oracle Corporation in 2010. The Sun brand was retired and its products were folded into Oracle.",
+    "as_of": "",
+    "successor": "Oracle Corporation",
+    "confidence": 0.96,
+    "citations": [
+      {
+        "title": "Sun Microsystems, Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Sun_Microsystems",
+        "snippet": "Oracle Corporation acquired Sun Microsystems in January 2010.",
+        "published": "2024"
+      },
+      {
+        "title": "Oracle completes acquisition of Sun",
+        "url": "https://www.reuters.com/article/us-oracle-sun-idUSTRE60Q3DT20100127",
+        "snippet": "Oracle Corp completed its acquisition of Sun Microsystems.",
+        "published": "2010-01-27"
+      }
+    ],
+    "flags": [
+      "Review date unknown. Imported legacy evidence has not received a new dated review. Historical event dates are not review dates.",
+      "Provenance: imported from bundled sample_fixture.json. Original as_of is retained as imported_as_of, not treated as a new dated review. Source access dates were not supplied."
+    ],
+    "imported_as_of": "2010"
+  },
+  "lehman brothers": {
+    "status": "bankrupt",
+    "summary": "Lehman Brothers, the global investment bank, filed for Chapter 11 bankruptcy in September 2008, the largest bankruptcy filing in U.S. history, a defining event of the 2008 financial crisis.",
+    "as_of": "",
+    "successor": null,
+    "confidence": 0.98,
+    "citations": [
+      {
+        "title": "Lehman Brothers, Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Lehman_Brothers",
+        "snippet": "Lehman Brothers filed for Chapter 11 bankruptcy protection on September 15, 2008.",
+        "published": "2024"
+      },
+      {
+        "title": "Lehman files for bankruptcy",
+        "url": "https://www.wsj.com/articles/SB122142278543033525",
+        "snippet": "Lehman Brothers Holdings filed for bankruptcy protection.",
+        "published": "2008-09-15"
+      }
+    ],
+    "flags": [
+      "Review date unknown. Imported legacy evidence has not received a new dated review. Historical event dates are not review dates.",
+      "Provenance: imported from bundled sample_fixture.json. Original as_of is retained as imported_as_of, not treated as a new dated review. Source access dates were not supplied."
+    ],
+    "imported_as_of": "2008"
+  },
+  "whatsapp": {
+    "status": "acquired",
+    "summary": "WhatsApp is a messaging application that was acquired by Facebook (now Meta Platforms) in 2014 for roughly US$19 billion. It remains an active Meta product.",
+    "as_of": "",
+    "successor": "Meta Platforms (formerly Facebook)",
+    "confidence": 0.96,
+    "citations": [
+      {
+        "title": "WhatsApp, Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/WhatsApp",
+        "snippet": "Facebook acquired WhatsApp in February 2014 for approximately US$19 billion.",
+        "published": "2024"
+      },
+      {
+        "title": "Facebook to buy WhatsApp for $19 billion",
+        "url": "https://www.reuters.com/article/us-whatsapp-facebook-idUSBREA1I26B20140219",
+        "snippet": "Facebook agreed to buy WhatsApp for $19 billion.",
+        "published": "2014-02-19"
+      }
+    ],
+    "flags": [
+      "Review date unknown. Imported legacy evidence has not received a new dated review. Historical event dates are not review dates.",
+      "Provenance: imported from bundled sample_fixture.json. Original as_of is retained as imported_as_of, not treated as a new dated review. Source access dates were not supplied."
+    ],
+    "imported_as_of": "2014"
+  },
+  "theranos": {
+    "status": "defunct",
+    "summary": "Theranos was a blood-testing startup whose technology claims were exposed as fraudulent; it ceased operations and was dissolved in 2018, and founder Elizabeth Holmes was later convicted of fraud.",
+    "as_of": "",
+    "successor": null,
+    "confidence": 0.95,
+    "citations": [
+      {
+        "title": "Theranos, Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Theranos",
+        "snippet": "Theranos ceased operations and was dissolved in 2018.",
+        "published": "2024"
+      },
+      {
+        "title": "Theranos to dissolve",
+        "url": "https://www.wsj.com/articles/theranos-to-dissolve-1536115130",
+        "snippet": "Theranos told investors it would dissolve.",
+        "published": "2018-09-05"
+      }
+    ],
+    "flags": [
+      "Review date unknown. Imported legacy evidence has not received a new dated review. Historical event dates are not review dates.",
+      "Provenance: imported from bundled sample_fixture.json. Original as_of is retained as imported_as_of, not treated as a new dated review. Source access dates were not supplied."
+    ],
+    "imported_as_of": "2018"
+  },
+  "facebook": {
+    "status": "renamed",
+    "summary": "The company formerly known as Facebook, Inc. renamed its parent corporation to Meta Platforms, Inc. in October 2021. The Facebook social network itself continues to operate as a Meta product.",
+    "as_of": "",
+    "successor": "Meta Platforms, Inc.",
+    "confidence": 0.9,
+    "citations": [
+      {
+        "title": "Meta Platforms, Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Meta_Platforms",
+        "snippet": "Facebook, Inc. changed its name to Meta Platforms, Inc. in October 2021.",
+        "published": "2024"
+      },
+      {
+        "title": "Facebook changes company name to Meta",
+        "url": "https://www.reuters.com/technology/facebook-changes-company-name-meta-2021-10-28/",
+        "snippet": "Facebook said it had changed its company name to Meta.",
+        "published": "2021-10-28"
+      }
+    ],
+    "flags": [
+      "Review date unknown. Imported legacy evidence has not received a new dated review. Historical event dates are not review dates.",
+      "Provenance: imported from bundled sample_fixture.json. Original as_of is retained as imported_as_of, not treated as a new dated review. Source access dates were not supplied."
+    ],
+    "imported_as_of": "2021"
+  },
+  "ftx": {
+    "status": "bankrupt",
+    "summary": "FTX Trading Ltd. and roughly 101 affiliated companies filed voluntary petitions for Chapter 11 reorganization in the U.S. Bankruptcy Court for the District of Delaware in November 2022. The original FTX exchange no longer operates as the business it was, while the bankruptcy estate continues its court-supervised recovery and distributions.",
+    "as_of": "",
+    "successor": null,
+    "confidence": 0.99,
+    "citations": [
+      {
+        "title": "FTX Group Notice Regarding Federal Court Filings and Communications",
+        "url": "https://www.prnewswire.com/news-releases/ftx-group-notice-regarding-federal-court-filings-and-communications-301681892.html",
+        "snippet": "FTX Trading Ltd. and approximately 101 additional affiliated companies filed voluntary petitions for reorganization under Chapter 11.",
+        "published": "2022-11-17"
+      },
+      {
+        "title": "FTX bankruptcy case information",
+        "url": "https://restructuring.ra.kroll.com/FTX/",
+        "snippet": "Kroll maintains the official case website for the FTX Chapter 11 proceedings and court filings.",
+        "published": "2022"
+      }
+    ],
+    "flags": [
+      "Review date unknown. Imported legacy evidence has not received a new dated review. Historical event dates are not review dates.",
+      "Provenance: imported from bundled sample_fixture.json. Original as_of is retained as imported_as_of, not treated as a new dated review. Source access dates were not supplied."
+    ],
+    "imported_as_of": "2022-11-17"
+  },
+  "quibi": {
+    "status": "defunct",
+    "summary": "Quibi was a mobile short-form video service launched in April 2020. In October 2020, after less than seven months, Quibi announced that it would close the business and sell its assets.",
+    "as_of": "",
+    "successor": null,
+    "confidence": 0.98,
+    "citations": [
+      {
+        "title": "Quibi is shutting down after subscriber struggles",
+        "url": "https://www.latimes.com/entertainment-arts/business/story/2020-10-21/quibi-shutting-down-after-subscriber-struggles",
+        "snippet": "Quibi said it will close down the business and begin the process of selling off assets.",
+        "published": "2020-10-21"
+      },
+      {
+        "title": "Quibi says it's shutting down",
+        "url": "https://www.axios.com/2020/10/21/quibi-shutting-down-streaming",
+        "snippet": "Quibi announced that it intended to wind down its business operations and sell its assets.",
+        "published": "2020-10-21"
+      }
+    ],
+    "flags": [
+      "Review date unknown. Imported legacy evidence has not received a new dated review. Historical event dates are not review dates.",
+      "Provenance: imported from bundled sample_fixture.json. Original as_of is retained as imported_as_of, not treated as a new dated review. Source access dates were not supplied."
+    ],
+    "imported_as_of": "2020-10-21"
+  },
+  "silicon valley bank": {
+    "status": "acquired",
+    "summary": "Silicon Valley Bank was closed by California regulators and the FDIC on March 10, 2023. The FDIC transferred deposits and assets to a bridge bank, and First-Citizens Bank & Trust Company assumed the bridge bank's deposits and loans on March 26, 2023; Silicon Valley Bank no longer operates as a standalone bank.",
+    "as_of": "",
+    "successor": "First-Citizens Bank & Trust Company",
+    "confidence": 0.99,
+    "citations": [
+      {
+        "title": "Failed Bank Information for Silicon Valley Bank",
+        "url": "https://www.fdic.gov/resources/resolutions/bank-failures/failed-bank-list/silicon-valley.html",
+        "snippet": "Silicon Valley Bank was closed on March 10, 2023; the FDIC transferred deposits and substantially all assets to Silicon Valley Bridge Bank.",
+        "published": "2023-03-10"
+      },
+      {
+        "title": "First-Citizens to Assume All Deposits and Loans of Silicon Valley Bridge Bank",
+        "url": "https://www.fdic.gov/news/press-releases/2023/pr23023.html",
+        "snippet": "The FDIC entered into a purchase and assumption agreement for all deposits and loans of Silicon Valley Bridge Bank by First-Citizens Bank & Trust Company.",
+        "published": "2023-03-26"
+      }
+    ],
+    "flags": [
+      "Review date unknown. Imported legacy evidence has not received a new dated review. Historical event dates are not review dates.",
+      "Provenance: imported from bundled sample_fixture.json. Original as_of is retained as imported_as_of, not treated as a new dated review. Source access dates were not supplied."
+    ],
+    "imported_as_of": "2023-03-26"
+  },
+  "compaq": {
+    "status": "acquired",
+    "summary": "Compaq Computer Corporation was merged into Hewlett-Packard in a transaction completed on May 3, 2002. Compaq therefore no longer exists as a standalone company, although its products and operations became part of HP.",
+    "as_of": "",
+    "successor": "Hewlett-Packard Company (HP)",
+    "confidence": 0.99,
+    "citations": [
+      {
+        "title": "HP reports fourth-quarter 2002 results",
+        "url": "https://www.hp.com/hpinfo/investor/financials/quarters/2002/q4.html",
+        "snippet": "HP completed its merger transaction involving Compaq Computer Corp. on May 3, 2002.",
+        "published": "2002-11-26"
+      },
+      {
+        "title": "HP history: 2000s",
+        "url": "https://www.hp.com/hpinfo/abouthp/histnfacts/timeline/hist_00s.html",
+        "snippet": "On May 3, 2002, HP completed its merger transaction with Compaq Computer Corp.",
+        "published": "2000s"
+      }
+    ],
+    "flags": [
+      "Review date unknown. Imported legacy evidence has not received a new dated review. Historical event dates are not review dates.",
+      "Provenance: imported from bundled sample_fixture.json. Original as_of is retained as imported_as_of, not treated as a new dated review. Source access dates were not supplied."
+    ],
+    "imported_as_of": "2002-05-03"
+  },
+  "wework": {
+    "status": "active",
+    "summary": "WeWork filed for Chapter 11 in 2023 but announced on June 11, 2024 that it had emerged from Chapter 11 and completed its restructuring. It remains an operating flexible-space provider, though as a restructured private company rather than the pre-bankruptcy public company.",
+    "as_of": "",
+    "successor": null,
+    "confidence": 0.88,
+    "citations": [
+      {
+        "title": "WeWork announces emergence from Chapter 11 and new leadership appointments",
+        "url": "https://www.sec.gov/Archives/edgar/data/1813756/000119312524159419/d803133dex993.htm",
+        "snippet": "WeWork announced that it had successfully emerged from Chapter 11 and completed its global operational and financial restructuring.",
+        "published": "2024-06-11"
+      },
+      {
+        "title": "WeWork",
+        "url": "https://www.wework.com/",
+        "snippet": "WeWork's current site continues to offer flexible workspace and office services.",
+        "published": "2026-09-07"
+      }
+    ],
+    "flags": [
+      "Review date unknown. Imported legacy evidence has not received a new dated review. Historical event dates are not review dates.",
+      "Provenance: imported from bundled sample_fixture.json. Original as_of is retained as imported_as_of, not treated as a new dated review. Source access dates were not supplied."
+    ],
+    "imported_as_of": "2026"
+  }
+}

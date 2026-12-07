@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% macro sources(items) %}
+<ul class="history-sources">
+{% for source in items %}
+<li><a class="source-chip" href="{{ source.url }}">{{ source.id or source.title }}</a> {{ source.title }}
+<span class="src-date">Accessed {{ source.accessed or "not recorded" }}</span>
+{% if source.snippet %}<blockquote>{{ source.snippet }}</blockquote>{% elif source.notes %}<p class="source-notes">Source notes: {{ source.notes }}</p>{% endif %}</li>
+{% endfor %}
+</ul>
+{% endmacro %}
+{% block title %}Reviewed status changes | {{ site_name }}{% endblock %}
+{% block description %}Status transitions evidenced by successive sourced review snapshots, with initial observations listed separately.{% endblock %}
+{% block content %}
+<article class="article">
+<h1>Reviewed status changes</h1>
+<p class="lede">A change requires different verified statuses in successive dated review snapshots. First observations and repeat observations of the same status are not changes.</p>
+<p>Dates below are the records' review dates, not inferred dates of closure, acquisition or other business events. Unresolved or conflicting snapshots cannot establish a transition.</p>
+{% if rss_enabled %}<p><a href="{{ rel_root }}rss.xml">Subscribe to the RSS 2.0 status-change feed</a>. Initial listings are not feed items.</p>{% else %}<p>RSS is unavailable in this local build because no absolute site URL is configured.</p>{% endif %}
+<section aria-labelledby="transitions">
+<h2 id="transitions">Status transitions, newest review first</h2>
+{% for change in changes %}
+<article class="history-entry" id="{{ change.id }}">
+<h3><a href="{{ rel_root }}companies/{{ change.slug }}.html">{{ change.name }}</a>: {{ change.previous_status }} to {{ change.status }}</h3>
+<p>Earlier review: <time datetime="{{ change.previous_date }}">{{ change.previous_date }}</time> ({{ change.previous_status }}). Later review: <time datetime="{{ change.date }}">{{ change.date }}</time> ({{ change.status }}).</p>
+<h4>Earlier status evidence</h4>{{ sources(change.previous_sources) }}
+<h4>Later status evidence</h4>{{ sources(change.sources) }}
+</article>
+{% else %}
+<p class="empty">No verified status transitions are established by the supplied review history. A single sourced snapshot shows an observation, not a change. This does not mean the businesses never changed status.</p>
+{% endfor %}
+</section>
+<section aria-labelledby="observations">
+<h2 id="observations">Initial sourced listings, not status changes</h2>
+<p>These are the first usable sourced observations in the supplied history, or sourced current listings when no dated review history is available. They are not a launch date, an event date or evidence of a transition.</p>
+{% for observation in observations %}
+<article class="history-entry">
+<h3><a href="{{ rel_root }}companies/{{ observation.slug }}.html">{{ observation.name }}</a></h3>
+<p>Observed status: <span class="badge badge-{{ observation.status }}">{{ observation.status }}</span>. Record as of {{ observation.date or "not recorded" }}.</p>
+{{ sources(observation.sources) }}
+</article>
+{% else %}<p class="empty">No public sourced listings are available in this build.</p>{% endfor %}
+</section>
+</article>
+{% endblock %}

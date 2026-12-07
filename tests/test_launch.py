@@ -112,7 +112,7 @@ class TestHubsAndSocial:
         assert stats["hubs"] == 4
         sm = _read(out, "sitemap.xml")
         for path in ("status/defunct.html", "status/active.html",
-                     "collections/shark-tank.html", "collections/other-companies.html"):
+                     "collections/shark-tank.html", "collections/famous-failures.html"):
             assert f"https://defunctcompanies.com/{path}" in sm
         index = _read(out, "index.html")
         assert 'href="collections/shark-tank.html"' in index
@@ -203,21 +203,29 @@ class TestPublishCommand:
         assert rc == 0
         text = capsys.readouterr().out
         stats = json.loads(text[text.index("{"):text.rindex("}") + 1])
-        # every reviewed "unresolved" record stays withheld; nothing else is
-        from dct.cli import SAMPLE_RESEARCH
+        # Raw unresolved verdicts and independent evidence-gate holds must both stay noindex.
+        from pathlib import Path
+        from dct.cli import SAMPLE_RESEARCH, LEGACY_PITCH_RECORDS
+        from dct.models import slugify
         from dct.records import load_record_files
 
-        records = load_record_files([SAMPLE_RESEARCH])
+        records = load_record_files([SAMPLE_RESEARCH, LEGACY_PITCH_RECORDS])
         unresolved = {r["company"]["name"] for r in records if r["status"] == "unresolved"}
-        assert stats["withheld"] == len(unresolved) == stats["research_only"]
+        documents = list((Path(out) / "companies").glob("*.html"))
+        held = {p.stem for p in documents if 'content="noindex, follow"' in p.read_text()}
+        assert {slugify(name) for name in unresolved} <= held
+        assert stats["research_only"] == len(held)
+        assert stats["withheld"] == stats["total"] - stats["articles"]
+        assert stats["research_only"] <= stats["withheld"]
+        assert stats["articles"] == len(documents) - len(held)
         for name in unresolved:
-            from dct.models import slugify
-
             html = _read(out, "companies", f"{slugify(name)}.html")
             assert 'content="noindex, follow"' in html
         assert stats["hubs"] >= 6
         sm = _read(out, "sitemap.xml")
-        assert sm.count("<url>") == stats["articles"] + stats["hubs"] + 2
+        assert sm.count("<url>") == stats["articles"] + stats["hubs"] + stats["auxiliary_pages"] + 3
+        assert all(f"/companies/{slug}.html" not in sm for slug in held)
+        assert "/collections/other-companies.html" not in sm
         assert "https://defunctcompanies.com/collections/shark-tank.html" in sm
 
     def test_records_only_excludes_legacy_companies(self, monkeypatch, tmp_path, capsys):
@@ -293,7 +301,7 @@ class TestSeoEnhancements:
             "operating",
             [
                 {
-                    "id": "A-1",
+                    "id": "A-STATUS",
                     "text": "Alpha Shark operates an active online storefront.",
                     "evidence_level": "verified_fact",
                     "source_ids": ["S1", "S2"],
@@ -317,7 +325,7 @@ class TestSeoEnhancements:
             "operating",
             [
                 {
-                    "id": "B-1",
+                    "id": "B-STATUS",
                     "text": "Beta Shark continues selling direct-to-consumer.",
                     "evidence_level": "verified_fact",
                     "source_ids": ["S1", "S2"],
@@ -447,6 +455,7 @@ class TestNewQueues:
             # Must be an indexable published article, not withheld noindex
             assert 'content="noindex' not in html
             assert "Is It Still in Business?" in html
-            assert '<span class="badge badge-active">active</span>' in html
+            expected_status = "acquired" if slug == "plop-star" else "active"
+            assert f'<span class="badge badge-{expected_status}">{expected_status}</span>' in html
 
 

@@ -13,40 +13,29 @@
   <p class="crumbs"><a href="{{ rel_root }}index.html">&larr; All companies</a></p>
   <h1>How these statuses are determined</h1>
 
-  <p>
-    Each company's status is researched by an internet-capable language model
-    that is instructed to find and cite real, linkable sources for its claim. The
-    raw answer is then run through an automated verification step before anything
-    is published.
-  </p>
+  <p>Reviewed research records supply the published status and its supporting claims. The local pipeline converts those records into reports and applies deterministic verification gates. Legacy corporate histories may have only a fixture-level citation list, without a full dossier or recorded source-access date.</p>
 
-  <h2>Verification rules</h2>
+  <h2>Evidence and verification</h2>
   <ul>
-    <li>A status of <em>active, acquired, defunct,</em> etc. is only published
-      when it is backed by at least one well-formed source URL. Claims with no
-      usable source are withheld and shown as unverified.</li>
-    <li>Source URLs that are malformed or fabricated are discarded before
-      grading — a "trust me" citation counts for nothing.</li>
-    <li>Terminal claims (a company being defunct, bankrupt, or acquired) are held
-      to a higher bar, because wrongly declaring a living company dead is the most
-      damaging error this kind of tracker can make.</li>
-    <li>Acquisition / merger / rename claims must name the successor entity.</li>
-    <li>The model's self-reported confidence is an input, never the sole basis:
-      high confidence with no usable source still fails verification.</li>
+    <li>The record must contain usable status-specific evidence. Episode appearances, unrelated transactions and product mentions do not establish a company's present corporate status.</li>
+    <li>The pipeline checks citation URL syntax, removes duplicates and applies status-specific gates. A well-formed URL is not proof that its contents are correct or even still available.</li>
+    <li>Closure and bankruptcy need two independent status supports. Copies of the same announcement, archive copies and subdomains are not automatically independent evidence.</li>
+    <li>Acquisition, merger and rename claims must identify the successor when the verification gate requires one.</li>
+    <li>Confidence and verification scores are internal diagnostics, not numerical truth ratings. Passing the local gate is not independent live verification of every source.</li>
   </ul>
 
-  <h2>Caching</h2>
-  <p>
-    Results are cached locally with a time-to-live (corporate status changes over
-    months, not seconds), so repeat builds are cheap and deterministic and the
-    underlying research API is not hit needlessly.
-  </p>
+  <h2>Dates and status changes</h2>
+  <p>Articles preserve the record's <code>as_of</code> date. A missing research or source-access date is shown as not recorded, never replaced with the build date. A review date is not the company's dissolution date or the exact date of a business event.</p>
+  <p>The <a href="{{ rel_root }}changes/">changes page</a> compares successive sourced, verified review snapshots. Initial observations and repeated observations of the same status are listed separately from transitions. Unresolved and conflicting snapshots cannot establish a transition. A history with only one usable snapshot has no evidenced status change, even if the dossier describes older business events.</p>
 
-  <h2>Limitations</h2>
-  <p>
-    Automated research can still be wrong or out of date. Every published claim
-    links its sources so you can check them yourself. Treat this site as a
-    starting point, not a system of record.
-  </p>
+  <h2>Collections and coverage</h2>
+  <p>Shark Tank company records and famous failures or other corporate histories are separate collections. Inclusion in a collection does not prove failure. Combined tracked-company totals do not measure pitches, episodes or comprehensive show coverage.</p>
+
+  <h2>Structured data and feeds</h2>
+  <p>Public verified dossiers use Article metadata with the site's publisher Organization. Unresolved dossiers do not use Article or ClaimReview verdict metadata. A site's own status conclusion is not an attributable external claim being fact-checked, so it does not receive ClaimReview markup. RSS includes only evidenced review-status transitions and requires an absolute configured site URL.</p>
+
+  <h2>Limitations and corrections</h2>
+  <p>Research can be incomplete, wrong or out of date. Source chips link claims and timeline entries to the recorded references; excerpts are distinguished from research notes. Treat this tracker as a starting point, not a registry, court record or comprehensive system of record.</p>
+  <p>Read the <a href="{{ rel_root }}editorial-standards/">editorial standards</a> and <a href="{{ rel_root }}corrections/">corrections policy</a> before relying on a conclusion.</p>
 </article>
 {% endblock %}

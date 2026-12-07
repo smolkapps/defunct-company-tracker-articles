@@ -140,6 +140,7 @@ def parse_model_payload(payload: dict[str, Any], company: Company) -> StatusRepo
         as_of=(payload.get("as_of") or "").strip(),
         successor=successor,
         raw_status=str(raw_status) if raw_status is not None else None,
+        flags=[str(f) for f in payload.get("flags", [])],
     )
 
 

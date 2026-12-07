@@ -1,203 +1,179 @@
-"""Fact-verification layer.
+"""Deterministic verification, with hard gates before confidence scoring.
 
-The single most important guard in this project: an internet-capable LLM will
-happily assert that a company is "defunct" with total confidence and zero (or
-fabricated) sources. We must NOT publish such claims as fact. This module grades
-a :class:`StatusReport` and decides whether it is allowed onto the public site.
-
-Design principles
------------------
-* A non-trivial status claim (anything other than UNKNOWN) requires at least one
-  *well-formed* citation. No source -> not verified, full stop.
-* Citations whose URL is malformed are dropped before grading (a fabricated
-  "source: trust me" string is worse than no source).
-* The provider's self-reported confidence is an input, never the sole basis:
-  high confidence with no usable citation still fails.
-* Terminal claims ("this company is dead / was acquired") are held to a higher
-  bar than "active": wrongly declaring a live company dead is the most damaging
-  error a tracker like this can make, so DEFUNCT/BANKRUPT need corroboration
-  signals (a date, a successor for acquisitions, a credible-looking domain).
-* Everything is deterministic and pure given a report — so it is fully testable
-  without any network or model.
-
-The verifier never raises on bad data; it degrades the report to unpublishable
-and records human-readable ``flags`` explaining why.
+A URL is not proof of truth. Reviewed claim-to-source links remain an editorial
+responsibility. Death and bankruptcy require two independent status supports;
+subdomains, archive copies and syndicated announcements do not corroborate.
 """
-
 from __future__ import annotations
 
 from dataclasses import dataclass
+import re
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+from .models import Citation, Status, StatusReport, url_domain
 
-from .models import Citation, Status, StatusReport
-
-# Domains we treat as higher-signal for a *business status* claim. This is a
-# heuristic boost, not a whitelist — unknown domains are still allowed, they
-# just don't get the corroboration bonus. Matched as a suffix on the host.
-HIGH_SIGNAL_DOMAINS: tuple[str, ...] = (
-    "sec.gov",
-    "crunchbase.com",
-    "bloomberg.com",
-    "reuters.com",
-    "wsj.com",
-    "ft.com",
-    "techcrunch.com",
-    "wikipedia.org",
-    "companieshouse.gov.uk",
-    "opencorporates.com",
-    "nytimes.com",
-    "forbes.com",
-    "businesswire.com",
-    "prnewswire.com",
+HIGH_SIGNAL_DOMAINS = (
+    "sec.gov", "crunchbase.com", "bloomberg.com", "reuters.com", "wsj.com",
+    "ft.com", "techcrunch.com", "wikipedia.org", "companieshouse.gov.uk",
+    "opencorporates.com", "nytimes.com", "forbes.com", "businesswire.com", "prnewswire.com",
 )
-
 
 @dataclass(frozen=True)
 class VerifyConfig:
-    """Tunable thresholds for the verifier."""
-
-    # minimum well-formed citations required for any non-UNKNOWN claim
     min_citations: int = 1
-    # terminal statuses (defunct/bankrupt/acquired/...) need this many
     min_citations_terminal: int = 1
-    # score in [0,1] a report must reach to be considered verified
     verify_threshold: float = 0.5
-    # confidence below which we always flag (even if otherwise verifiable)
     low_confidence_floor: float = 0.25
-    # require a successor entity for ACQUIRED / MERGED / RENAMED
     require_successor_for_transition: bool = True
 
 
+def canonical_source_url(url: str) -> str:
+    """Ignore fragments, tracking parameters and archive wrappers."""
+    url = url.strip()
+    if url_domain(url) == "web.archive.org":
+        match = re.search(r"/web/[^/]+/(https?://.*)$", url)
+        if match:
+            url = match.group(1)
+    try:
+        parts = urlsplit(url)
+        host = (parts.hostname or "").lower().rstrip(".")
+        if host.startswith("www."):
+            host = host[4:]
+        query = [(k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True)
+                 if not k.lower().startswith("utm_") and k.lower() not in {"fbclid", "gclid", "ref"}]
+        return urlunsplit(("https", host, parts.path.rstrip("/"), urlencode(sorted(query)), ""))
+    except ValueError:
+        return url.lower()
+
+
+def canonical_publisher(url: str) -> str:
+    host = url_domain(canonical_source_url(url))
+    if host.endswith(".substack.com") or host.endswith(".wordpress.com"):
+        return host
+    labels = host.split(".")
+    suffixes = {"co.uk", "gov.uk", "org.uk", "com.au", "net.au", "co.nz", "co.jp", "com.br", "co.in"}
+    count = 3 if ".".join(labels[-2:]) in suffixes else 2
+    publisher = ".".join(labels[-count:])
+    # Different wire hosts can reproduce the same issuer's announcement.
+    if publisher in {"businesswire.com", "prnewswire.com", "globenewswire.com"}:
+        return "press-release-distribution"
+    return publisher
+
+
 def _wellformed_citations(citations: list[Citation]) -> list[Citation]:
-    seen: set[str] = set()
-    out: list[Citation] = []
+    seen = set()
+    out = []
     for c in citations:
         if not c.is_well_formed:
             continue
-        key = c.url.strip().lower()
-        if key in seen:  # dedupe identical URLs — they don't corroborate
-            continue
-        seen.add(key)
-        out.append(c)
+        key = canonical_source_url(c.url)
+        if key not in seen:
+            seen.add(key)
+            out.append(c)
     return out
 
 
-def _distinct_domains(citations: list[Citation]) -> set[str]:
-    return {c.domain for c in citations if c.domain}
+def independent_supports(citations: list[Citation]) -> int:
+    """Connected provenance groups, not a raw URL or hostname count.
 
-
-def verify_report(
-    report: StatusReport, config: VerifyConfig | None = None
-) -> StatusReport:
-    """Grade ``report`` in place and return it.
-
-    Sets ``report.verified``, ``report.verification_score`` and appends
-    human-readable strings to ``report.flags``. Also *prunes* malformed
-    citations from the report so we never render a fake source.
+    Explicit publisher and origin metadata can merge supports, never split the
+    same canonical publisher. Matching substantive titles or verbatim excerpts
+    across hosts are conservatively treated as copied evidence.
     """
+    groups: list[set[str]] = []
+    for c in citations:
+        keys = {"host:" + canonical_publisher(c.url)}
+        if c.publisher:
+            keys.add("publisher:" + c.publisher.strip().casefold())
+        if c.evidence_origin:
+            keys.add("origin:" + c.evidence_origin.strip().casefold())
+        title = " ".join(re.findall(r"\w+", c.title.casefold()))
+        snippet = " ".join(re.findall(r"\w+", (c.snippet or "").casefold()))
+        if len(title.split()) >= 2:
+            keys.add("title:" + title)
+        if len(snippet.split()) >= 8:
+            keys.add("excerpt:" + snippet)
+        overlap = [g for g in groups if g & keys]
+        for g in overlap:
+            keys.update(g)
+            groups.remove(g)
+        groups.append(keys)
+    return len(groups)
+
+
+def _distinct_domains(citations: list[Citation]) -> set[str]:
+    return {canonical_publisher(c.url) for c in citations}
+
+
+def verify_report(report: StatusReport, config: VerifyConfig | None = None) -> StatusReport:
     cfg = config or VerifyConfig()
-    flags: list[str] = []
-
-    # 1. clean citations first — malformed/fabricated URLs are removed entirely
+    flags = []
     good = _wellformed_citations(report.citations)
-    dropped = len(report.citations) - len(good)
-    if dropped > 0:
-        flags.append(f"dropped {dropped} malformed/duplicate citation(s)")
+    if len(good) != len(report.citations):
+        flags.append(f"dropped {len(report.citations) - len(good)} malformed/duplicate citation(s)")
     report.citations = good
-
-    status = report.status
-    score = 0.0
-
-    # 2. UNKNOWN is never publishable, but it is "correctly" unverified, not an
-    #    error. Short-circuit so we don't demand sources for "we don't know".
-    if status is Status.UNKNOWN:
+    if report.status is Status.UNKNOWN:
         report.verified = False
         report.verification_score = 0.0
-        flags.append("status unknown: not publishable")
+        report.flags = _merge_flags(report.flags, [*flags, "status unknown: not publishable"])
+        return report
+    needed = cfg.min_citations_terminal if report.status.is_terminal else cfg.min_citations
+    if report.status in {Status.DEFUNCT, Status.BANKRUPT}:
+        needed = max(2, needed)
+    n_supports = independent_supports(good)
+    # Status evidence cannot be substituted with episode, roster or unrelated
+    # recall citations even when a provider labels the report terminal.
+    if report.status.is_terminal:
+        relevant = [c for c in good if not re.search(
+            r"episode roster|episode database|official pitch|appearance index|product.safety recall|unrelated",
+            " ".join([c.title, c.source_type or "", c.snippet or ""]).casefold())]
+        n_supports = independent_supports(relevant)
+    if len(good) < needed or (report.status.is_terminal and n_supports < needed):
+        report.verified = False
+        report.verification_score = 0.0
+        flags.append(f"insufficient sources: {len(good)} well-formed, {n_supports} independent supports, need >= {needed} for '{report.status.value}'")
         report.flags = _merge_flags(report.flags, flags)
         return report
-
-    n_cit = len(good)
     domains = _distinct_domains(good)
-
-    # 3. citation count requirement (higher bar for terminal claims)
-    needed = cfg.min_citations_terminal if status.is_terminal else cfg.min_citations
-    if n_cit < needed:
-        flags.append(
-            f"insufficient sources: {n_cit} well-formed, need >= {needed} for '{status.value}'"
-        )
-        report.verified = False
-        report.verification_score = 0.0
-        report.flags = _merge_flags(report.flags, flags)
-        return report
-
-    # base score from having the required citations
-    score += 0.45
-
-    # 4. corroboration signals
-    if len(domains) >= 2:
-        score += 0.2  # multiple independent domains
-    if any(_domain_is_high_signal(d) for d in domains):
+    score = 0.45
+    if n_supports >= 2:
+        score += 0.2
+    if any(_domain_is_high_signal(url_domain(c.url)) for c in good):
         score += 0.15
-    if report.as_of:  # a concrete "as of <when>" anchors the claim in time
+    if report.as_of:
         score += 0.1
-    # snippet that actually mentions the company name is a weak relevance signal
     if _any_snippet_mentions(report):
         score += 0.05
-
-    # 5. provider confidence nudges, but cannot rescue a sourceless claim
     score += max(0.0, min(report.confidence, 1.0)) * 0.05
-
-    # 6. transition statuses should name a successor (acquirer / new name)
-    if (
-        cfg.require_successor_for_transition
-        and status in {Status.ACQUIRED, Status.MERGED, Status.RENAMED}
-        and not (report.successor and report.successor.strip())
-    ):
+    missing_successor = cfg.require_successor_for_transition and report.status in {
+        Status.ACQUIRED, Status.MERGED, Status.RENAMED, Status.DISSOLVED_RECREATED
+    } and not (report.successor and report.successor.strip())
+    if missing_successor:
         score -= 0.2
-        flags.append(f"'{status.value}' claim has no successor entity named")
-
-    # 7. low provider confidence is always worth surfacing
+        flags.append(f"'{report.status.value}' claim has no successor entity named")
     if report.confidence < cfg.low_confidence_floor:
-        flags.append(
-            f"low provider confidence ({report.confidence:.2f} < {cfg.low_confidence_floor})"
-        )
-
+        flags.append(f"low provider confidence ({report.confidence:.2f} < {cfg.low_confidence_floor})")
     score = max(0.0, min(score, 1.0))
     report.verification_score = round(score, 3)
-    report.verified = score >= cfg.verify_threshold
-
-    if not report.verified:
-        flags.append(
-            f"verification score {score:.2f} below threshold {cfg.verify_threshold}"
-        )
-
+    report.verified = score >= cfg.verify_threshold and not missing_successor
+    if not report.verified and score < cfg.verify_threshold:
+        flags.append(f"verification score {score:.2f} below threshold {cfg.verify_threshold}")
     report.flags = _merge_flags(report.flags, flags)
     return report
 
 
 def _domain_is_high_signal(domain: str) -> bool:
-    d = domain.lower()
-    return any(d == hs or d.endswith("." + hs) for hs in HIGH_SIGNAL_DOMAINS)
+    return any(domain == hs or domain.endswith('.' + hs) for hs in HIGH_SIGNAL_DOMAINS)
 
 
 def _any_snippet_mentions(report: StatusReport) -> bool:
     names = [report.company.name.lower(), *[a.lower() for a in report.company.aliases]]
-    for c in report.citations:
-        text = " ".join(filter(None, [c.title, c.snippet])).lower()
-        if any(n and n in text for n in names):
-            return True
-    return False
+    return any(any(n and n in ' '.join(filter(None, [c.title, c.snippet])).lower() for n in names)
+               for c in report.citations)
 
 
 def _merge_flags(existing: list[str], new: list[str]) -> list[str]:
-    out = list(existing)
-    for f in new:
-        if f not in out:
-            out.append(f)
-    return out
+    return list(dict.fromkeys([*existing, *new]))
 
 
-def verify_all(
-    reports: list[StatusReport], config: VerifyConfig | None = None
-) -> list[StatusReport]:
+def verify_all(reports: list[StatusReport], config: VerifyConfig | None = None) -> list[StatusReport]:
     return [verify_report(r, config) for r in reports]

@@ -1,0 +1,56 @@
+[
+  {
+    "company": "EZ VIP",
+    "company_id": "ez-vip",
+    "status": "unresolved",
+    "as_of": "2026-12-06",
+    "status_claim_id": "EZVIP-STATUS",
+    "source_ids": [
+      "EZVIP-S1",
+      "EZVIP-S2"
+    ],
+    "independence_notes": [
+      "EZVIP-S1 is an editorial closure report. EZVIP-S2 originates independently with Florida, but speaks to administrative dissolution of a founder-linked LLC. They establish different facts and do not meet the two-source rule for a commercial closure verdict.",
+      "EZVIP-S2, EZVIP-S3 and EZVIP-S4 are all Florida registry records and are not three independent publishers. The earlier 2008 entity's dissolution is excluded as evidence of final closure of the later Shark Tank business.",
+      "EZVIP-S1 and EZVIP-S5 share one publisher and are not independent corroboration. EZVIP-S6 is a separate episode guide by Rob Merlino, while EZVIP-S10 is the original broadcaster's roster.",
+      "EZVIP-S7 is independently authored Black Enterprise reporting by Carolyn M. Brown. EZVIP-S8 is the investor's primary site reproducing a Babson report, so investor and Babson versions would not be counted as two independently originating sources. The investor's closed deal is historical investment evidence only.",
+      "EZVIP-S9 is an independently authored Caribbean National Weekly founder profile dated August 31, 2015. It is historical context and a shutdown date caution, not evidence of present operations."
+    ]
+  },
+  {
+    "company": "Forus Athletics",
+    "company_id": "forus-athletics",
+    "status": "unresolved",
+    "as_of": "2026-12-06",
+    "status_claim_id": "FORUS-STATUS",
+    "source_ids": [
+      "FORUS-S1",
+      "FORUS-S2"
+    ],
+    "independence_notes": [
+      "FORUS-S1 is Merlino’s own 2017 author reply stating the business was defunct. It is evidence that he reported closure. No criminal allegation is relied on.",
+      "FORUS-S2 explicitly reports closure and cites LinkedIn. FORUS-S5 establishes the founder’s departure, not closure of the business. The second reporting foundation is not sufficiently independent evidence of cessation. The terminal verdict is therefore withheld.",
+      "The failure article and business update on Shark Tank Blog are the same publisher and author, so they count as one origin only. Only the business update is included as FORUS-S1.",
+      "All Shark Tank Products and Shark Tank Recap explicitly report closure, but do not identify their underlying closure sources. Their statements were read as supplementary context and not used to manufacture additional independent origins.",
+      "TVmaze independently verifies episode number and airdate. Business Insider independently and contemporaneously verifies the pitch ask and no deal. IBJ provides original local startup reporting. The Indiegogo project provides historical primary brand identity evidence, not evidence of present operations."
+    ]
+  },
+  {
+    "company": "Revolights",
+    "company_id": "revolights",
+    "status": "unresolved",
+    "as_of": "2026-12-06",
+    "status_claim_id": "REV-STATUS",
+    "source_ids": [
+      "REV-COURT",
+      "REV-NEWSPAPER"
+    ],
+    "independence_notes": [
+      "REV-COURT names Revolights, Inc. on the trustee’s Chapter 7 calendar. REV-NEWSPAPER is a contemporaneous public-record listing, not an independently sourced interview or debtor document. Both identify the same proceeding. Under the stricter source-origin rule the historical filing remains documented and the current terminal verdict is withheld.",
+      "REV-BKO is a PACER-derived commercial snapshot and corroborates the same proceeding, but is not counted as an additional independent originating court record for the terminal verdict.",
+      "REV-BLOG and REV-CUSTOMER reproduce the same closure email. SlashGear links to that Reddit reproduction. None of these is counted as a second independently originating closure confirmation.",
+      "TVmaze and Plex separately verify broadcast episode metadata. Shark Tank Blog and SlashGear support pitch terms; Robert Herjavec's readable X post independently supplies direct deal-close confirmation.",
+      "TEDxSacramento's 2013 event announcement independently links the original brand and founder to Revolights, Inc., avoiding reliance on the later reused domain identity."
+    ]
+  }
+]

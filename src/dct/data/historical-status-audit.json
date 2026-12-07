@@ -1,0 +1,506 @@
+{
+  "version": 1,
+  "scope": "Local evidence-link audit of existing reviewed dossiers, not a fresh web review.",
+  "records": {
+    "b676d7ef2bd2fe345752e22275daa0cc13fb12eff624f9d943f62bf82ff90f8a": {
+      "company": "ActionGlow",
+      "as_of": "2026-09-09",
+      "status": "operating",
+      "claims": {
+        "ACT-001": [
+          "S-ACT-CURRENT",
+          "S-ACT-RETAIL",
+          "S-ACT-ARCHIVE"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "af14b116397b4afcd584b97ce523092e1081119079ba276705828c739cf2f1ea": {
+      "company": "AfreSheet",
+      "as_of": "2026-09-09",
+      "status": "renamed",
+      "claims": {
+        "AFR-001": [
+          "S-AFR-CURRENT",
+          "S-AFR-ARCHIVE-2022",
+          "S-AFR-ARCHIVE-2024",
+          "S-AFR-PATENT"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "db4485b3010d95157f503db9b7302ca64c18fa1e6903b315689f6bfef7366497": {
+      "company": "1920 Convertible Jackets",
+      "as_of": "2026-09-09",
+      "status": "operating",
+      "claims": {
+        "1920-001": [
+          "S-1920-CURRENT",
+          "S-1920-ARCHIVE"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "2137ef74a17513674954e2113d2c4a6cfbe8fb93a8a21ce14e6cdbc88723dd78": {
+      "company": "Brazyn",
+      "as_of": "2026-09-09",
+      "status": "operating",
+      "claims": {
+        "BRAZYN-1": [
+          "BRAZ8"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "6ff8c11eb1459fc1bfd06e1a9cc6cf7d05ba6c50033f45f86cdd02fedccc9849": {
+      "company": "BRCĒ",
+      "as_of": "2026-09-09",
+      "status": "operating",
+      "claims": {
+        "BRCE-1": [
+          "BRCE8"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "f246272691497196a9f648ca25d068f36736e3717fea62a8e4377b4ab29ea530": {
+      "company": "Bucket Golf",
+      "as_of": "2026-09-09",
+      "status": "operating",
+      "claims": {
+        "BG-OPERATING": [
+          "BG-SITE"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "faa9d3494490143f0b2ef5b62e9eb6baf0af0e341994ee1d4d1261943f2163db": {
+      "company": "Buckle Me Baby Coats",
+      "as_of": "2026-09-09",
+      "status": "operating",
+      "claims": {
+        "BMB-OPERATING": [
+          "BMB-SITE"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "76aceb9a30cb8f4003f35ef2de55d5120f8ce89da16983a868aed7615a7aa318": {
+      "company": "Budsies",
+      "as_of": "2026-09-09",
+      "status": "operating",
+      "claims": {
+        "BUD-OPERATING": [
+          "BUD-SITE",
+          "BUD-FL"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "7107246585006a9da9e6ced2ce2d58b3d59c8028aa1806fb5b0739bf44f0c9c0": {
+      "company": "Buena Papa",
+      "as_of": "2026-09-09",
+      "status": "operating",
+      "claims": {
+        "BP-OPERATING": [
+          "BP-SITE"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "60687201dcfadee167ba06130eceeef705cba7c8e2521f9b985423663a429594": {
+      "company": "American Ghost Walks",
+      "as_of": "2026-09-09",
+      "status": "operating",
+      "claims": {
+        "AGW-001": [
+          "S-AGW-CURRENT-HOME",
+          "S-AGW-CURRENT-ABOUT"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "90a82d5cfd9c6aeaf559bdb46d13c1efe8e402ba00f110e9d5ff32e1a22600f0": {
+      "company": "AnyTongs",
+      "as_of": "2026-09-09",
+      "status": "operating",
+      "claims": {
+        "ANY-001": [
+          "S-ANY-CURRENT-PRODUCT",
+          "S-ANY-CURRENT-CONTACT",
+          "S-ANY-CURRENT-RETURNS"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "bcf228e89673a989f92209780cf0cf1dda86b2ec30a2e573a8d14d62d0c5e11e": {
+      "company": "AU Baby",
+      "as_of": "2026-09-09",
+      "status": "operating",
+      "claims": {
+        "AUB-001": [
+          "S-AUB-CURRENT",
+          "S-AUB-2026-UPDATE"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "064c3a97e48daed66d16f06760c9b1d8c4004f711056bd8799b3c7ded2a6da33": {
+      "company": "BAM Buckwheat Milk",
+      "as_of": "2026-09-09",
+      "status": "operating",
+      "claims": {
+        "BAM-001": [
+          "S-BAM-CURRENT",
+          "S-BAM-PAUSE",
+          "S-BAM-WHOLE-FOODS"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "b06d617105c39d1bc7249dac2a7ffcfd27933c319eb3bde63dd90f3cf6cc98e4": {
+      "company": "Bear Minimum",
+      "as_of": "2026-09-09",
+      "status": "operating",
+      "claims": {
+        "BEAR-001": [
+          "S-BEAR-CURRENT",
+          "S-BEAR-FAQ"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "cf47bb86028f5273b9e75a92fc638fa121b33454ad23b7f09ccb4b4a394f0412": {
+      "company": "Bee D'Vine Honey Wine",
+      "as_of": "2026-09-09",
+      "status": "operating",
+      "claims": {
+        "BEE-001": [
+          "S-BEE-CURRENT",
+          "S-BEE-OFFICIAL"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "086f5ee8acaa2a9c9a864cfc7c28264107732be15c82519c9246d2db06b71821": {
+      "company": "Big Bee, Little Bee",
+      "as_of": "2026-09-09",
+      "status": "operating",
+      "claims": {
+        "BIG-001": [
+          "S-BIG-CURRENT",
+          "S-BIG-SHIPPING"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "40875749f40bc8d3e6e6dde02b521f0d705db4f41bcd200fbd3d53a8b7d8af64": {
+      "company": "BitsBox",
+      "as_of": "2026-09-09",
+      "status": "operating",
+      "claims": {
+        "BITS-001": [
+          "S-BITS-CURRENT",
+          "S-BITS-ABOUT"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "138f43fbc772fc3c117e427579d04c91fa9a86f83b6ccd3c57eafe02ffea1a64": {
+      "company": "BootayBag",
+      "as_of": "2026-09-09",
+      "status": "closed",
+      "withhold_reason": "The closure reporting is retained in the dossier, but two independent status supports were not captured. The founder source establishes exit, not closure. The Florida LLC dissolution does not resolve the documented entity succession gap. Affiliate-domain copy is not terminal evidence."
+    },
+    "36af82d0cd93f933d5cebeaf364436e14cd119d3d51574c76436493977941498": {
+      "company": "Brilliant Pad",
+      "as_of": "2026-09-10",
+      "status": "operating",
+      "claims": {
+        "BPAD-OPERATION": [
+          "BPAD-STORE",
+          "BPAD-APPLE"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "9ea134e0f26a77743ae9fc528e1b2b7e010974b76b8212edffb1c9ca8690da2e": {
+      "company": "Bridal Babes",
+      "as_of": "2026-09-10",
+      "status": "operating",
+      "claims": {
+        "BBAB-OPERATING": [
+          "BBAB-STORE"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "0836fc4eba42ea05c8170dd41d4f504ea778afa9de22da0e4d059b90e746fea4": {
+      "company": "Brightwheel",
+      "as_of": "2026-09-10",
+      "status": "operating",
+      "claims": {
+        "BRW-OPERATING": [
+          "BRW-PRESS",
+          "BRW-EXPERIENCE"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "6f38aa015145617b05466f77792599c0f0460702e846d4e92bb03821d782a1f5": {
+      "company": "Bridal Buddy",
+      "as_of": "2026-09-10",
+      "status": "operating",
+      "claims": {
+        "BBUD-OPERATION": [
+          "BBUD-STORE"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "9431dee085001650f36e959274cc9b3ce6ff4cbf8ae46cf86d013cdef18bf728": {
+      "company": "Bro Glo",
+      "as_of": "2026-09-10",
+      "status": "operating",
+      "claims": {
+        "BG-OPERATING": [
+          "BG-SITE"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "4aa6cea7232057c0dfc7710eb72803e86708e5c42c359512b136a37efdb6a08f": {
+      "company": "Browndages",
+      "as_of": "2026-09-10",
+      "status": "operating",
+      "claims": {
+        "BRD-OPERATING": [
+          "BRD-CATALOG"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "6b1b552746c55f4713bff1f03776f28a9bb001447c35493072443cf907221085": {
+      "company": "Brush Hero",
+      "as_of": "2026-09-10",
+      "status": "operating",
+      "claims": {
+        "BRH-OPERATING": [
+          "BRH-THRASIO",
+          "BRH-WALMART"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "94a0e811c8bfb39f9307563b70ff47ea9cf01bf5c747f934a4afa84eb74a3296": {
+      "company": "BRUW",
+      "as_of": "2026-09-10",
+      "status": "acquired",
+      "claims": {
+        "BRUW-ACQ": [
+          "BRUW-FORBES",
+          "BRUW-BABSON"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "6bf0114c27a3c03c2d9d925174314e78b9af891eef9bc3202908c86c5685f415": {
+      "company": "Bubbly Blaster",
+      "as_of": "2026-09-10",
+      "status": "operating",
+      "claims": {
+        "BUBL-OPERATING": [
+          "BUBL-SITE"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "710a5e31135229000452104ad650ea7082062d9545b0e4ddf3d7692bf8d47cce": {
+      "company": "Buck Mason",
+      "as_of": "2026-09-10",
+      "status": "operating",
+      "claims": {
+        "BM-OPERATING": [
+          "BM-SITE",
+          "BM-FL"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "78c0cf174377131d4849666632cb5f5e72af23ea5ffb61ea94b5d2a82a99d0eb": {
+      "company": "Buffer Bit",
+      "as_of": "2026-09-10",
+      "status": "operating",
+      "claims": {
+        "BUF-OPERATING": [
+          "BUF-SITE"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "4cc41f67ca043063eb85a74e3ed35a2790fff5274c4ca5cb3f278ff9640cb16a": {
+      "company": "Bug Bite Thing",
+      "as_of": "2026-09-10",
+      "status": "operating",
+      "claims": {
+        "BBT-OPERATING": [
+          "BBT-SITE"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "6f976ae3be224e3de25dabdfa306ae246cf3af655c484be70d87145623566889": {
+      "company": "Buggy Beds",
+      "as_of": "2026-09-10",
+      "status": "operating",
+      "claims": {
+        "BGB-OPERATING": [
+          "BGB-SITE"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "457df45e4fce59bf55d4b9580c0bae737236ab1d832860b95de110fd809a95c1": {
+      "company": "Bumpeez",
+      "as_of": "2026-09-10",
+      "status": "operating",
+      "claims": {
+        "BMP-OPERATING": [
+          "BMP-SITE"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "6690710967e75c4edce20246c0698b8f8f5e5747d5716d22f235482d508db2c1": {
+      "company": "Bunch Bikes",
+      "as_of": "2026-09-10",
+      "status": "operating",
+      "claims": {
+        "BUNCH-OPERATING": [
+          "BUNCH-SITE",
+          "BUNCH-SEC"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "922bebc27a9c44214bcf4592238da7a057395aecf977136c1dac526a7bafa584": {
+      "company": "Bunny Eyez",
+      "as_of": "2026-09-10",
+      "status": "operating",
+      "claims": {
+        "BE-OPERATING": [
+          "BE-SITE"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "fab10a75643a719531978d6eedb7ceaa59436f59c6c56fcce70b6b1a0d20ac22": {
+      "company": "Burlap & Barrel",
+      "as_of": "2026-09-10",
+      "status": "operating",
+      "claims": {
+        "BB-OPERATING": [
+          "BB-SITE"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "17425bd3576e6013d34d76f7aca8b640d157b333f36e79c59196d59f4ddb9176": {
+      "company": "Busy Baby Mat",
+      "as_of": "2026-09-10",
+      "status": "operating",
+      "claims": {
+        "BBM-OPERATING": [
+          "BBM-SITE"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "48eee9898eef7e05e45e74a1d0c2e45b1e555cd5f86cb9bd4639dfd5ec95df1d": {
+      "company": "BusyBox",
+      "as_of": "2026-09-10",
+      "status": "operating",
+      "claims": {
+        "BX-OPERATING": [
+          "BX-SITE"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "bd6190b96ed7a0e777237c64cb882b563b60319c2ac6681ebf3684e5b470377c": {
+      "company": "Buttercloth",
+      "as_of": "2026-09-10",
+      "status": "operating",
+      "claims": {
+        "BC-OPERATING": [
+          "BC-SITE"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "e29aa835945d3a71d8728bdb83fc23dfc0ee333ad2c6471d91e12889ef43c2ee": {
+      "company": "Buzzy",
+      "as_of": "2026-09-10",
+      "status": "operating",
+      "claims": {
+        "BZ-OPERATING": [
+          "BZ-SITE",
+          "BZ-ABOUT"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "3ec15b33d8334556f9e1280f9a9074ca29ffb0ccf0d90d9c79d55b854179b8c1": {
+      "company": "Cabana Boys",
+      "as_of": "2026-09-10",
+      "status": "operating",
+      "claims": {
+        "CB-OPERATING": [
+          "CB-SITE"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "71247dd8c7c1a329ee76068b3d53cfa8118192a83dcb9e0522bfa96ebe0d9a12": {
+      "company": "Cabinet Health",
+      "as_of": "2026-09-10",
+      "status": "operating",
+      "withhold_reason": "The historical operating label is supported only by a 2025 product recall and an episode roster. Neither establishes current operations as of the review date. A new explicit status review is required."
+    },
+    "ceebdbf7253db6e72c4bec1256303a06bf56e52c95e65a7b476aa2ae2ddf84e6": {
+      "company": "Caddy Girls",
+      "as_of": "2026-09-10",
+      "status": "operating",
+      "claims": {
+        "CG-OPERATING": [
+          "CG-SITE"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    },
+    "64cb4374e641cb24d88dde26173c2c524566ebb7f81b7ebc8f8c1802e921cba6": {
+      "company": "Brazi Bites",
+      "as_of": "2026-09-09",
+      "status": "acquired",
+      "claims": {
+        "BRAZI-BITES-STATUS": [
+          "BZB7",
+          "BZB14"
+        ]
+      },
+      "rationale": "The historical status sentence describes SFEP majority ownership, and the linked sources support that transaction. This selected historical claim is content-pinned; it does not allow a future buyer or unrelated majority-stake sentence to establish acquisition of this company."
+    },
+    "5f657fed3751c36e5af87dbd2335350d882ecb6ad18f5d4fe5382a1131f12447": {
+      "company": "Big Bee, Little Bee",
+      "as_of": "2026-09-09",
+      "status": "operating",
+      "claims": {
+        "BIG-001": [
+          "S-BIG-CURRENT",
+          "S-BIG-SHIPPING"
+        ]
+      },
+      "rationale": "The selected historical claim explicitly describes the company operating presence or completed corporate transition. Episode, funding, identity and other claims are excluded. Approval applies only to this exact content digest, not later revisions."
+    }
+  }
+}

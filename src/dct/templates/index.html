@@ -20,13 +20,12 @@
   <p id="company-no-match" hidden>No matching company is published yet. Try another name or browse the full list.</p>
 </section>
 
-
-
 <section class="stats">
-  <span class="stat"><strong>{{ stats.total }}</strong> tracked</span>
+  <span class="stat"><strong>{{ stats.total }}</strong> tracked across collections</span>
   <span class="stat"><strong>{{ stats.publishable }}</strong> verified</span>
   <span class="stat"><strong>{{ stats.unpublishable }}</strong> unverified</span>
 </section>
+<p>{{ shark_count }} Shark Tank company records and {{ other_count }} other corporate histories are tracked separately. Combined totals are not a count of pitches or episode coverage. Collection inclusion does not establish that a company failed.</p>
 
 {% if status_hubs or collection_hubs %}
 <nav class="hub-nav" aria-label="Browse companies">
@@ -48,7 +47,7 @@
     <tr data-company-names="{{ r.company.name }} {{ r.company.aliases | join(' ') }}">
       <td><a href="{{ rel_root }}companies/{{ r.company.slug }}.html">{{ r.company.name }}</a></td>
       <td><span class="badge badge-{{ r.status.value }}">{{ r.status.value }}</span></td>
-      <td>{{ r.as_of or "—" }}</td>
+      <td>{{ r.as_of or "Not recorded" }}</td>
       <td>{{ r.citations | length }}</td>
     </tr>
     {% endfor %}
@@ -56,8 +55,7 @@
 </table>
 </div>
 {% else %}
-<p class="empty">No verified company statuses yet. Run the researcher with an LLM
-API key configured to populate this site.</p>
+<p class="empty">No verified company statuses are available in this build.</p>
 {% endif %}
 
 {% if unpublished %}
@@ -65,7 +63,7 @@ API key configured to populate this site.</p>
   <summary>{{ unpublished | length }} companies could not be verified</summary>
   <ul>
     {% for r in unpublished %}
-    <li>{% if r.company.slug in research_slugs %}<a href="{{ rel_root }}companies/{{ r.company.slug }}.html">{{ r.company.name }}</a>{% else %}{{ r.company.name }}{% endif %} — <em>{{ r.status.value }}</em>
+    <li>{% if r.company.slug in research_slugs %}<a href="{{ rel_root }}companies/{{ r.company.slug }}.html">{{ r.company.name }}</a>{% else %}{{ r.company.name }}{% endif %}: <em>verdict withheld</em>
       {% if r.flags %}<span class="why">({{ r.flags | join("; ") }})</span>{% endif %}
     </li>
     {% endfor %}

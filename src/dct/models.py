@@ -147,6 +147,10 @@ class Citation:
     # free-text snippet the model says supports the claim
     snippet: str | None = None
     published: str | None = None
+    # Optional reviewed provenance. Copies of one announcement are one support.
+    publisher: str | None = None
+    evidence_origin: str | None = None
+    source_type: str | None = None
 
     def __post_init__(self) -> None:
         if not self.url or not str(self.url).strip():
@@ -167,6 +171,9 @@ class Citation:
             url=d["url"],
             snippet=d.get("snippet"),
             published=d.get("published"),
+            publisher=d.get("publisher"),
+            evidence_origin=d.get("evidence_origin"),
+            source_type=d.get("source_type"),
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -175,6 +182,9 @@ class Citation:
             "url": self.url,
             "snippet": self.snippet,
             "published": self.published,
+            "publisher": self.publisher,
+            "evidence_origin": self.evidence_origin,
+            "source_type": self.source_type,
         }
 
 
@@ -255,15 +265,32 @@ _URL_RE = re.compile(r"^https?://[^\s/$.?#].[^\s]*$", re.IGNORECASE)
 
 
 def is_http_url(url: str) -> bool:
-    return bool(_URL_RE.match(url.strip())) if url else False
+    from urllib.parse import urlsplit
+    if not isinstance(url, str) or not url or re.search(r'[\s\\<>"\x00-\x1f]', url.strip()):
+        return False
+    try:
+        parsed = urlsplit(url.strip())
+        port = parsed.port
+        host = parsed.hostname or ''
+        return (parsed.scheme in {'http', 'https'} and bool(host)
+                and parsed.username is None and parsed.password is None
+                and port != 0 and not parsed.netloc.endswith(':')
+                and not host.endswith('..')
+                and (':' in host or all(re.fullmatch(r'[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?', label)
+                                        for label in host.rstrip('.').split('.'))))
+    except ValueError:
+        return False
 
 
 def url_domain(url: str) -> str:
     if not url:
         return ""
-    m = re.match(r"^https?://([^/]+)", url.strip(), re.IGNORECASE)
-    host = m.group(1) if m else url
-    return host.lower().removeprefix("www.")
+    from urllib.parse import urlsplit
+    try:
+        host = (urlsplit(url.strip()).hostname or "").lower().rstrip(".")
+    except ValueError:
+        return ""
+    return host[4:] if host.startswith("www.") else host
 
 
 def content_hash(*parts: str) -> str:

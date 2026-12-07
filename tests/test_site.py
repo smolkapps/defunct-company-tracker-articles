@@ -150,7 +150,10 @@ class TestSiteBuild:
             company=Company(name="Evil <script>alert(1)</script> Co"),
             status=Status.DEFUNCT,
             summary="x",
-            citations=[Citation(title="W", url="https://en.wikipedia.org/wiki/x")],
+            citations=[
+                Citation(title="W", url="https://en.wikipedia.org/wiki/x"),
+                Citation(title="Independent report", url="https://news.example/closure"),
+            ],
             confidence=0.9,
             as_of="2000",
         )

@@ -1,0 +1,11 @@
+# Reviewing a companion dossier
+
+The December queue is a JSON array in `src/dct/data/research_batch_2026-12-06_companions.json`. It follows the unchanged `research-record.schema.json`. `company.name` preserves the queue display name. An alias or a differently numbered episode can be recorded without silently replacing the original queue roster. The queue is provenance, not proof of an episode or of a business outcome.
+
+The claim whose ID ends in `-STATUS` is the verdict summary. Its `source_ids` point only to evidence for that verdict. Pitch details and other factual claims have their own sources. For this batch only, each source's `notes` field is a short, verbatim excerpt of fewer than 25 words. Earlier dossiers also used `notes` for commentary, so their notes should not automatically be quoted as the publisher's words. `source.accessed` is the retrieval date. `as_of` is the review date, not necessarily the date a company changed status.
+
+Read the status claim, its sources and the uncertainties together. Distinguish a brand still selling from a legal entity in good standing. Check whether an acquisition was completed, not merely announced. For closure or bankruptcy, read both sources and check their origins, not just their hostnames. Retellings of a single report are not independent. Transaction and legal events must apply to the named entity or specified brand. A later record that cannot establish the current state should remain unresolved even if earlier coverage offered a confident verdict.
+
+To revise a verdict, preserve the earlier snapshot and add a later dated record. Use explicit aliases only for the same subject, not just the acquirer. Rebuild locally and inspect the outcome of the publication gate. A first observation, a new citation for an unchanged verdict and an edit to a spelling are not status transitions. See the generated editorial standards and corrections pages before releasing changes.
+
+For this release, [the terminal-source review](companion-terminal-review.json) records three candidate closures or bankruptcies withheld after checking underlying origins. A historical filing can be documented in the timeline without approving a current terminal label.

@@ -5,17 +5,21 @@ Renders the verified status reports into a self-contained static website:
     out/
       index.html            (table of verified companies + collapsed unverified)
       methodology.html       (how statuses are determined / verified)
-      companies/<slug>.html  (one article per VERIFIED company)
+      privacy.html           (privacy and affiliate disclosures, noindex)
+      404.html               (custom 404 page, noindex)
+      changes/index.html     (evidenced status changes + initial listings)
+      editorial-standards/index.html
+      corrections/index.html
+      rss.xml                (evidenced status transitions, when site_url set)
+      companies/<slug>.html  (one article per VERIFIED company, plus noindex research pages)
       status/<status>.html   (hub: verified companies with that status)
-      collections/<name>.html (hub: Shark Tank companies vs other companies)
-      assets/style.css
+      collections/<name>.html (hub: Shark Tank companies vs famous failures / other histories)
+      assets/style.css, assets/site.js, ...
+      llms.txt, robots.txt, sitemap.xml
 
-Only :pyattr:`StatusReport.publishable` reports get their own article page and
-appear in the main index — unverified ones are listed (name + reason) in a
-collapsed section so the withholding is transparent but never presented as fact.
-
-Each article embeds JSON-LD so the pages are machine-readable, plus a sitemap is
-emitted for the whole site.
+Only :pyattr:`StatusReport.publishable` reports get an indexable article page and
+appear in the main index — unverified ones are listed (name + withheld label)
+in a collapsed section so the withholding is transparent but never presented as fact.
 """
 
 from __future__ import annotations
@@ -32,6 +36,8 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from .models import Status, StatusReport
 from .pipeline import PipelineResult
+from .records import normalize_identity
+from .site_history import full_date, reviewed_history, rss_xml, source_views
 
 SHARK_TANK_TAG = "shark-tank"
 
@@ -54,8 +60,8 @@ COLLECTIONS: dict[str, tuple[str, str]] = {
         "Businesses that pitched on ABC's Shark Tank, with their verified current status and sources.",
     ),
     "other-companies": (
-        "Other notable companies",
-        "Well-known companies outside Shark Tank, tracked with the same source-cited method.",
+        "Famous failures & other corporate histories",
+        "A separate collection of notable companies outside Shark Tank. Inclusion is not evidence of failure. These inherited classifications were not researched again with the December Shark Tank queue; their original research dates are unknown.",
     ),
 }
 
@@ -94,6 +100,30 @@ def _jsonld_for(report: StatusReport, site_url: str) -> str:
         or None,
     }
     node = {k: v for k, v in node.items() if v is not None}
+    return _json_for_script(node)
+
+
+def _article_jsonld(report: StatusReport, site_url: str, site_name: str) -> str:
+    """A public dossier is an Article, not a self-authored ClaimReview.
+
+    as_of is a review date, not an inferred dissolution or publication date.
+    No existing record carries a verified external claim review and rating.
+    """
+    node: dict[str, Any] = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": f"{report.company.name}: status and history",
+        "description": report.summary,
+        "about": {"@type": "Organization", "name": report.company.name},
+        "publisher": {"@type": "Organization", "name": site_name},
+        "citation": [c.url for c in report.citations],
+    }
+    if site_url:
+        node["url"] = f"{site_url}/companies/{report.company.slug}.html"
+        node["mainEntityOfPage"] = node["url"]
+        node["publisher"]["@id"] = f"{site_url}/#publisher"
+    if full_date(report.as_of):
+        node["dateModified"] = report.as_of
     return _json_for_script(node)
 
 
@@ -233,14 +263,7 @@ def _official_website(report: StatusReport, detail: dict | None) -> dict | None:
 
 
 def _json_for_script(obj) -> str:
-    """Serialize ``obj`` as JSON safe to embed inside an HTML ``<script>`` tag.
-
-    A company name like ``Evil </script>...`` would otherwise close the
-    JSON-LD script element and allow markup/JS injection. Escaping ``<``, ``>``
-    and ``&`` to their ``\\uXXXX`` forms keeps the JSON valid while making it
-    impossible to break out of the script context — the standard mitigation
-    used by Django's ``json_script`` and others.
-    """
+    """Serialize ``obj`` as JSON safe to embed inside an HTML ``<script>`` tag."""
     raw = json.dumps(obj, ensure_ascii=False, indent=2)
     return raw.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
 
@@ -264,7 +287,7 @@ class SiteGenerator:
         site_name: str = "Defunct Company Tracker",
         site_description: str = (
             "Is it still in business? Machine-researched, source-cited corporate "
-            "statuses — active, acquired, or defunct."
+            "statuses: active, acquired, or defunct."
         ),
         site_url: str = "",
         template_dir: str = DEFAULT_TEMPLATE_DIR,
@@ -322,6 +345,14 @@ class SiteGenerator:
             "site_url": self.site_url,
             "og_image_url": f"{self.site_url}/assets/og.png" if self.site_url else "",
             "has_shark_hub": getattr(self, "_has_shark_hub", False),
+            "has_other_hub": getattr(self, "_has_other_hub", False),
+            "rss_enabled": bool(re.match(r"^https?://[^/\s]+", self.site_url)),
+            "publisher_jsonld": _json_for_script({
+                "@context": "https://schema.org",
+                "@type": "Organization",
+                "name": self.site_name,
+                **({"@id": f"{self.site_url}/#publisher", "url": f"{self.site_url}/"} if self.site_url else {}),
+            }),
             "umami_website_id": self.umami_website_id,
             "umami_script_url": (
                 self.umami_script_url if self.umami_website_id else ""
@@ -336,10 +367,17 @@ class SiteGenerator:
         result: PipelineResult,
         out_dir: str,
         research_records: Iterable[dict[str, Any]] = (),
+        history_records: Iterable[dict[str, Any]] = (),
     ) -> dict[str, int]:
         os.makedirs(out_dir, exist_ok=True)
         companies_dir = os.path.join(out_dir, "companies")
         os.makedirs(companies_dir, exist_ok=True)
+        # Rebuilding must not leave old verified claims on generated routes.
+        for directory in (companies_dir, os.path.join(out_dir, "status"), os.path.join(out_dir, "collections")):
+            if os.path.isdir(directory):
+                for filename in os.listdir(directory):
+                    if filename.endswith(".html"):
+                        os.remove(os.path.join(directory, filename))
         assets_dir = os.path.join(out_dir, "assets")
         os.makedirs(assets_dir, exist_ok=True)
 
@@ -354,18 +392,20 @@ class SiteGenerator:
 
         published = result.publishable
         unpublished = result.unpublishable
-        research_by_name = {
-            record["company"]["name"].casefold(): record
-            for record in research_records
-        }
+        research_records = list(research_records)
+        history_records = list(history_records)
+        research_by_name: dict[str, dict[str, Any]] = {}
+        for record in sorted(research_records, key=lambda r: str(r.get("as_of") or "")):
+            research_by_name[normalize_identity(record["company"]["name"])] = record
 
         def is_shark_tank(r: StatusReport) -> bool:
             return (
                 SHARK_TANK_TAG in r.company.tags
-                or r.company.name.casefold() in research_by_name
+                or normalize_identity(r.company.name) in research_by_name
             )
 
         self._has_shark_hub = any(is_shark_tank(r) for r in published)
+        self._has_other_hub = any(not is_shark_tank(r) for r in published)
 
         n_companies = len(result.reports)
         root_url = f"{self.site_url}/" if self.site_url else ""
@@ -404,12 +444,13 @@ class SiteGenerator:
         }
         collection_short_labels = {
             "shark-tank": "Shark Tank companies",
-            "other-companies": "Other notable companies",
+            "other-companies": "Famous failures & other corporate histories",
         }
         for key, (title, intro) in COLLECTIONS.items():
             if collection_members[key]:
+                path = "collections/famous-failures.html" if key == "other-companies" else f"collections/{key}.html"
                 hub_info = {
-                    "path": f"collections/{key}.html",
+                    "path": path,
                     "title": title,
                     "label": collection_short_labels.get(key, title),
                     "count": len(collection_members[key]),
@@ -420,7 +461,7 @@ class SiteGenerator:
 
         by_episode: dict[tuple[int, int], list[StatusReport]] = {}
         for r in published:
-            detail = research_by_name.get(r.company.name.casefold())
+            detail = research_by_name.get(normalize_identity(r.company.name))
             for ep_key in _episode_keys(detail):
                 by_episode.setdefault(ep_key, []).append(r)
 
@@ -430,14 +471,12 @@ class SiteGenerator:
                 for cand in members_by_status.get(r.status.value, [])
                 if cand.company.slug != r.company.slug
             ]
-            # Prefer companies in the same collection (Shark Tank vs other)
             r_shark = is_shark_tank(r)
             preferred = [c for c in same_status if is_shark_tank(c) == r_shark]
             others = [c for c in same_status if is_shark_tank(c) != r_shark]
             ordered = preferred + others
             if len(ordered) <= limit:
                 return ordered
-            # Deterministic window based on company position so links distribute evenly
             idx = next(
                 (
                     i
@@ -453,7 +492,7 @@ class SiteGenerator:
         article_tpl = self.env.get_template("article.html")
         written_pages: list[tuple[str, str]] = []
         for r in published:
-            detail = research_by_name.get(r.company.name.casefold())
+            detail = research_by_name.get(normalize_identity(r.company.name))
             article_url = (
                 f"{self.site_url}/companies/{r.company.slug}.html"
                 if self.site_url
@@ -485,16 +524,22 @@ class SiteGenerator:
                     },
                     research_only=False,
                     official_website=_official_website(r, detail),
-                    affiliate_url=(self.affiliate_links.get(r.company.slug)
-                                   if r.status is Status.ACTIVE else None),
+                    affiliate_url=(
+                        self.affiliate_links.get(r.company.slug)
+                        if r.status is Status.ACTIVE
+                        else None
+                    ),
                     noindex=False,
                     rel_root="../",
                     canonical_url=article_url,
                     n_companies=n_companies,
-                    jsonld=_jsonld_for(r, self.site_url),
+                    jsonld=_article_jsonld(r, self.site_url, self.site_name),
                     breadcrumb_jsonld=_breadcrumb_jsonld(
                         r, self.site_url, c_hub, s_hub, research_only=False
                     ),
+                    status_sources=source_views(r, detail),
+                    is_shark_tank=is_shark_tank(r),
+                    research_date=full_date(r.as_of),
                     collection_hub=c_hub,
                     status_hub=s_hub,
                     episode_companions=ep_companions,
@@ -505,12 +550,11 @@ class SiteGenerator:
             _write(path, html)
             written_pages.append((f"companies/{r.company.slug}.html", r.as_of))
 
-        # Unresolved companies with a substantive research record get a public,
-        # noindex evidence page.  It documents blockers without promoting an
-        # unverified status into the verified index or sitemap.
+        # Unresolved / withheld companies with a substantive research record get a
+        # public, noindex evidence page without advertising a failed terminal status.
         research_only_pages: list[str] = []
         for r in unpublished:
-            detail = research_by_name.get(r.company.name.casefold())
+            detail = research_by_name.get(normalize_identity(r.company.name))
             if not detail:
                 continue
             article_url = (
@@ -530,15 +574,10 @@ class SiteGenerator:
             html = article_tpl.render(
                 **self._ctx(
                     report=r,
-                    display_summary=next(
-                        (
-                            claim["text"]
-                            for claim in detail.get("claims", [])
-                            if claim.get("evidence_level") == "unresolved"
-                        ),
-                        detail.get("claims", [{}])[0].get("text", r.summary)
-                        if detail.get("claims")
-                        else r.summary,
+                    display_summary=(
+                        r.summary
+                        if r.status.value == "unknown"
+                        else "The proposed verdict did not meet the publication threshold."
                     ),
                     detail=detail,
                     detail_sources={
@@ -546,12 +585,17 @@ class SiteGenerator:
                         for source in detail.get("sources", [])
                     },
                     research_only=True,
+                    official_website=None,
+                    affiliate_url=None,
                     noindex=True,
                     rel_root="../",
                     canonical_url=article_url,
                     n_companies=n_companies,
                     jsonld="",
                     breadcrumb_jsonld="",
+                    status_sources=[],
+                    is_shark_tank=is_shark_tank(r),
+                    research_date=full_date(r.as_of),
                     collection_hub=c_hub,
                     status_hub=None,
                     episode_companions=ep_companions,
@@ -566,8 +610,8 @@ class SiteGenerator:
         hub_tpl = self.env.get_template("hub.html")
         hub_pages: list[tuple[str, str]] = []
 
-        def _render_hub(path: str, title: str, intro: str, members, pending=()):
-            url = f"{self.site_url}/{path}" if self.site_url else ""
+        def _render_hub(path: str, title: str, intro: str, members, pending=(), canonical_path=None):
+            url = f"{self.site_url}/{canonical_path or path}" if self.site_url else ""
             html = hub_tpl.render(
                 **self._ctx(
                     hub_title=title,
@@ -598,12 +642,20 @@ class SiteGenerator:
                     r
                     for r in unpublished
                     if is_shark_tank(r)
-                    and r.company.name.casefold() in research_by_name
+                    and normalize_identity(r.company.name) in research_by_name
                 ]
                 if key == "shark-tank"
                 else []
             )
-            _render_hub(f"collections/{key}.html", title, intro, members, pending)
+            if key == "other-companies":
+                canonical = "collections/famous-failures.html"
+                _render_hub("collections/other-companies.html", title, intro, members, pending, canonical)
+                hub_pages.pop()  # A compatibility route, not a second search result.
+                _render_hub(canonical, title, intro, members, pending)
+            else:
+                _render_hub(f"collections/{key}.html", title, intro, members, pending)
+
+        auxiliary_pages: list[tuple[str, str]] = []
 
         # --- index --------------------------------------------------------- #
         index_html = self.env.get_template("index.html").render(
@@ -618,11 +670,13 @@ class SiteGenerator:
                 research_slugs={
                     r.company.slug
                     for r in unpublished
-                    if r.company.name.casefold() in research_by_name
+                    if normalize_identity(r.company.name) in research_by_name
                 },
                 n_companies=n_companies,
                 status_hubs=status_hubs,
                 collection_hubs=collection_hubs,
+                shark_count=sum(is_shark_tank(r) for r in result.reports),
+                other_count=sum(not is_shark_tank(r) for r in result.reports),
                 jsonld=_website_jsonld(
                     self.site_name,
                     self.site_description,
@@ -643,7 +697,7 @@ class SiteGenerator:
                 canonical_url=methodology_url,
                 n_companies=n_companies,
                 jsonld=_webpage_jsonld(
-                    f"Verification Methodology — How We Determine Company Status | {self.site_name}",
+                    f"Methodology — How Company Statuses Are Verified | {self.site_name}",
                     (
                         "How Defunct Company Tracker verifies whether Shark Tank and "
                         "notable companies are active, acquired, or defunct."
@@ -656,6 +710,7 @@ class SiteGenerator:
         )
         _write(os.path.join(out_dir, "methodology.html"), method_html)
 
+        # --- privacy & 404 ------------------------------------------------- #
         privacy_html = self.env.get_template("privacy.html").render(
             **self._ctx(
                 rel_root="",
@@ -667,7 +722,6 @@ class SiteGenerator:
         )
         _write(os.path.join(out_dir, "privacy.html"), privacy_html)
 
-        # --- 404 page ------------------------------------------------------ #
         if os.path.exists(os.path.join(self.template_dir, "404.html")):
             not_found_html = self.env.get_template("404.html").render(
                 **self._ctx(
@@ -679,7 +733,31 @@ class SiteGenerator:
             )
             _write(os.path.join(out_dir, "404.html"), not_found_html)
 
-        # --- sitemap ------------------------------------------------------- #
+        # --- changes, RSS, editorial standards, corrections ---------------- #
+        changes, observations = reviewed_history([*history_records, *research_records], published)
+        changes_html = self.env.get_template("changes.html").render(**self._ctx(
+            rel_root="../",
+            canonical_url=f"{self.site_url}/changes/" if self.site_url else "",
+            n_companies=n_companies,
+            changes=changes,
+            observations=observations,
+        ))
+        _write(os.path.join(out_dir, "changes", "index.html"), changes_html)
+        auxiliary_pages.append(("changes/", changes[0]["date"] if changes else ""))
+        if self._ctx()["rss_enabled"]:
+            _write(os.path.join(out_dir, "rss.xml"), rss_xml(changes, self.site_url, self.site_name))
+        elif os.path.exists(os.path.join(out_dir, "rss.xml")):
+            os.remove(os.path.join(out_dir, "rss.xml"))
+        for route, template in (("editorial-standards", "editorial.html"), ("corrections", "corrections.html")):
+            page = self.env.get_template(template).render(**self._ctx(
+                rel_root="../",
+                canonical_url=f"{self.site_url}/{route}/" if self.site_url else "",
+                n_companies=n_companies,
+            ))
+            _write(os.path.join(out_dir, route, "index.html"), page)
+            auxiliary_pages.append((f"{route}/", ""))
+
+        # --- sitemap, robots, llms ----------------------------------------- #
         latest = _latest_as_of(published)
         self._write_sitemap(
             out_dir,
@@ -689,25 +767,26 @@ class SiteGenerator:
                 ("methodology.html", latest),
                 *hub_pages,
                 *written_pages,
+                *auxiliary_pages,
             ],
         )
         self._write_robots(out_dir)
         self._write_llms(out_dir, published)
 
         return {
-            "pages": len(written_pages) + len(research_only_pages) + len(hub_pages) + 3,
+            "pages": len(written_pages) + len(research_only_pages) + len(hub_pages) + len(auxiliary_pages) + 4 + int(bool(collection_members["other-companies"])),
             "articles": len(written_pages),
             "research_only": len(research_only_pages),
             "withheld": len(unpublished),
             "hubs": len(hub_pages),
+            "auxiliary_pages": len(auxiliary_pages),
+            "changes": len(changes),
+            "rss": int(self._ctx()["rss_enabled"]),
         }
 
     def _write_sitemap(
         self, out_dir: str, entries: Iterable[str | tuple[str, str]]
     ) -> None:
-        """Write sitemap.xml. Entries are paths or ``(path, lastmod)`` pairs;
-        an empty path means the site root. ``lastmod`` comes from the research
-        ``as_of`` date and is omitted when it is not a valid W3C date."""
         from xml.sax.saxutils import escape
 
         base = self.site_url or ""
@@ -774,6 +853,7 @@ class SiteGenerator:
             "## Core Reference Pages",
             f"- [Home & Company Status Directory]({base}/): Search and filter all {len(reports)} verified company status reports.",
             f"- [Research & Verification Methodology]({base}/methodology.html): Evidence standards, confidence thresholds, status definitions, and primary-source verification rules.",
+            f"- [Editorial Standards]({base}/editorial-standards/) · [Corrections]({base}/corrections/) · [Status Changes]({base}/changes/)",
             f"- [Privacy Policy]({base}/privacy.html) · [XML Sitemap]({base}/sitemap.xml)",
             "",
             "## Browse by Operational Status",
@@ -800,12 +880,20 @@ _W3C_DATE_RE = re.compile(r"^\d{4}(-\d{2}(-\d{2})?)?$")
 def _w3c_date(value: str | None) -> str:
     """Return ``value`` if it is a W3C date (YYYY, YYYY-MM or YYYY-MM-DD)."""
     value = (value or "").strip()
-    return value if _W3C_DATE_RE.match(value) else ""
+    if not _W3C_DATE_RE.fullmatch(value):
+        return ""
+    if len(value) == 10:
+        return full_date(value)
+    try:
+        datetime.strptime(value, "%Y" if len(value) == 4 else "%Y-%m")
+    except ValueError:
+        return ""
+    return value
 
 
 def _latest_as_of(reports: Iterable[StatusReport]) -> str:
     """Latest full ``YYYY-MM-DD`` as_of date among ``reports`` (or "")."""
-    dates = [r.as_of for r in reports if re.match(r"^\d{4}-\d{2}-\d{2}$", r.as_of or "")]
+    dates = [r.as_of for r in reports if full_date(r.as_of)]
     return max(dates) if dates else ""
 
 
@@ -814,7 +902,11 @@ def _itemlist_jsonld(
 ) -> str:
     items = []
     for i, r in enumerate(members, start=1):
-        item: dict[str, Any] = {"@type": "ListItem", "position": i, "name": r.company.name}
+        item: dict[str, Any] = {
+            "@type": "ListItem",
+            "position": i,
+            "name": r.company.name,
+        }
         if site_url:
             item["url"] = f"{site_url}/companies/{r.company.slug}.html"
         items.append(item)

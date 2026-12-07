@@ -25,14 +25,16 @@ import argparse
 import glob
 import json
 import os
+import re
 import sys
 from typing import Any
+from urllib.parse import urlsplit, urlunsplit
 
 from . import __version__
 from .cache import ReportCache
 from .pipeline import load_companies, run_pipeline
 from .providers import AnthropicProvider, MockProvider, default_provider
-from .records import load_record_files, merge_records
+from .records import chronological_records, load_record_files, merge_records
 from .site import SiteGenerator
 
 _PKG_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -40,6 +42,57 @@ _PKG_DIR = os.path.dirname(os.path.abspath(__file__))
 SAMPLE_COMPANIES = os.path.join(_PKG_DIR, "data", "sample_companies.json")
 SAMPLE_FIXTURE = os.path.join(_PKG_DIR, "data", "sample_fixture.json")
 SAMPLE_RESEARCH = os.path.join(_PKG_DIR, "data", "research_batch*.json")
+PRODUCTION_RESEARCH = SAMPLE_RESEARCH  # Compatibility alias, reviewed data only.
+LEGACY_COMPANIES = os.path.join(_PKG_DIR, "data", "legacy-companies.json")
+LEGACY_STATUSES = os.path.join(_PKG_DIR, "data", "legacy-statuses.json")
+LEGACY_PITCH_RECORDS = os.path.join(_PKG_DIR, "data", "legacy-pitch-records.json")
+SITE_CONFIG = os.path.join(_PKG_DIR, "data", "site-config.json")
+
+
+def validate_site_origin(value: str) -> str:
+    """An origin only: HTTP(S), valid host, no credentials/path/query/fragment."""
+    if not isinstance(value, str) or not value or value != value.strip() or re.search(r"\s|[\\<>\"'\x00-\x1f]", value):
+        raise ValueError("site URL must be a non-empty absolute HTTP(S) origin")
+    try:
+        parsed = urlsplit(value)
+        port = parsed.port
+        host = (parsed.hostname or "").encode("idna").decode("ascii").lower()
+    except (ValueError, UnicodeError) as exc:
+        raise ValueError("invalid site URL origin") from exc
+    if parsed.scheme not in {"http", "https"} or not host or parsed.username is not None or parsed.password is not None:
+        raise ValueError("site URL must be an absolute HTTP(S) origin without credentials")
+    if parsed.netloc.endswith(":") or host.endswith(".."):
+        raise ValueError("invalid site URL authority")
+    if parsed.path not in {"", "/"} or parsed.query or parsed.fragment or "?" in value or "#" in value:
+        raise ValueError("site URL must not contain a path, query or fragment")
+    if ":" not in host:
+        if any(not re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", label) for label in host.rstrip(".").split(".")):
+            raise ValueError("invalid site URL hostname")
+    netloc = f"[{host}]" if ":" in host else host.rstrip(".")
+    if port is not None:
+        if port == 0:
+            raise ValueError("invalid site URL port")
+        if not ((parsed.scheme == "https" and port == 443) or (parsed.scheme == "http" and port == 80)):
+            netloc += f":{port}"
+    return urlunsplit((parsed.scheme, netloc, "", "", ""))
+
+
+def resolve_site_origin(args, *, production: bool = False) -> str:
+    """CLI wins, then DCT_SITE_URL, GT_SITE, then versioned production config."""
+    explicit = getattr(args, "site_url", None)
+    if explicit is not None:
+        return validate_site_origin(explicit)
+    for variable in ("DCT_SITE_URL", "GT_SITE"):
+        if variable in os.environ:
+            return validate_site_origin(os.environ[variable])
+    if not production:
+        return ""
+    path = getattr(args, "config", None) or os.environ.get("DCT_SITE_CONFIG") or SITE_CONFIG
+    with open(path, encoding="utf-8") as fh:
+        config = json.load(fh)
+    if not isinstance(config, dict) or type(config.get("version")) is not int or config.get("version") != 1:
+        raise ValueError("site configuration requires version 1")
+    return validate_site_origin(config.get("site_url"))
 
 
 def _load_fixture(path: str | None) -> dict[str, dict[str, Any]] | None:
@@ -77,7 +130,7 @@ def cmd_build(args) -> int:
     result = run_pipeline(companies, provider, cache=cache, force_refresh=args.force)
     gen = SiteGenerator(
         site_name=args.site_name,
-        site_url=args.site_url or "",
+        site_url=resolve_site_origin(args),
         umami_website_id=getattr(args, "umami_website_id", None),
         umami_script_url=getattr(args, "umami_script_url", None),
     )
@@ -116,7 +169,6 @@ def cmd_demo(args) -> int:
     args.cache = ".dct-cache.json"
     args.ttl = 90.0
     args.force = True
-    args.site_url = args.site_url or ""
     args.site_name = args.site_name or "Defunct Company Tracker (demo)"
     args.research_records = sorted(glob.glob(SAMPLE_RESEARCH))
     return cmd_build(args)
@@ -132,22 +184,27 @@ def cmd_publish(args) -> int:
     still included unless ``--records-only`` is given; when a company has a
     record, the record always wins over its legacy fixture entry.
     """
-    records = load_record_files(args.records or [SAMPLE_RESEARCH])
+    site_url = resolve_site_origin(args, production=True)
+    records = load_record_files(args.records or [PRODUCTION_RESEARCH])
+    if not args.records:
+        records.extend(load_record_files([LEGACY_PITCH_RECORDS]))
     legacy_companies = []
     legacy_fixture: dict[str, Any] = {}
     if not args.records_only:
-        legacy_companies = load_companies(args.companies or SAMPLE_COMPANIES)
-        legacy_fixture = _load_fixture(args.fixture or SAMPLE_FIXTURE) or {}
+        legacy_companies = load_companies(args.companies or LEGACY_COMPANIES)
+        legacy_fixture = _load_fixture(args.fixture or LEGACY_STATUSES) or {}
     companies, fixture = merge_records(records, legacy_companies, legacy_fixture)
     provider = MockProvider(fixture)
     result = run_pipeline(companies, provider, cache=None, force_refresh=True)
+    for report in result.reports:
+        report.retrieved_at = ""  # Local builds are not a new editorial review.
     gen = SiteGenerator(
         site_name=args.site_name,
-        site_url=args.site_url or "",
+        site_url=site_url,
         umami_website_id=getattr(args, "umami_website_id", None),
         umami_script_url=getattr(args, "umami_script_url", None),
     )
-    stats = gen.build(result, args.out, records)
+    stats = gen.build(result, args.out, chronological_records(records))
     print(f"provider: records ({len(records)} reviewed records)")
     print(json.dumps({**result.summary(), **stats}, indent=2))
     print(f"site written to: {os.path.abspath(args.out)}")
@@ -199,7 +256,7 @@ def build_parser() -> argparse.ArgumentParser:
             "--mock", action="store_true", help="force the offline mock provider"
         )
         sp.add_argument(
-            "--site-url", default="", help="absolute site URL for sitemap/JSON-LD"
+            "--site-url", default=None, help="absolute site origin for sitemap/JSON-LD"
         )
         sp.add_argument("--site-name", default="Defunct Company Tracker")
         add_umami(sp)
@@ -227,7 +284,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     d = sub.add_parser("demo", help="build the bundled sample site with no API key")
     d.add_argument("--out", default="site", help="output directory")
-    d.add_argument("--site-url", default="")
+    d.add_argument("--site-url", default=None)
     d.add_argument("--site-name", default="")
     add_umami(d)
     d.set_defaults(func=cmd_demo)
@@ -244,15 +301,16 @@ def build_parser() -> argparse.ArgumentParser:
         help="research-record JSON file or glob (repeatable; default: bundled)",
     )
     pb.add_argument(
-        "--companies", help="legacy companies JSON (default: bundled sample)"
+        "--companies", help="legacy companies JSON (default: dedicated production data)"
     )
-    pb.add_argument("--fixture", help="legacy fixture JSON (default: bundled sample)")
+    pb.add_argument("--fixture", help="legacy status JSON (default: dedicated production data)")
     pb.add_argument(
         "--records-only",
         action="store_true",
         help="publish only companies that have a reviewed research record",
     )
-    pb.add_argument("--site-url", default="", help="absolute site URL")
+    pb.add_argument("--site-url", default=None, help="absolute HTTP(S) site origin")
+    pb.add_argument("--config", help="versioned site configuration JSON")
     pb.add_argument("--site-name", default="Defunct Company Tracker")
     add_umami(pb)
     pb.set_defaults(func=cmd_publish)

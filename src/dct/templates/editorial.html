@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Editorial standards | {{ site_name }}{% endblock %}
+{% block description %}How to read a company status, its evidence and its review date.{% endblock %}
+{% block content %}
+<article class="article">
+  <h1>Editorial standards</h1>
+  <p>A verdict answers a narrow question: what do the cited sources establish about this business as of the review date? Read the verdict alongside its sources and the questions the record leaves open.</p>
+  <h2>Identify the business first</h2>
+  <p>A product, a trading name and a legal entity can have different histories. We distinguish a brand sale from an acquisition of the company. A store taking orders can support an operating verdict for the brand, but it does not establish that a particular corporation is in good standing. A televised agreement does not establish that the investment closed.</p>
+  <h2>Match the evidence to the verdict</h2>
+  <p>We prefer a filing, court order, dated company notice, acquirer statement or direct evidence of current trading. An episode guide can verify a pitch, not whether the business still operates. For a closure or bankruptcy verdict we require two independently originating sources that both support the outcome for the same business. Copies of one announcement count as one source. An idle social account, an expired domain or a missing registry result does not establish closure.</p>
+  <p>Each new dossier identifies the claim that supports its status, the sources behind it and when those sources were accessed. We separate allegations from findings and an event date from the date we checked it. Confidence describes the strength of the evidence for the stated scope; it is not a probability.</p>
+  <h2>When the evidence is not enough</h2>
+  <p>We mark the verdict unresolved, explain what is missing and withhold the status from the published collections. Initial observations are not status changes. The <a href="{{ rel_root }}changes/">changes page</a> distinguishes first observations from later changes between verified reviews.</p>
+  <p>See the <a href="{{ rel_root }}corrections/">corrections policy</a> if a source contradicts a verdict or a record identifies the wrong business.</p>
+</article>
+{% endblock %}

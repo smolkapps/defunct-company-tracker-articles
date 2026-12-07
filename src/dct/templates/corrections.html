@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Corrections policy | {{ site_name }}{% endblock %}
+{% block description %}What to include in a proposed correction and how a contested company verdict should be handled.{% endblock %}
+{% block content %}
+<article class="article">
+  <h1>Corrections policy</h1>
+  <p>If a record is wrong, identify the company, the page or claim ID, the wording at issue and the proposed correction. Include a public source, its date and the passage that supports the change. If two companies share a name, include the jurisdiction, registry number or other public detail that distinguishes them. Do not provide private customer records, credentials or other sensitive information.</p>
+  <h2>What the editor checks</h2>
+  <p>The editor should compare the new evidence with the cited record, check that it concerns the same entity and distinguish an error from a later change in circumstances. If a material verdict is no longer supported, withhold it while reviewing the evidence rather than leave it in the verified collection.</p>
+  <h2>How the record changes</h2>
+  <p>For a substantive correction, keep the earlier research snapshot. Add a dated review explaining what changed and why, with source IDs for the replacement finding. A change in verified status belongs in the <a href="{{ rel_root }}changes/">status history</a>. A spelling fix or an additional citation for the same status is a correction, not a new corporate event.</p>
+  <h2>Where to send a correction</h2>
+  <p>Send correction details and supporting public source URLs to <a href="mailto:michael@smolkin.org">michael@smolkin.org</a>. Do not send private customer records, credentials, tax identifiers, or banking details.</p>
+</article>
+{% endblock %}

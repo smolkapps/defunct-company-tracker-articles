@@ -28,7 +28,7 @@
     <tr>
       <td><a href="{{ rel_root }}companies/{{ r.company.slug }}.html">{{ r.company.name }}</a></td>
       <td><span class="badge badge-{{ r.status.value }}">{{ r.status.value }}</span></td>
-      <td>{{ r.as_of or "—" }}</td>
+      <td>{{ r.as_of or "Not recorded" }}</td>
       <td>{{ r.citations | length }}</td>
     </tr>
     {% endfor %}
