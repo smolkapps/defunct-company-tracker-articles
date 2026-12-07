@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-07: Wave 2 withheld-company review
+
+Integrated the 36-record wave-2 withheld review batch (`src/dct/data/research_batch_2026-12-07_withheld-review.json`, `as_of: 2026-12-07`), covering the 14 named December 6 unresolved companies, all 3 historical holds (`Cabinet Health`, `BootayBag`, `Fish Fixe`), and 19 older withheld records:
+
+- **Six newly qualified articles (125 -> 131 published articles; 36 -> 30 withheld/noindex across 161 tracked companies):** `Cabinet Health` (`active`, commercial OTC offer and Grove refill), `BZBox` (`active`, founder-linked Amazon storefront offer), `Bravo` (`renamed` to `FAMIGO`), `Bumbling Bee` (`renamed` to `Solana Street Food`), `Business Ghost` (`acquired` by `Advantage Media Group`), and `Wild Earth` (`acquired` by `InvenTel`).
+- **Thirty remaining withheld (`noindex, follow`):** `BootayBag` (`closed` -> `unresolved`), `Fish Fixe` (`unresolved`), all 14 named unresolved companies, and 14 older withheld companies.
+- **Renderer & test alignment:** Marked `research_batch_2026-12-07_withheld-review.json` with `_verbatim_notes` in `src/dct/records.py` so its <25-word source excerpts render as verbatim blockquotes; updated `tests/test_launch.py` and `tests/test_reviewed_pipeline.py` so current publication checks `latest_records` while historical holds remain tested against pre-wave-2 snapshots; archived review ledgers and open editorial proposals (`decisions-memo.md`, `remaining-unresolved.md`, CSVs) under `docs/wave-2-review-20261207/`.
+
 ## 2026-12-06: December companion review
 
 ### Records and publication boundaries

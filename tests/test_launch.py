@@ -207,10 +207,17 @@ class TestPublishCommand:
         from pathlib import Path
         from dct.cli import SAMPLE_RESEARCH, LEGACY_PITCH_RECORDS
         from dct.models import slugify
-        from dct.records import load_record_files
+        from dct.records import latest_records, load_record_files, record_to_payload
 
         records = load_record_files([SAMPLE_RESEARCH, LEGACY_PITCH_RECORDS])
-        unresolved = {r["company"]["name"] for r in records if r["status"] == "unresolved"}
+        unresolved = {
+            r["company"]["name"]
+            for r in latest_records(records)
+            if r["status"] == "unresolved"
+        }
+        for historical in records:
+            if historical["status"] == "unresolved":
+                assert record_to_payload(historical)["status"] == "unknown"
         documents = list((Path(out) / "companies").glob("*.html"))
         held = {p.stem for p in documents if 'content="noindex, follow"' in p.read_text()}
         assert {slugify(name) for name in unresolved} <= held

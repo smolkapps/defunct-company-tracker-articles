@@ -68,7 +68,10 @@ def load_record_files(patterns: Iterable[str]) -> list[dict[str, Any]]:
             raise ValueError(f"research record file must contain a list of objects: {path}")
         if any(any(str(k).startswith('_') for k in r) for r in payload):
             raise ValueError(f"research records may not contain internal adapter fields: {path}")
-        if Path(path).name == 'research_batch_2026-12-06_companions.json':
+        if Path(path).name in {
+            'research_batch_2026-12-06_companions.json',
+            'research_batch_2026-12-07_withheld-review.json',
+        }:
             # Render-only metadata, never evidence permission. JSON inputs
             # cannot set it, and content fingerprints exclude internal fields.
             payload = [{**r, '_verbatim_notes': True} for r in payload]

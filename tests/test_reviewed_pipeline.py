@@ -73,7 +73,10 @@ def test_historical_status_approval_is_content_pinned():
 def test_audited_historical_gaps_are_withheld_with_reasons():
     records = load_record_files([cli.PRODUCTION_RESEARCH])
     for name in ['BootayBag', 'Cabinet Health']:
-        rec = next(r for r in records if r['company']['name'] == name)
+        rec = next(
+            r for r in records
+            if r['company']['name'] == name and r['as_of'] < '2026-12-07'
+        )
         payload = record_to_payload(rec)
         assert payload['status'] == 'unknown'
         assert payload['flags']
@@ -260,7 +263,20 @@ def test_production_has_no_sample_fixture_dependency_and_passes_all_versions(mon
     assert {r.company.name for r in captured['result'].reports} == expected_names
     assert len(captured['result'].reports) == len(expected_names)
     withheld = {r.company.name for r in captured['result'].unpublishable}
-    assert {'BootayBag', 'Cabinet Health', 'Fish Fixe'} <= withheld
+    assert {'BootayBag', 'Fish Fixe'} <= withheld
+    assert 'Cabinet Health' not in withheld
+    # Historical pre-wave-2 records must still withhold all three historical holds.
+    pre_wave2 = [
+        r for r in load_record_files([cli.PRODUCTION_RESEARCH, cli.LEGACY_PITCH_RECORDS])
+        if not r['as_of'] or r['as_of'] < '2026-12-07'
+    ]
+    hist_companies, hist_fixture = merge_records(
+        pre_wave2,
+        cli.load_companies(cli.LEGACY_COMPANIES),
+        cli._load_fixture(cli.LEGACY_STATUSES) or {},
+    )
+    hist_result = cli.run_pipeline(hist_companies, MockProvider(hist_fixture), cache=None, force_refresh=True)
+    assert {'BootayBag', 'Cabinet Health', 'Fish Fixe'} <= {r.company.name for r in hist_result.unpublishable}
     assert len(json.loads(Path(cli.LEGACY_COMPANIES).read_text())['companies']) == 13
     assert len(json.loads(Path(cli.LEGACY_PITCH_RECORDS).read_text())) == 4
     assert all(not r.as_of and not r.retrieved_at for r in captured['result'].reports if 'legacy-notable' in r.company.tags)
@@ -381,3 +397,33 @@ def test_imported_as_of_is_not_fabricated_source_access_date():
 def test_plural_acquired_assets_can_be_described_without_claiming_entity_takeover():
     rec = record(status='acquired', text='Widget’s assets were acquired in a foreclosure sale.')
     assert record_to_payload(rec)['status'] == 'acquired'
+
+
+def test_wave2_withheld_review_batch_marks_verbatim_notes_and_gates_outcomes():
+    records = load_record_files([cli.PRODUCTION_RESEARCH, cli.LEGACY_PITCH_RECORDS])
+    latest = {r['company']['name']: r for r in latest_records(records)}
+    expected_qualified = {
+        'Cabinet Health': 'active',
+        'Bravo': 'renamed',
+        'Bumbling Bee': 'renamed',
+        'Business Ghost': 'acquired',
+        'BZBox': 'active',
+        'Wild Earth': 'acquired',
+    }
+    for name, expected_status in expected_qualified.items():
+        rec = latest[name]
+        assert rec['as_of'] == '2026-12-07'
+        assert rec.get('_verbatim_notes') is True
+        payload = record_to_payload(rec)
+        assert payload['status'] == expected_status
+        report = verify_report(parse_model_payload(payload, Company(name)))
+        assert report.publishable, (name, report.flags)
+    for name in (
+        'BootayBag', 'Fish Fixe', 'Cave Shake', "Cheek'd", 'Foot Fairy', 'Tie-Not',
+        'Joyebells', 'EZ VIP', 'Simply Good Jars', 'Father Figure', 'Slice of Sauce',
+        'PullyPalz', 'Forus Athletics', 'Revolights', 'Squeeky Knees', 'XTorch',
+    ):
+        rec = latest[name]
+        assert rec['as_of'] == '2026-12-07'
+        assert rec.get('_verbatim_notes') is True
+        assert record_to_payload(rec)['status'] == 'unknown'
